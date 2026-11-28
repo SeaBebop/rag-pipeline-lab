@@ -17,13 +17,9 @@ The goal is less "build a chatbot" and more "learn what actually moves retrieval
 |---|---|---|---|---|
 | `baseline-v0` | 6/10 | 9/10 | 0.73 | 13/14 |
 
-Reports: [`runs/eval_2026-11-27_195808.md`](runs/eval_2026-11-27_195808.md)
+Full experiment history and analysis: [docs/results.md](docs/results.md). Raw eval reports: [runs/](runs).
 
-## What the baseline showed
-
-- **Math-heavy pages extract badly.** Equations come out garbled, and the LLM then answered unfaithfully (q6). The problem starts in extraction, not in the model.
-- **One retrieval miss (q8):** the right page was not in the top 5. It is a candidate for query rewriting.
-- **Right page, wrong rank (q3, q5, q7):** the right chunk was retrieved but not first. Cleaning and chunk boundaries are the likely levers.
+Main finding so far: math-heavy pages extract badly (garbled equations), which led to an unfaithful answer. The problem starts in extraction, not in the model.
 
 ## Roadmap
 
