@@ -8,6 +8,7 @@ One entry per experiment. Each change is evaluated on the same hand-labeled ques
 |---|---|---|---|---|---|---|
 | `baseline-v0` | Starting pipeline: PyMuPDF, recursive chunking (1000/150), MiniLM embeddings | 6/10 | 9/10 | 0.73 | 13/14 | [eval_2026-11-27_195808](../runs/eval_2026-11-27_195808.md) |
 | `docling-v1` | Extractor: Docling with formula-to-LaTeX | 4/10 | 9/10 | 0.63 | 13/14 | [eval_2026-11-28_213641](../runs/eval_2026-11-28_213641.md) |
+| `docling-clean-v2` | Docling + cleaning (footnotes, image markers, ligatures, naïve) | 5/10 | 9/10 | 0.68 | 13/14 | [eval_2026-11-29_142205](../runs/eval_2026-11-29_142205.md) |
 
 ## baseline-v0
 
@@ -34,3 +35,21 @@ What the baseline showed:
 **Decision:** keep Docling as the extractor for math, since it fixes the problem it was chosen for. It is not a clean win, because noise in the text now hurts q2 and retrieval ranks. Next: strip the noise (footnotes, emails, image markers) and try section-based chunking. Marker is not needed for now.
 
 **Open question:** whether the retrieval drop comes from LaTeX-heavy chunks embedding differently or from the noise. Experiment 2 should show which.
+
+## docling-clean-v2: cleaning the Docling text
+
+**Question:** is the retrieval drop in `docling-v1` caused by noise in the extracted text?
+
+**Setup:** cleaning runs on the cached raw Docling text (`clean_docling` in `extract.py`), so no re-extraction. Rules: remove `<!-- image -->` markers, drop footnote paragraphs (author affiliations, emails), rewrite "na¨ıve" to "naïve", and restore ligatures lost in the PDF font (private-use characters such as the one in "con?dence"). Ligatures are fixed by trying fi/fl/ff/ffi/ffl and keeping the choice that forms a real word (`pyspellchecker`). Of 363 broken characters in Bates, 11 remain unresolved, for example in "misclassification" and "Eykhoff".
+
+**Result:**
+
+- Retrieval recovered part of the loss: hit@1 4/10 to 5/10, MRR 0.63 to 0.68, recall@5 0.61 to 0.73. It is still below the baseline (6/10, 0.73), so noise explains part of the drop, not all of it. The remaining gap may come from LaTeX-heavy chunks embedding differently.
+- q5 improved to rank 1 (from 3 at baseline). The q6 fix held (faithful).
+- **q2 still fails, with a different cause.** The p1 chunk is now clean but ends before the paragraph that contains "31% miscoverage" and the 1.6x widening, so the model answers from the wrong passage. This is a chunk-boundary problem, so experiment 3 (section-based chunking) targets it.
+- q8 is still a retrieval miss (Benavoli p4 is never retrieved). q9 and q11 are still poorly ranked. These look like query/page wording mismatches, so query rewriting is the likely fix.
+- New in the eval: precision@k, recall@k, per-run JSON, and `compare.py` for the table across runs.
+
+**Decision:** keep the cleaning. Next: section-based chunking for q2, then query rewriting for q8/q9/q11.
+
+
