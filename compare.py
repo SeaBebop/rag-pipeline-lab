@@ -25,7 +25,8 @@ def main():
     parser.add_argument("--all", action="store_true")
     args = parser.parse_args()
 
-    runs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(RUNS_DIR.glob("eval_*.json"))]
+    runs = [json.loads(p.read_text(encoding="utf-8")) for p in RUNS_DIR.glob("eval_*.json")]
+    runs.sort(key=lambda r: r.get("review_report", r["report"]))
     runs = [r for r in runs if args.all or r["name"]]
     if not runs:
         raise SystemExit("No runs found. Run `python run_eval.py --name my-experiment` first.")
@@ -40,10 +41,11 @@ def main():
     ]
     for r in runs:
         m, idx, n = r["metrics"], r["index"], r["metrics"]["n_answerable"]
+        review = RUNS_DIR / r.get("review_report", r["report"])
         lines.append(
             f"| {label(r)} | {idx.get('extractor', '?')} | {idx.get('chunk_size', '?')}/{idx.get('overlap', '?')} "
             f"| {m['hit']['1']}/{n} | {m['hit']['5']}/{n} | {m['mrr']:.2f} "
-            f"| {m['precision']['5']:.2f} | {m['recall']['5']:.2f} | {faithfulness(RUNS_DIR / r['report'])} |"
+            f"| {m['precision']['5']:.2f} | {m['recall']['5']:.2f} | {faithfulness(review)} |"
         )
 
     lines += ["", "## First-hit rank per question (miss = expected page not retrieved)", ""]
