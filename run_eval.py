@@ -132,6 +132,7 @@ if __name__ == "__main__":
     path.write_text(
         f"# Retrieval eval {now:%Y-%m-%d %H:%M:%S}\n\n"
         f"## Settings\n\n- run name: {args.name or '-'}\n- extractor: {info.get('extractor', 'unknown')}\n"
+        f"- chunking: {info.get('chunking', 'page')}\n"
         f"- chunk size / overlap: {info.get('chunk_size', CHUNK_SIZE)} / {info.get('overlap', OVERLAP)} characters\n"
         f"- embedding model: {EMBED_MODEL}\n"
         f"- k shown: {args.k}\n- LLM: {os.environ.get('LLM_MODEL') if args.answers else 'not used'}\n"

@@ -4,12 +4,14 @@ import os
 import sys
 from pathlib import Path
 
-from chunking import split_text
+from chunking import split_sections, split_text
 from extract import PAPERS_DIR, extract_pages
 from store import DB_PATH, embed, get_collection
 
 CHUNK_SIZE = 1000  # characters
 OVERLAP = 150
+# "page" (default) or "section" (needs markdown headings, i.e. EXTRACTOR=docling)
+CHUNKING = os.environ.get("CHUNKING", "page")
 INDEX_INFO = Path(DB_PATH) / "index_info.json"
 
 
@@ -20,12 +22,16 @@ def main():
 
     ids, texts, metas = [], [], []
     for pdf in pdfs:
-        for page in extract_pages(pdf):
-            # Chunking per page keeps every chunk tied to one exact page for citations.
-            for i, chunk in enumerate(split_text(page["text"], CHUNK_SIZE, OVERLAP)):
-                ids.append(f"{pdf.stem}-p{page['page']}-c{i}")
-                texts.append(chunk)
-                metas.append({"source": pdf.name, "page": page["page"], "doc_type": "source"})
+        pages = extract_pages(pdf)
+        if CHUNKING == "section":
+            chunks = split_sections(pages, CHUNK_SIZE, OVERLAP)
+        else:
+            # Per page: every chunk is tied to one exact page for citations.
+            chunks = [(p["page"], c) for p in pages for c in split_text(p["text"], CHUNK_SIZE, OVERLAP)]
+        for i, (page_no, chunk) in enumerate(chunks):
+            ids.append(f"{pdf.stem}-p{page_no}-c{i}")
+            texts.append(chunk)
+            metas.append({"source": pdf.name, "page": page_no, "doc_type": "source"})
         print(f"{pdf.name}: running total {len(texts)} chunks")
 
     collection = get_collection(reset=True)
@@ -44,6 +50,7 @@ def main():
         json.dumps(
             {
                 "extractor": os.environ.get("EXTRACTOR", "pymupdf"),
+                "chunking": CHUNKING,
                 "chunk_size": CHUNK_SIZE,
                 "overlap": OVERLAP,
                 "n_chunks": collection.count(),

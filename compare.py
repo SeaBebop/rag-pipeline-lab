@@ -45,7 +45,7 @@ def main():
         m, idx, n = r["metrics"], r["index"], r["metrics"]["n_answerable"]
         review = RUNS_DIR / r.get("review_report", r["report"])
         lines.append(
-            f"| {label(r)} | {idx.get('extractor', '?')} | {idx.get('chunk_size', '?')}/{idx.get('overlap', '?')} "
+            f"| {label(r)} | {idx.get('extractor', '?')} | {idx.get('chunking', 'page')} {idx.get('chunk_size', '?')}/{idx.get('overlap', '?')} "
             f"| {m['hit']['1']}/{n} | {m['hit']['5']}/{n} | {m['mrr']:.2f} "
             f"| {m['precision']['5']:.2f} | {m['recall']['5']:.2f} | {faithfulness(review)} |"
         )
