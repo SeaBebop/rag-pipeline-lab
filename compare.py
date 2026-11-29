@@ -27,6 +27,8 @@ def main():
 
     runs = [json.loads(p.read_text(encoding="utf-8")) for p in RUNS_DIR.glob("eval_*.json")]
     runs.sort(key=lambda r: r.get("review_report", r["report"]))
+    # A re-run with the same name replaces the earlier one.
+    runs = list({(r["name"] or r["report"]): r for r in runs}.values())
     runs = [r for r in runs if args.all or r["name"]]
     if not runs:
         raise SystemExit("No runs found. Run `python run_eval.py --name my-experiment` first.")
