@@ -2,6 +2,8 @@
 
 Run `python extract.py` to dump each paper's raw text to out/ and read it yourself.
 """
+import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -19,8 +21,51 @@ def clean(block: str) -> str:
     return re.sub(r"\s+", " ", block).strip()
 
 
-def extract_pages(pdf_path: Path) -> list[dict]:
-    """Return [{"page": 1, "text": "..."}, ...] with 1-based page numbers."""
+def extract_pages_docling(pdf_path: Path) -> list[dict]:
+    """Same output as extract_pages_pymupdf, via Docling (math as LaTeX).
+
+    Docling is slow on CPU, so the result is cached in out/docling/ and reused.
+    Delete the cache file to force a re-extract.
+    """
+    cache = OUT_DIR / "docling" / f"{pdf_path.stem}.json"
+    if cache.exists():
+        return json.loads(cache.read_text(encoding="utf-8"))
+
+    # Imported here so the default extractor works without Docling installed.
+    from docling.datamodel.base_models import InputFormat
+    from docling.datamodel.pipeline_options import PdfPipelineOptions
+    from docling.document_converter import DocumentConverter, PdfFormatOption
+
+    options = PdfPipelineOptions()
+    options.do_formula_enrichment = True  # without this, equations are not turned into LaTeX
+    converter = DocumentConverter(format_options={InputFormat.PDF: PdfFormatOption(pipeline_options=options)})
+    doc = converter.convert(str(pdf_path)).document
+
+    pages = []
+    for number in sorted(doc.pages):
+        text = doc.export_to_markdown(page_no=number).strip()
+        if text:
+            pages.append({"page": number, "text": text})
+
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    cache.write_text(json.dumps(pages, ensure_ascii=False), encoding="utf-8")
+    return pages
+
+
+def extract_pages(pdf_path: Path, extractor: str | None = None) -> list[dict]:
+    """Return [{"page": 1, "text": "..."}, ...] with 1-based page numbers.
+
+    The extractor comes from the argument or the EXTRACTOR env var: "pymupdf" (default) or "docling".
+    """
+    extractor = extractor or os.environ.get("EXTRACTOR", "pymupdf")
+    if extractor == "docling":
+        return extract_pages_docling(pdf_path)
+    if extractor == "pymupdf":
+        return extract_pages_pymupdf(pdf_path)
+    raise ValueError(f"Unknown extractor: {extractor}")
+
+
+def extract_pages_pymupdf(pdf_path: Path) -> list[dict]:
     pages = []
     with pymupdf.open(pdf_path) as doc:
         for number, page in enumerate(doc, start=1):

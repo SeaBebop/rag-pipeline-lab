@@ -7,6 +7,7 @@ One entry per experiment. Each change is evaluated on the same hand-labeled ques
 | Version | Change | hit@1 | hit@5 | MRR | Answer faithfulness | Report |
 |---|---|---|---|---|---|---|
 | `baseline-v0` | Starting pipeline: PyMuPDF, recursive chunking (1000/150), MiniLM embeddings | 6/10 | 9/10 | 0.73 | 13/14 | [eval_2026-11-27_195808](../runs/eval_2026-11-27_195808.md) |
+| `docling-v1` | Extractor: Docling with formula-to-LaTeX | 4/10 | 9/10 | 0.63 | 13/14 | [eval_2026-11-28_213641](../runs/eval_2026-11-28_213641.md) |
 
 ## baseline-v0
 
@@ -16,3 +17,20 @@ What the baseline showed:
 - **One retrieval miss (q8):** the right page was not in the top 5. It is a candidate for query rewriting.
 - **Right page, wrong rank (q3, q5, q7):** the right chunk was retrieved but not first. Cleaning and chunk boundaries are the likely levers.
 - All refusals were correct (the model declined when the sources lacked the answer).
+
+## docling-v1: Docling extractor
+
+**Question:** does a model-based extractor (Docling, with formula-to-LaTeX) fix the garbled equations behind the q6 failure?
+
+**Setup:** only the extractor changed (`EXTRACTOR=docling python ingest.py`). Chunking, embeddings and prompt are the same. Docling extraction is slow on CPU (about 36 min for Benavoli, about 1h 48m for Bates, 43 pages) but cached in `out/docling/`, so it runs once per paper.
+
+**Result:**
+
+- **q6 fixed.** The answer used the holdout MSE identity correctly (MSE = (a) - (b)). q4, also math-heavy, was reviewed as "equation was very good".
+- **q2 regressed** (faithful, then not). Docling places page footnotes inline, so the p1 chunk ended in author affiliations and emails, and the sentence with the answer fell outside the retrieved chunks. The model mixed up two examples.
+- **Retrieval metrics dropped.** hit@1 went from 6/10 to 4/10 and MRR from 0.73 to 0.63, while hit@5 stayed at 9/10. q9 moved from rank 1 to 2 and q11 from 1 to 3; q5 improved from 3 to 2. With 10 questions, one rank change is a large swing.
+- Docling also leaves `<!-- image -->` markers and table fragments in the text.
+
+**Decision:** keep Docling as the extractor for math, since it fixes the problem it was chosen for. It is not a clean win, because noise in the text now hurts q2 and retrieval ranks. Next: strip the noise (footnotes, emails, image markers) and try section-based chunking. Marker is not needed for now.
+
+**Open question:** whether the retrieval drop comes from LaTeX-heavy chunks embedding differently or from the noise. Experiment 2 should show which.
