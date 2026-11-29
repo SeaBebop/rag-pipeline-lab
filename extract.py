@@ -2,6 +2,7 @@
 
 Run `python extract.py` to dump each paper's raw text to out/ and read it yourself.
 """
+import itertools
 import json
 import os
 import re
@@ -21,8 +22,62 @@ def clean(block: str) -> str:
     return re.sub(r"\s+", " ", block).strip()
 
 
+LIGATURES = ("fi", "fl", "ff", "ffi", "ffl")
+PUA_WORD = re.compile(r"[A-Za-z\ue000-\uf8ff]*[\ue000-\uf8ff][A-Za-z\ue000-\uf8ff]*")
+PUA_CHAR = re.compile(r"[\ue000-\uf8ff]")
+FOOTNOTE_START = ("∗", "†", "‡", "§", "¶")
+EMAIL = re.compile(r"\S+@\S+\.\w+")
+_spell = None
+
+
+def _fix_ligature_word(match: re.Match) -> str:
+    """Words like 'con\ue004dence' have the PDF font's private code where 'fi'/'ff'/... should be.
+
+    Each font uses its own code, so try every ligature and keep the one that makes a real word.
+    """
+    global _spell
+    if _spell is None:
+        from spellchecker import SpellChecker
+
+        _spell = SpellChecker()
+    token = match.group(0)
+    parts = PUA_CHAR.split(token)
+    if len(parts) > 4:  # too many unknowns to guess
+        return token
+    for combo in itertools.product(LIGATURES, repeat=len(parts) - 1):
+        candidate = parts[0] + "".join(lig + part for lig, part in zip(combo, parts[1:]))
+        if _spell.known([candidate.lower()]):
+            return candidate
+    return token
+
+
+def clean_docling(text: str) -> str:
+    # Image placeholders carry no text.
+    text = re.sub(r"(?m)^[ \t]*<!-- image -->[ \t]*\n?", "", text)
+    # Docling puts page footnotes (author affiliations, emails) inline in the body; they add noise to chunks.
+    paragraphs = [
+        p for p in text.split("\n\n")
+        if not (p.lstrip().startswith(FOOTNOTE_START) or (EMAIL.search(p) and len(p) < 300))
+    ]
+    text = "\n\n".join(paragraphs)
+    # The PDF font builds the ï in "naïve" from a diaeresis plus a dotless i.
+    text = re.sub(r"([Nn])a\s*¨\s*ı\s*ve", r"\1aïve", text)
+    text = PUA_WORD.sub(_fix_ligature_word, text)
+    return text.strip()
+
+
 def extract_pages_docling(pdf_path: Path) -> list[dict]:
-    """Same output as extract_pages_pymupdf, via Docling (math as LaTeX).
+    """Docling pages (math as LaTeX), cleaned. The cache holds raw text, so rules can change without re-extracting."""
+    pages = []
+    for page in _docling_raw_pages(pdf_path):
+        text = clean_docling(page["text"])
+        if text:
+            pages.append({"page": page["page"], "text": text})
+    return pages
+
+
+def _docling_raw_pages(pdf_path: Path) -> list[dict]:
+    """Raw Docling output per page.
 
     Docling is slow on CPU, so the result is cached in out/docling/ and reused.
     Delete the cache file to force a re-extract.

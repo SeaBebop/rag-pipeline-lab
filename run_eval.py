@@ -12,7 +12,7 @@ import os
 from datetime import datetime
 from pathlib import Path
 
-from ingest import CHUNK_SIZE, OVERLAP
+from ingest import CHUNK_SIZE, OVERLAP, read_index_info
 from query import build_prompt, generate, retrieve
 from store import EMBED_MODEL
 
@@ -35,10 +35,30 @@ def first_hit_rank(hits: list[dict], expected: list[dict]) -> int | None:
     return None
 
 
+def precision_at(hits: list[dict], expected: list[dict], k: int) -> float:
+    """Share of the top-k chunks that come from an expected page."""
+    relevant = sum(any(h["source"] == e["source"] and h["page"] in e["pages"] for e in expected) for h in hits[:k])
+    return relevant / k
+
+
+def recall_at(hits: list[dict], expected: list[dict], k: int) -> float:
+    """Share of the expected pages that appear in the top-k chunks."""
+    wanted = {(e["source"], p) for e in expected for p in e["pages"]}
+    found = {(h["source"], h["page"]) for h in hits[:k]} & wanted
+    return len(found) / len(wanted)
+
+
+def failure_type(rank: int | None) -> str:
+    if rank is None:
+        return "retrieval_miss"
+    return "poor_rank" if rank > 1 else "ok"
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("-k", type=int, default=5, help="how many chunks to show per question in the report")
     parser.add_argument("-a", "--answers", action="store_true", help="also generate an LLM answer per question")
+    parser.add_argument("--name", default="", help="label for this run, e.g. docling-clean-v2")
     args = parser.parse_args()
     if args.answers and not os.environ.get("LLM_MODEL"):
         parser.error("-a needs LLM_MODEL set (and OPENAI_API_KEY)")
@@ -60,6 +80,23 @@ if __name__ == "__main__":
     ]
     mrr = sum(1 / rank for _, _, rank in scored if rank) / len(scored)
     summary.append(f"- MRR: {mrr:.2f}")
+    # Precision/recall are page-level and low by design: few pages are relevant per question.
+    mean_p = {k: sum(precision_at(h, expected_of(q), k) for q, h, _ in scored) / len(scored) for k in CUTOFFS}
+    mean_r = {k: sum(recall_at(h, expected_of(q), k) for q, h, _ in scored) / len(scored) for k in CUTOFFS}
+    summary += [f"- precision@{k}: {mean_p[k]:.2f}" for k in CUTOFFS]
+    summary += [f"- recall@{k}: {mean_r[k]:.2f}" for k in CUTOFFS]
+
+    failures = [
+        f"| {q['id']} | {failure_type(rank)} | {rank or '-'} | {', '.join(f'p{h['page']}' for h in hits[:args.k])} |"
+        for q, hits, rank in scored
+        if failure_type(rank) != "ok"
+    ]
+    failure_section = (
+        "\n\n## Retrieval failures (answerable questions)\n\n| id | type | first hit rank | top pages |\n|---|---|---|---|\n"
+        + "\n".join(failures)
+        if failures
+        else ""
+    )
 
     table = ["| id | difficulty | answerable | expected | first hit rank | top-1 distance | top pages |", "|---|---|---|---|---|---|---|"]
     for q, hits, rank in rows:
@@ -91,13 +128,48 @@ if __name__ == "__main__":
     now = datetime.now()
     RUNS_DIR.mkdir(exist_ok=True)
     path = RUNS_DIR / f"eval_{now:%Y-%m-%d_%H%M%S}.md"
+    info = read_index_info()
     path.write_text(
         f"# Retrieval eval {now:%Y-%m-%d %H:%M:%S}\n\n"
-        f"## Settings\n\n- chunk size / overlap: {CHUNK_SIZE} / {OVERLAP} characters\n- embedding model: {EMBED_MODEL}\n"
+        f"## Settings\n\n- run name: {args.name or '-'}\n- extractor: {info.get('extractor', 'unknown')}\n"
+        f"- chunk size / overlap: {info.get('chunk_size', CHUNK_SIZE)} / {info.get('overlap', OVERLAP)} characters\n"
+        f"- embedding model: {EMBED_MODEL}\n"
         f"- k shown: {args.k}\n- LLM: {os.environ.get('LLM_MODEL') if args.answers else 'not used'}\n"
         f"- questions: {len(questions)} ({len(scored)} answerable)\n\n"
-        f"## Summary (answerable questions)\n\n" + "\n".join(summary) + "\n\n"
+        f"## Summary (answerable questions)\n\n" + "\n".join(summary) + failure_section + "\n\n"
         "## Per question\n\n" + "\n".join(table) + "\n\n## Retrieved chunks\n\n" + "\n\n".join(details) + "\n",
+        encoding="utf-8",
+    )
+
+    # Machine-readable copy for compare.py.
+    path.with_suffix(".json").write_text(
+        json.dumps(
+            {
+                "name": args.name,
+                "report": path.name,
+                "timestamp": now.isoformat(timespec="seconds"),
+                "index": info,
+                "llm": os.environ.get("LLM_MODEL") if args.answers else None,
+                "metrics": {
+                    "n_answerable": len(scored),
+                    "hit": {k: sum(1 for _, _, rank in scored if rank and rank <= k) for k in CUTOFFS},
+                    "mrr": mrr,
+                    "precision": mean_p,
+                    "recall": mean_r,
+                },
+                "questions": [
+                    {
+                        "id": q["id"],
+                        "answerable": q["answerable"],
+                        "rank": rank,
+                        "failure": failure_type(rank) if q["answerable"] else "n/a",
+                        "pages": [[h["source"], h["page"]] for h in hits],
+                    }
+                    for q, hits, rank in rows
+                ],
+            },
+            indent=1,
+        ),
         encoding="utf-8",
     )
 

@@ -1,3 +1,6 @@
 pymupdf
 chromadb
 openai
+pyspellchecker
+# Optional, only for EXTRACTOR=docling (large: pulls in PyTorch):
+# docling

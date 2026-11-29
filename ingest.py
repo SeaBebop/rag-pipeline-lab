@@ -1,12 +1,16 @@
 """Offline: PDFs -> chunks -> embeddings -> vector DB. Safe to re-run; it rebuilds the collection."""
+import json
+import os
 import sys
+from pathlib import Path
 
 from chunking import split_text
 from extract import PAPERS_DIR, extract_pages
-from store import embed, get_collection
+from store import DB_PATH, embed, get_collection
 
 CHUNK_SIZE = 1000  # characters
 OVERLAP = 150
+INDEX_INFO = Path(DB_PATH) / "index_info.json"
 
 
 def main():
@@ -35,6 +39,22 @@ def main():
             embeddings=embed(texts[start:end]),
         )
     print(f"Stored {collection.count()} chunks in the vector DB.")
+    # Record how this index was built so eval reports state it instead of guessing.
+    INDEX_INFO.write_text(
+        json.dumps(
+            {
+                "extractor": os.environ.get("EXTRACTOR", "pymupdf"),
+                "chunk_size": CHUNK_SIZE,
+                "overlap": OVERLAP,
+                "n_chunks": collection.count(),
+            }
+        ),
+        encoding="utf-8",
+    )
+
+
+def read_index_info() -> dict:
+    return json.loads(INDEX_INFO.read_text(encoding="utf-8")) if INDEX_INFO.exists() else {}
 
 
 if __name__ == "__main__":
