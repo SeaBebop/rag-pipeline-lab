@@ -32,17 +32,17 @@
   },
   "lenient": {
    "hit": {
-    "1": 4,
-    "3": 9,
-    "5": 9,
-    "10": 9
+    "1": 7,
+    "3": 10,
+    "5": 10,
+    "10": 10
    },
-   "mrr": 0.6333333333333333,
+   "mrr": 0.8333333333333334,
    "precision": {
-    "1": 0.4,
-    "3": 0.4333333333333333,
-    "5": 0.38,
-    "10": 0.32
+    "1": 0.7,
+    "3": 0.6,
+    "5": 0.52,
+    "10": 0.48
    }
   }
  },
@@ -149,7 +149,7 @@
    "id": "q3",
    "answerable": true,
    "rank": 2,
-   "rank_lenient": 2,
+   "rank_lenient": 1,
    "failure": "poor_rank",
    "pages": [
     [
@@ -345,7 +345,7 @@
    "id": "q7",
    "answerable": true,
    "rank": 2,
-   "rank_lenient": 2,
+   "rank_lenient": 1,
    "failure": "poor_rank",
    "pages": [
     [
@@ -394,7 +394,7 @@
    "id": "q8",
    "answerable": true,
    "rank": null,
-   "rank_lenient": null,
+   "rank_lenient": 1,
    "failure": "retrieval_miss",
    "pages": [
     [

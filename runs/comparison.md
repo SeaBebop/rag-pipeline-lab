@@ -2,10 +2,10 @@
 
 | run | extractor | chunk | hit@1 | hit@5 | MRR | P@5 | R@5 | lenient MRR | lenient P@5 | faithful |
 |---|---|---|---|---|---|---|---|---|---|---|
-| baseline-v0 | pymupdf | page 1000/150 | 6/10 | 9/10 | 0.73 | 0.40 | 0.71 | 0.73 | 0.40 | 13/14 |
-| docling-v1 | docling | page 1000/150 | 4/10 | 9/10 | 0.63 | 0.38 | 0.61 | 0.63 | 0.38 | 13/14 |
-| docling-clean-v2 | docling | page 1000/150 | 5/10 | 9/10 | 0.68 | 0.40 | 0.73 | 0.68 | 0.40 | 13/14 |
-| section-v3 | docling | section 1000/150 | 5/10 | 9/10 | 0.61 | 0.30 | 0.75 | 0.61 | 0.30 | - |
+| baseline-v0 | pymupdf | page 1000/150 | 6/10 | 9/10 | 0.73 | 0.40 | 0.71 | 0.93 | 0.54 | 13/14 |
+| docling-v1 | docling | page 1000/150 | 4/10 | 9/10 | 0.63 | 0.38 | 0.61 | 0.83 | 0.52 | 13/14 |
+| docling-clean-v2 | docling | page 1000/150 | 5/10 | 9/10 | 0.68 | 0.40 | 0.73 | 0.88 | 0.50 | 13/14 |
+| section-v3 | docling | section 1000/150 | 5/10 | 9/10 | 0.61 | 0.30 | 0.75 | 0.82 | 0.54 | - |
 
 ## First-hit rank per question (miss = expected page not retrieved)
 
