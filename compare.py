@@ -38,16 +38,18 @@ def main():
 
     lines = [
         "# Experiment comparison\n",
-        "| run | extractor | chunk | hit@1 | hit@5 | MRR | P@5 | R@5 | faithful |",
-        "|---|---|---|---|---|---|---|---|---|",
+        "| run | extractor | chunk | hit@1 | hit@5 | MRR | P@5 | R@5 | lenient MRR | lenient P@5 | faithful |",
+        "|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for r in runs:
         m, idx, n = r["metrics"], r["index"], r["metrics"]["n_answerable"]
         review = RUNS_DIR / r.get("review_report", r["report"])
+        len_m = m.get("lenient")
+        lenient = f"{len_m['mrr']:.2f} | {len_m['precision']['5']:.2f}" if len_m else "- | -"
         lines.append(
             f"| {label(r)} | {idx.get('extractor', '?')} | {idx.get('chunking', 'page')} {idx.get('chunk_size', '?')}/{idx.get('overlap', '?')} "
             f"| {m['hit']['1']}/{n} | {m['hit']['5']}/{n} | {m['mrr']:.2f} "
-            f"| {m['precision']['5']:.2f} | {m['recall']['5']:.2f} | {faithfulness(review)} |"
+            f"| {m['precision']['5']:.2f} | {m['recall']['5']:.2f} | {lenient} | {faithfulness(review)} |"
         )
 
     lines += ["", "## First-hit rank per question (miss = expected page not retrieved)", ""]

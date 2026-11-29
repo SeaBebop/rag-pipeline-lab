@@ -30,6 +30,21 @@
    "3": 0.5166666666666667,
    "5": 0.75,
    "10": 0.8555555555555555
+  },
+  "lenient": {
+   "hit": {
+    "1": 5,
+    "3": 6,
+    "5": 9,
+    "10": 10
+   },
+   "mrr": 0.6126190476190476,
+   "precision": {
+    "1": 0.5,
+    "3": 0.3,
+    "5": 0.3,
+    "10": 0.3
+   }
   }
  },
  "questions": [
@@ -37,6 +52,7 @@
    "id": "q1",
    "answerable": true,
    "rank": 1,
+   "rank_lenient": 1,
    "failure": "ok",
    "pages": [
     [
@@ -85,6 +101,7 @@
    "id": "q2",
    "answerable": true,
    "rank": 5,
+   "rank_lenient": 5,
    "failure": "poor_rank",
    "pages": [
     [
@@ -133,6 +150,7 @@
    "id": "q3",
    "answerable": true,
    "rank": 4,
+   "rank_lenient": 4,
    "failure": "poor_rank",
    "pages": [
     [
@@ -181,6 +199,7 @@
    "id": "q4",
    "answerable": true,
    "rank": 1,
+   "rank_lenient": 1,
    "failure": "ok",
    "pages": [
     [
@@ -229,6 +248,7 @@
    "id": "q5",
    "answerable": true,
    "rank": 3,
+   "rank_lenient": 3,
    "failure": "poor_rank",
    "pages": [
     [
@@ -277,6 +297,7 @@
    "id": "q6",
    "answerable": true,
    "rank": 1,
+   "rank_lenient": 1,
    "failure": "ok",
    "pages": [
     [
@@ -325,6 +346,7 @@
    "id": "q7",
    "answerable": true,
    "rank": 5,
+   "rank_lenient": 5,
    "failure": "poor_rank",
    "pages": [
     [
@@ -373,6 +395,7 @@
    "id": "q8",
    "answerable": true,
    "rank": 1,
+   "rank_lenient": 1,
    "failure": "ok",
    "pages": [
     [
@@ -421,6 +444,7 @@
    "id": "q9",
    "answerable": true,
    "rank": 1,
+   "rank_lenient": 1,
    "failure": "ok",
    "pages": [
     [
@@ -469,6 +493,7 @@
    "id": "q10",
    "answerable": false,
    "rank": null,
+   "rank_lenient": null,
    "failure": "n/a",
    "pages": [
     [
@@ -517,6 +542,7 @@
    "id": "q11",
    "answerable": true,
    "rank": 7,
+   "rank_lenient": 7,
    "failure": "poor_rank",
    "pages": [
     [
@@ -565,6 +591,7 @@
    "id": "q12",
    "answerable": false,
    "rank": null,
+   "rank_lenient": null,
    "failure": "n/a",
    "pages": [
     [
@@ -613,6 +640,7 @@
    "id": "q13",
    "answerable": false,
    "rank": null,
+   "rank_lenient": null,
    "failure": "n/a",
    "pages": [
     [
@@ -661,6 +689,7 @@
    "id": "q14",
    "answerable": false,
    "rank": null,
+   "rank_lenient": null,
    "failure": "n/a",
    "pages": [
     [

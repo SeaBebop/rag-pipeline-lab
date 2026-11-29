@@ -16,42 +16,10 @@ from ingest import CHUNK_SIZE, OVERLAP, read_index_info
 from query import build_prompt, generate, retrieve
 from store import EMBED_MODEL
 
+from scoring import CUTOFFS, compute_metrics, expected_of, failure_type
+
 QUESTIONS = Path("eval/questions.jsonl")
 RUNS_DIR = Path("runs")
-CUTOFFS = (1, 3, 5, 10)
-
-
-def expected_of(q: dict) -> list[dict]:
-    """Normalise to [{"source": ..., "pages": [...]}]; older questions use source + expected_pages."""
-    if q.get("expected"):
-        return q["expected"]
-    return [{"source": q["source"], "pages": q["expected_pages"]}] if q.get("expected_pages") else []
-
-
-def first_hit_rank(hits: list[dict], expected: list[dict]) -> int | None:
-    for rank, h in enumerate(hits, 1):
-        if any(h["source"] == e["source"] and h["page"] in e["pages"] for e in expected):
-            return rank
-    return None
-
-
-def precision_at(hits: list[dict], expected: list[dict], k: int) -> float:
-    """Share of the top-k chunks that come from an expected page."""
-    relevant = sum(any(h["source"] == e["source"] and h["page"] in e["pages"] for e in expected) for h in hits[:k])
-    return relevant / k
-
-
-def recall_at(hits: list[dict], expected: list[dict], k: int) -> float:
-    """Share of the expected pages that appear in the top-k chunks."""
-    wanted = {(e["source"], p) for e in expected for p in e["pages"]}
-    found = {(h["source"], h["page"]) for h in hits[:k]} & wanted
-    return len(found) / len(wanted)
-
-
-def failure_type(rank: int | None) -> str:
-    if rank is None:
-        return "retrieval_miss"
-    return "poor_rank" if rank > 1 else "ok"
 
 
 if __name__ == "__main__":
@@ -66,25 +34,26 @@ if __name__ == "__main__":
     questions = [json.loads(line) for line in QUESTIONS.read_text(encoding="utf-8").splitlines() if line.strip()]
     max_k = max(CUTOFFS + (args.k,))
 
-    rows, answers = [], {}
+    all_hits, answers = {}, {}
     for q in questions:
-        hits = retrieve(q["question"], max_k)
-        rank = first_hit_rank(hits, expected_of(q)) if q["answerable"] else None
-        rows.append((q, hits, rank))
+        all_hits[q["id"]] = retrieve(q["question"], max_k)
         if args.answers:
-            answers[q["id"]] = generate(build_prompt(q["question"], hits[: args.k]))
+            answers[q["id"]] = generate(build_prompt(q["question"], all_hits[q["id"]][: args.k]))
 
+    metrics = compute_metrics(questions, {i: [(h["source"], h["page"]) for h in hs] for i, hs in all_hits.items()})
+    ranks = {r["id"]: r["rank"] for r in metrics["questions"]}
+    rows = [(q, all_hits[q["id"]], ranks[q["id"]]) for q in questions]
     scored = [r for r in rows if r[0]["answerable"]]
-    summary = [
-        f"- hit@{k}: {sum(1 for _, _, rank in scored if rank and rank <= k)}/{len(scored)}" for k in CUTOFFS
-    ]
-    mrr = sum(1 / rank for _, _, rank in scored if rank) / len(scored)
-    summary.append(f"- MRR: {mrr:.2f}")
+    n = metrics["n_answerable"]
+
     # Precision/recall are page-level and low by design: few pages are relevant per question.
-    mean_p = {k: sum(precision_at(h, expected_of(q), k) for q, h, _ in scored) / len(scored) for k in CUTOFFS}
-    mean_r = {k: sum(recall_at(h, expected_of(q), k) for q, h, _ in scored) / len(scored) for k in CUTOFFS}
-    summary += [f"- precision@{k}: {mean_p[k]:.2f}" for k in CUTOFFS]
-    summary += [f"- recall@{k}: {mean_r[k]:.2f}" for k in CUTOFFS]
+    summary = [f"- hit@{k}: {metrics['hit'][k]}/{n}" for k in CUTOFFS] + [f"- MRR: {metrics['mrr']:.2f}"]
+    summary += [f"- precision@{k}: {metrics['precision'][k]:.2f}" for k in CUTOFFS]
+    summary += [f"- recall@{k}: {metrics['recall'][k]:.2f}" for k in CUTOFFS]
+    len_m = metrics["lenient"]
+    summary += ["", "Lenient (expected + supporting pages count as relevant):"]
+    summary += [f"- hit@{k}: {len_m['hit'][k]}/{n}" for k in (1, 5)] + [f"- MRR: {len_m['mrr']:.2f}"]
+    summary += [f"- precision@5: {len_m['precision'][5]:.2f}"]
 
     failures = [
         f"| {q['id']} | {failure_type(rank)} | {rank or '-'} | {', '.join(f'p{h['page']}' for h in hits[:args.k])} |"
@@ -151,23 +120,8 @@ if __name__ == "__main__":
                 "timestamp": now.isoformat(timespec="seconds"),
                 "index": info,
                 "llm": os.environ.get("LLM_MODEL") if args.answers else None,
-                "metrics": {
-                    "n_answerable": len(scored),
-                    "hit": {k: sum(1 for _, _, rank in scored if rank and rank <= k) for k in CUTOFFS},
-                    "mrr": mrr,
-                    "precision": mean_p,
-                    "recall": mean_r,
-                },
-                "questions": [
-                    {
-                        "id": q["id"],
-                        "answerable": q["answerable"],
-                        "rank": rank,
-                        "failure": failure_type(rank) if q["answerable"] else "n/a",
-                        "pages": [[h["source"], h["page"]] for h in hits],
-                    }
-                    for q, hits, rank in rows
-                ],
+                "metrics": {k: v for k, v in metrics.items() if k != "questions"},
+                "questions": metrics["questions"],
             },
             indent=1,
         ),
