@@ -9,6 +9,7 @@ One entry per experiment. Each change is evaluated on the same hand-labeled ques
 | `baseline-v0` | Starting pipeline: PyMuPDF, recursive chunking (1000/150), MiniLM embeddings | 6/10 | 9/10 | 0.73 | 13/14 | [eval_2026-11-27_195808](../runs/eval_2026-11-27_195808.md) |
 | `docling-v1` | Extractor: Docling with formula-to-LaTeX | 4/10 | 9/10 | 0.63 | 13/14 | [eval_2026-11-28_213641](../runs/eval_2026-11-28_213641.md) |
 | `docling-clean-v2` | Docling + cleaning (footnotes, image markers, ligatures, naïve) | 5/10 | 9/10 | 0.68 | 13/14 | [eval_2026-11-29_142205](../runs/eval_2026-11-29_142205.md) |
+| `section-v3` | Section-based chunking on cleaned Docling text | 5/10 | 9/10 | 0.61 | 14/14 | [eval_2026-11-29_191008](../runs/eval_2026-11-29_191008.md) |
 
 ## baseline-v0
 
@@ -51,5 +52,22 @@ What the baseline showed:
 - New in the eval: precision@k, recall@k, per-run JSON, and `compare.py` for the table across runs.
 
 **Decision:** keep the cleaning. Next: section-based chunking for q2, then query rewriting for q8/q9/q11.
+
+## section-v3: section-based chunking
+
+**Question:** does keeping whole sections together (across page breaks) fix q2, where the answer paragraph was split by a chunk boundary?
+
+**Setup:** `CHUNKING=section` splits the Docling text at `#` headings and packs whole paragraphs into chunks of at most 1000 characters (`split_sections` in `chunking.py`). A chunk is cited to the page where it starts. There is no overlap between chunks, since they end at paragraph breaks. Retrieval is still plain vector search (not hybrid). The extractor and cleaning are the same as `docling-clean-v2`.
+
+**Result:**
+
+- **Faithfulness 14/14**, the first fully faithful run. q2 is now correct: the paragraph with "31% miscoverage" and the widening factor sits in one chunk.
+- **Ranking got worse on paper.** MRR 0.68 to 0.61 and precision@5 0.40 to 0.30. q2, q3, q7 and q11 moved down, while q8 and q9 moved up (q8 went from a miss to rank 1).
+- **Strict versus lenient.** Lenient precision@5 is 0.54, level with the baseline. The chunks are often on useful pages that are not the labeled answer page, which the strict metric counts as misses.
+- **Retrieval rank and answer quality disagree.** q2's answer chunk ranked 5th by distance, but the LLM sees all top-5 chunks and used it correctly. Rank matters less when k is large enough to include the answer.
+
+**Decision:** keep section chunking, since the answers improved even though strict ranking did not. Next: query rewriting for q9 and q11, and checking how often the answer chunk falls outside the top 5.
+
+**Caveat:** the supporting labels were written after seeing retrieval results, so strict metrics are the headline and lenient is secondary. Only 10 answerable questions, page-level labels, one labeler.
 
 
