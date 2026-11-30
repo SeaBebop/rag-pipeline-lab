@@ -7,7 +7,7 @@ The goal is less "build a chatbot" and more "learn what actually moves retrieval
 ## Approach
 
 - **Built from parts, not a framework.** PDF extraction, chunking, embedding, storage, retrieval and prompting are separate small modules, so each can be swapped and tested alone.
-- **Hand-labeled ground truth.** Questions and expected source pages were written by hand, and answers are reviewed by hand for faithfulness. Page labels for the 14 questions are in `eval/questions.jsonl`.
+- **Hand-labeled ground truth.** Questions and expected source pages were written by hand, and answers are reviewed by hand for faithfulness, then cross-checked by an LLM judge. Labels for the 14 questions are in `eval/questions.jsonl`.
 - **One change at a time.** Each experiment re-runs the same eval, every run is saved in `runs/` (Markdown report plus JSON), and each version is a git tag.
 - **Grounded answers.** The LLM is told to answer only from the numbered sources and to refuse when they don't contain the answer. Refusal cases are part of the eval.
 - **Failures are diagnosed, not just counted.** Each report lists retrieval misses and poorly ranked questions, and the write-up traces failures to causes.
@@ -18,13 +18,13 @@ Questions: 10 answerable, 4 not answerable from the sources. Metrics: hit@k, MRR
 
 **Page-level scoring** (the original labels):
 
-| Version | Change | hit@1 | hit@3 | hit@5 | MRR | Faithful |
-|---|---|---|---|---|---|---|
-| `baseline-v0` | PyMuPDF, 1000-char chunks, vector search | 6/10 | 9/10 | 9/10 | 0.73 | 13/14 |
-| `docling-v1` | Docling extractor (equations as LaTeX) | 4/10 | 9/10 | 9/10 | 0.63 | 13/14 |
-| `docling-clean-v2` | + text cleaning (footnotes, ligatures) | 5/10 | 9/10 | 9/10 | 0.68 | 13/14 |
-| `section-v3` | + section-based chunking | 5/10 | 6/10 | 9/10 | 0.61 | 14/14 |
-| `hybrid-v4` | + hybrid retrieval (vector + BM25) | 5/10 | 10/10 | 10/10 | 0.70 | 14/14 |
+| Version | Change | hit@1 | hit@3 | hit@5 | MRR | Faithful (first review) | Faithful (strict re-review) |
+|---|---|---|---|---|---|---|---|
+| `baseline-v0` | PyMuPDF, 1000-char chunks, vector search | 6/10 | 9/10 | 9/10 | 0.73 | 13/14 | 11/14 |
+| `docling-v1` | Docling extractor (equations as LaTeX) | 4/10 | 9/10 | 9/10 | 0.63 | 13/14 | 12/14 |
+| `docling-clean-v2` | + text cleaning (footnotes, ligatures) | 5/10 | 9/10 | 9/10 | 0.68 | 13/14 | 10/14 |
+| `section-v3` | + section-based chunking | 5/10 | 6/10 | 9/10 | 0.61 | 14/14 | 10/14 |
+| `hybrid-v4` | + hybrid retrieval (vector + BM25) | 5/10 | 10/10 | 10/10 | 0.70 | 14/14 | 9/14 |
 
 **Evidence-based scoring** (same runs, re-scored by whether verbatim answer fragments from the paper appear in the retrieved chunks, independent of page numbers and chunk size):
 
@@ -40,11 +40,11 @@ Page labels were the first scoring method. They break down for section chunks, w
 
 What the experiments showed:
 
-- **Equations were the main answer failure.** Garbled math in the PDF text made the model misuse a formula (q6). Docling's LaTeX output fixed it.
+- **Equation handling is mixed.** Docling's LaTeX output gave a correct q6 answer in `docling-v1`, but under the strict re-review the later versions again described the identity in the wrong form. Math questions remain the weakest area.
 - **A chunk boundary broke q2.** The answer paragraph was split across a page break. Section-based chunking fixed it.
 - **Hybrid search is the best retrieval setup under evidence scoring** (MRR 0.60 against 0.48 for the baseline, hit@3 9/10 against 6/10), with no meaningful latency cost (about 128 ms retrieval). Under page scoring the gain is smaller: it recovers to about the baseline.
-- **Raw Docling hurt retrieval under both scoring methods,** and cleaning recovered only part of it. The extraction fix traded some retrieval quality for correct math.
-- **Answer faithfulness improved from 13/14 to 14/14.**
+- **Raw Docling hurt retrieval under both scoring methods,** and cleaning recovered only part of it.
+- **Better retrieval did not make answers more faithful.** An LLM judge disagreed with 15 of my 70 faithfulness marks, always on the strict side. After re-reading those 15 against the chunks, faithfulness is 11/14 for the baseline and 9/14 for `hybrid-v4`. The answer model often adds causal reasoning or the wrong procedure that no retrieved chunk states, so a stricter answer prompt is the next thing to test.
 
 Details and per-experiment analysis: [docs/results.md](docs/results.md). Side-by-side table with precision, recall and latency: [runs/comparison.md](runs/comparison.md). Raw reports: [runs/](runs).
 
@@ -53,6 +53,7 @@ Details and per-experiment analysis: [docs/results.md](docs/results.md). Side-by
 - Only 10 answerable questions, so one rank change moves MRR by about 0.05. Differences between versions are suggestive, not conclusive.
 - Labels come from one person. The `supporting` page labels and the evidence fragments were written after seeing retrieval results and reviewing answers, so neither is a blind label. Page-based strict metrics and evidence metrics are reported side by side.
 - Evidence matching counts a chunk only if it contains a fragment, so an answer split across two chunks can score as a miss (q3 is one such case in every version).
+- Faithfulness is judged by one reviewer plus one LLM judge. The strict re-review covered only the 15 answers where they disagreed. The baseline was first reviewed on chunk displays truncated to 400 characters. See [docs/results.md](docs/results.md#faithfulness-re-review).
 - Two papers only, so results may not transfer to other documents.
 - Docling extraction is slow on CPU (over 2 hours for both papers), so it is cached in `out/docling/`.
 
@@ -66,6 +67,7 @@ Details and per-experiment analysis: [docs/results.md](docs/results.md). Side-by
 | Retrieve | `query.py`, `hybrid.py` | Vector search, or hybrid with BM25 and rank fusion (`RETRIEVAL=hybrid`) |
 | Evaluate | `run_eval.py`, `scoring.py`, `evidence.py` | Page-based hit@k, MRR, precision/recall@k (strict and lenient); evidence-based hit@k, MRR, coverage; latency, tokens |
 | Compare | `compare.py`, `rescore.py`, `evidence_eval.py` | Comparison table across runs; re-score saved runs after label changes; add evidence scores to older runs |
+| Judge | `judge.py` | LLM-as-judge faithfulness check against the hand reviews (`JUDGE_MODEL`); strict re-review record in `eval/faithfulness_review.json` |
 
 ## Run it
 

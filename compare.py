@@ -11,13 +11,27 @@ from pathlib import Path
 
 RUNS_DIR = Path("runs")
 REVIEW = re.compile(r"My review: faithful \(y/n\):\s*([yn])", re.IGNORECASE)
+FAITH_REVIEW = Path("eval/faithfulness_review.json")
+HARD = {"wrong", "misattribution"}
 
 
-def faithfulness(report: Path) -> str:
+def faithfulness(report: Path) -> tuple[int, int] | None:
+    """(faithful, reviewed) from the hand marks in a run report."""
     if not report.exists():
-        return "-"
+        return None
     marks = REVIEW.findall(report.read_text(encoding="utf-8"))
-    return f"{sum(m.lower() == 'y' for m in marks)}/{len(marks)}" if marks else "-"
+    return (sum(m.lower() == "y" for m in marks), len(marks)) if marks else None
+
+
+def faithfulness_cells(name: str, report: Path) -> str:
+    """Original mark | after strict re-review | hard errors, for the comparison table."""
+    base = faithfulness(report)
+    if not base:
+        return "- | - | -"
+    entries = [x for x in json.loads(FAITH_REVIEW.read_text(encoding="utf-8"))["reviews"] if x["run"] == name] if FAITH_REVIEW.exists() else []
+    reviewed = base[0] - sum(x["original"] == "y" and x["reviewed"] == "n" for x in entries)
+    hard = sum(x["severity"] in HARD for x in entries)
+    return f"{base[0]}/{base[1]} | {reviewed}/{base[1]} | {hard}"
 
 
 def main():
@@ -38,8 +52,8 @@ def main():
 
     lines = [
         "# Experiment comparison\n",
-        "| run | extractor | chunk | retrieval | hit@1 | hit@5 | MRR | P@5 | R@5 | lenient MRR | lenient P@5 | faithful | retr. ms (median) | gen s (median) | tokens/query |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+        "| run | extractor | chunk | retrieval | hit@1 | hit@5 | MRR | P@5 | R@5 |         lenient MRR | lenient P@5 | faithful (original) | faithful (strict re-review) | hard errors | retr. ms (median) | gen s (median) | tokens/query |",
+                "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for r in runs:
         m, idx, n = r["metrics"], r["index"], r["metrics"]["n_answerable"]
@@ -54,7 +68,7 @@ def main():
             f"| {label(r)} | {idx.get('extractor', '?')} | {idx.get('chunking', 'page')} {idx.get('chunk_size', '?')}/{idx.get('overlap', '?')} "
             f"| {r.get('retrieval', 'vector')} "
             f"| {m['hit']['1']}/{n} | {m['hit']['5']}/{n} | {m['mrr']:.2f} "
-            f"| {m['precision']['5']:.2f} | {m['recall']['5']:.2f} | {lenient} | {faithfulness(review)} "
+            f"| {m['precision']['5']:.2f} | {m['recall']['5']:.2f} | {lenient} | {faithfulness_cells(label(r), review)} "
             f"| {retr_ms} | {gen_s} | {tokens} |"
         )
 

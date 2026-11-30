@@ -4,13 +4,15 @@ One entry per experiment. Each change is evaluated on the same hand-labeled ques
 
 ## Summary
 
-| Version | Change | hit@1 | hit@5 | MRR | Answer faithfulness | Report |
-|---|---|---|---|---|---|---|
-| `baseline-v0` | Starting pipeline: PyMuPDF, recursive chunking (1000/150), MiniLM embeddings | 6/10 | 9/10 | 0.73 | 13/14 | [eval_2026-11-27_195808](../runs/eval_2026-11-27_195808.md) |
-| `docling-v1` | Extractor: Docling with formula-to-LaTeX | 4/10 | 9/10 | 0.63 | 13/14 | [eval_2026-11-28_213641](../runs/eval_2026-11-28_213641.md) |
-| `docling-clean-v2` | Docling + cleaning (footnotes, image markers, ligatures, naïve) | 5/10 | 9/10 | 0.68 | 13/14 | [eval_2026-11-29_142205](../runs/eval_2026-11-29_142205.md) |
-| `section-v3` | Section-based chunking on cleaned Docling text | 5/10 | 9/10 | 0.61 | 14/14 | [eval_2026-11-29_191008](../runs/eval_2026-11-29_191008.md) |
-| `hybrid-v4` | Hybrid retrieval (vector + BM25, RRF) on section chunks | 5/10 | 10/10 | 0.70 | 14/14 | [eval_2026-11-29_194722](../runs/eval_2026-11-29_194722.md) |
+| Version | Change | hit@1 | hit@5 | MRR | Faithful (original) | Faithful (strict re-review) | Report |
+|---|---|---|---|---|---|---|---|
+| `baseline-v0` | Starting pipeline: PyMuPDF, recursive chunking (1000/150), MiniLM embeddings | 6/10 | 9/10 | 0.73 | 13/14 | 11/14 | [eval_2026-11-27_195808](../runs/eval_2026-11-27_195808.md) |
+| `docling-v1` | Extractor: Docling with formula-to-LaTeX | 4/10 | 9/10 | 0.63 | 13/14 | 12/14 | [eval_2026-11-28_213641](../runs/eval_2026-11-28_213641.md) |
+| `docling-clean-v2` | Docling + cleaning (footnotes, image markers, ligatures, naïve) | 5/10 | 9/10 | 0.68 | 13/14 | 10/14 | [eval_2026-11-29_142205](../runs/eval_2026-11-29_142205.md) |
+| `section-v3` | Section-based chunking on cleaned Docling text | 5/10 | 9/10 | 0.61 | 14/14 | 10/14 | [eval_2026-11-29_191008](../runs/eval_2026-11-29_191008.md) |
+| `hybrid-v4` | Hybrid retrieval (vector + BM25, RRF) on section chunks | 5/10 | 10/10 | 0.70 | 14/14 | 9/14 | [eval_2026-11-29_194722](../runs/eval_2026-11-29_194722.md) |
+
+"Faithful (original)" is the first hand review of each report. "Faithful (strict re-review)" applies a stricter support-per-claim rule after an LLM judge disagreed on 15 answers; see [Faithfulness re-review](#faithfulness-re-review). The original-column figures in the experiment sections below are the first reviews.
 
 ## baseline-v0
 
@@ -62,12 +64,12 @@ What the baseline showed:
 
 **Result:**
 
-- **Faithfulness 14/14**, the first fully faithful run. q2 is now correct: the paragraph with "31% miscoverage" and the widening factor sits in one chunk.
+- **Faithfulness 14/14 on the first review** (9 to 10 of 14 under the strict re-review, see below). q2 is now correct: the paragraph with "31% miscoverage" and the widening factor sits in one chunk.
 - **Ranking got worse on paper.** MRR 0.68 to 0.61 and precision@5 0.40 to 0.30. q2, q3, q7 and q11 moved down, while q8 and q9 moved up (q8 went from a miss to rank 1).
 - **Strict versus lenient.** Lenient precision@5 is 0.54, level with the baseline. The chunks are often on useful pages that are not the labeled answer page, which the strict metric counts as misses.
 - **Retrieval rank and answer quality disagree.** q2's answer chunk ranked 5th by distance, but the LLM sees all top-5 chunks and used it correctly. Rank matters less when k is large enough to include the answer.
 
-**Decision:** keep section chunking, since the answers improved even though strict ranking did not. Next: query rewriting for q9 and q11, and checking how often the answer chunk falls outside the top 5.
+**Decision:** keep section chunking for the q2 chunk-boundary fix, even though strict ranking did not improve. Under the later strict re-review its faithfulness is 10/14, not better than the baseline.
 
 **Caveat:** the supporting labels were written after seeing retrieval results, so strict metrics are the headline and lenient is secondary. Only 10 answerable questions, page-level labels, one labeler.
 
@@ -84,7 +86,7 @@ What the baseline showed:
 - Every answer page is now in the top 3 (hit@3 6/10 to 10/10) and hit@5 reached 10/10. MRR recovered from 0.61 to 0.70, near the baseline's 0.73. Lenient MRR is 0.87.
 - q8 and q9 (Benavoli) are at rank 1. q4 and q5 are at rank 1.
 - hit@1 is unchanged at 5/10, and q1, q2 and q3 ranked a little lower. With 10 answerable questions these shifts are within noise.
-- Answers: 14/14 reviewed answers faithful.
+- Answers: 14/14 faithful on the first review, 9/14 under the strict re-review.
 - **Cost of the change is negligible:** retrieval median 128 ms (vector was about 126 ms). The corpus is small, so every chunk is scored directly.
 - Generation: median 1.6 s, about 1,080 prompt and 150 completion tokens per query.
 
@@ -118,9 +120,37 @@ What the baseline showed:
 - Fragments were written after the answers had been reviewed, so they are not blind labels. 10 questions, one labeler.
 - The fragment "coverage far below" (q1) appears in 4 chunks on page 1, so it is weak evidence on its own.
 
+## Faithfulness re-review
+
+**Why:** faithfulness had been judged by one person, and the later versions all scored 13/14 or 14/14. A second model (`gpt-6-luna`) was asked to judge each of the 70 answers (14 questions, 5 versions) against the exact chunks the answer model saw, and its verdicts were compared with the hand marks (`judge.py`, `runs/judge_results.md`).
+
+**Judge versus hand review:** 55/70 agreed. All 15 disagreements went one way: the judge said unfaithful where the hand mark said faithful. The judge never called faithful an answer that was marked unfaithful.
+
+**A bug found on the way:** the baseline report displayed chunks cut to 400 characters, although the model saw the full 1000-character chunks (q2's answer quoted numbers that appear only in the full chunk). The first judge run used the truncated text, giving 5/14 agreement on the baseline. After the judge was given the full chunks, agreement was 12/14. The baseline hand review had also been done on the truncated display, so it deserves slightly less weight.
+
+**Re-review:** each of the 15 disagreements was re-read against the chunks with a strict rule: every claim must be supported by a retrieved chunk, and inference beyond the text, wrong procedures and wrong attributions count as unfaithful. All 15 were changed to unfaithful, and tagged by severity in `eval/faithfulness_review.json`. The original marks remain in each run report. The answers where the judge and the hand mark agreed were not re-read.
+
+| Version | Original | Strict re-review | Hard errors (wrong or misattributed) |
+|---|---|---|---|
+| `baseline-v0` | 13/14 | 11/14 | 2 |
+| `docling-v1` | 13/14 | 12/14 | 1 |
+| `docling-clean-v2` | 13/14 | 10/14 | 3 |
+| `section-v3` | 14/14 | 10/14 | 2 |
+| `hybrid-v4` | 14/14 | 9/14 | 2 |
+
+**What it shows**
+
+- **The earlier claim that faithfulness improved from 13/14 to 14/14 does not hold.** Under the strict rule there is no improvement and, if anything, a drift downward (11 to 9). The differences are 1 to 2 answers out of 14, so this is weak evidence either way.
+- **The q6 fix did not hold under the strict rule.** Only `docling-v1` passes q6. `docling-clean-v2`, `section-v3` and `hybrid-v4` were all flagged for describing the holdout identity in the wrong form (a sum, or a bias-variance split, where Lemma 3 gives a difference). The earlier "q6 fixed" statements in the sections above reflect the first review.
+- **Answer length does not explain it:** median answer length is 114 to 128 words in every version.
+- **The failure types are consistent.** Many are causal or procedural overreach on "why" questions (q5, q7), statements of the identity in the wrong form (q6), and q8 citing Bates for a claim that comes from Benavoli. Several answers were right in outcome but supported by reasoning no chunk contains (baseline q3, docling-v1 q5).
+- **Distance does not reach the model:** the prompt contains only the source name, page and chunk text, so nothing in the prompt depends on retrieval distance.
+- The severity tags for the three originally unfaithful answers (baseline q6, docling-v1 q2, docling-clean-v2 q2) were drafted by the assistant. The other 15 come from the reviewer's notes.
+
 ## Limitations
 
 - 10 answerable questions, so one rank change moves MRR by about 0.05. Differences between versions are suggestive, not conclusive.
 - Page-level labels from one labeler. The `supporting` labels were added after seeing retrieval results, so strict metrics are the headline and lenient ones are secondary.
 - Only two papers, so results may not transfer to other documents.
+- Faithfulness judgements are by one reviewer plus one LLM judge. The strict re-review covered only the 15 answers where they disagreed, so answers that both marked faithful may still contain overreach. The baseline review was done on truncated chunk displays.
 - Latency is measured on one CPU machine, with a warm-up call excluded.

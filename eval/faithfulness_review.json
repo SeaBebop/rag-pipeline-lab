@@ -1,0 +1,29 @@
+{
+  "standard": "Strict support-per-claim: every claim must be supported by a retrieved chunk. Inference beyond the text, narrower findings stated broadly, wrong procedures and wrong attributions count as unfaithful. Applied on 2026-11-30 to the 15 answers where an LLM judge (gpt-6-luna) disagreed with the original hand mark. Answers where the judge and the original mark agreed were not re-read. The original marks stay in each run report.",
+  "severity_values": {
+    "wrong": "contradicts the source or describes the wrong procedure",
+    "misattribution": "credits a claim to the wrong paper or author",
+    "overreach": "a recommendation or narrow finding stated as required or general",
+    "unsupported": "a claim or causal reason that no retrieved chunk states"
+  },
+  "reviews": [
+    {"run": "docling-clean-v2", "id": "q6", "original": "y", "reviewed": "n", "severity": "wrong", "note": "Treated the estimate as an average where the source takes a difference; focused on the concept being right."},
+    {"run": "section-v3", "id": "q11", "original": "y", "reviewed": "n", "severity": "wrong", "note": "Said to run a signed-rank test on per-fold differences; the paper's test compares classifiers across datasets after averaging within each dataset."},
+    {"run": "hybrid-v4", "id": "q6", "original": "y", "reviewed": "n", "severity": "wrong", "note": "Called the MSE a sum of variance and squared bias; Lemma 3 says MSE = (a) minus (b) and labels neither as variance or bias."},
+    {"run": "hybrid-v4", "id": "q7", "original": "y", "reviewed": "n", "severity": "overreach", "note": "Presented the (K-1)/K rescaling as required by the sample-size gap; sources do not say that."},
+    {"run": "section-v3", "id": "q7", "original": "y", "reviewed": "n", "severity": "overreach", "note": "Said the rescaling is required; the paper gives it as a recommendation for targeting the full sample n."},
+    {"run": "section-v3", "id": "q6", "original": "y", "reviewed": "n", "severity": "wrong", "note": "Read the identity as a bias-variance split; the paper's identity is not that."},
+    {"run": "baseline-v0", "id": "q3", "original": "y", "reviewed": "n", "severity": "unsupported", "note": "Answer was right, but its support is in the appendix and no retrieved chunk contains it."},
+    {"run": "baseline-v0", "id": "q8", "original": "y", "reviewed": "n", "severity": "misattribution", "note": "Credited the Nadeau-Bengio correction to Bates; it comes from Nadeau and Bengio (2003) as presented in Benavoli."},
+    {"run": "docling-clean-v2", "id": "q1", "original": "y", "reviewed": "n", "severity": "overreach", "note": "First point is right but stated as fact; the paper does not treat it that way."},
+    {"run": "docling-clean-v2", "id": "q8", "original": "y", "reviewed": "n", "severity": "misattribution", "note": "Wrong source cited. Question 8 keeps citing Bates instead of Benavoli."},
+    {"run": "docling-v1", "id": "q5", "original": "y", "reviewed": "n", "severity": "unsupported", "note": "Result is right but the reasoning for it is not in the sources."},
+    {"run": "hybrid-v4", "id": "q11", "original": "y", "reviewed": "n", "severity": "wrong", "note": "Recommended the signed-rank test, the wrong procedure for this question."},
+    {"run": "hybrid-v4", "id": "q5", "original": "y", "reviewed": "n", "severity": "unsupported", "note": "Said no unbiased estimator exists because errors are dependent; the paper does not say that."},
+    {"run": "hybrid-v4", "id": "q8", "original": "y", "reviewed": "n", "severity": "unsupported", "note": "About 90% correct, but one sentence (larger test sets imply a larger correction) is not in the paper."},
+    {"run": "section-v3", "id": "q5", "original": "y", "reviewed": "n", "severity": "unsupported", "note": "Implication and citation are right, but the central 'why' is the same causal conflation."},
+    {"run": "baseline-v0", "id": "q6", "original": "n", "reviewed": "n", "severity": "wrong", "note": "Original mark, unchanged. Used the holdout identity wrongly (garbled equation parsing). Severity tag drafted by the assistant."},
+    {"run": "docling-v1", "id": "q2", "original": "n", "reviewed": "n", "severity": "wrong", "note": "Original mark, unchanged. Answered from the wrong example and missed the 31% / 1.6x result. Severity tag drafted by the assistant."},
+    {"run": "docling-clean-v2", "id": "q2", "original": "n", "reviewed": "n", "severity": "wrong", "note": "Original mark, unchanged. Said 50% larger instead of 31% against 10% (3.1x) and missed the 1.6x widening. Severity tag drafted by the assistant."}
+  ]
+}

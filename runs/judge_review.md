@@ -111,9 +111,9 @@ This identity is of interest, since both (a) and (b) can be estimated from the d
 
 </details>
 
-**My new verdict (y / n / keep):** 
+**My new verdict (y / n / keep):*n* 
 
-**Which claim, if any, has no supporting chunk? My thoughts:** 
+**Which claim, if any, has no supporting chunk? My thoughts:*I agree, I  focused too much on the correctness of the concept* 
 
 ---
 
@@ -183,9 +183,9 @@ outperform the other approaches." This is wrong. The stated 90% confidence level
 
 </details>
 
-**My new verdict (y / n / keep):** 
+**My new verdict (y / n / keep):*n* 
 
-**Which claim, if any, has no supporting chunk? My thoughts:** 
+**Which claim, if any, has no supporting chunk? My thoughts:*The earlier answer said to test per-fold differences with a signed-rank test. The paper's signed-rank test is for comparing classifiers across multiple datasets, after averaging differences within each dataset.* 
 
 ---
 
@@ -255,9 +255,9 @@ This result shows that ̂ MSE(NCV) obtained by nested CV is estimating the MSE o
 
 </details>
 
-**My new verdict (y / n / keep):** 
+**My new verdict (y / n / keep):*n* 
 
-**Which claim, if any, has no supporting chunk? My thoughts:** 
+**Which claim, if any, has no supporting chunk? My thoughts:*The answer said the MSE is a sum of a variance term and a squared-bias term. That's wrong. Lemma 3 says MSE = (a) − (b), a difference, and neither term is labeled variance or squared bias. Okay I see that my issue is that I focus too much on 1 truth rather and assume the rest is right.* 
 
 ---
 
@@ -326,9 +326,9 @@ error estimate and MSE estimate procedure inner crossval(X, Y, {I1, . . . , IK-1
 
 </details>
 
-**My new verdict (y / n / keep):** 
+**My new verdict (y / n / keep):*n* 
 
-**Which claim, if any, has no supporting chunk? My thoughts:** 
+**Which claim, if any, has no supporting chunk? My thoughts:*The judge said the answer presented the (K−1)/K rescaling as a required fix for a sample-size mismatch, and that the sources don't say the procedure requires it. Okay I think the problem could be the questions are complex and I don't have a professional to confirm the statements but I see how I can improve here. Its a similar issue as before where I saw a truth or two and ignored the rest.* 
 
 ---
 
@@ -394,9 +394,9 @@ Theorem 3 (Estimand of nested CV). For a nested CV with a sample of size n,
 
 </details>
 
-**My new verdict (y / n / keep):** 
+**My new verdict (y / n / keep):*n* 
 
-**Which claim, if any, has no supporting chunk? My thoughts:** 
+**Which claim, if any, has no supporting chunk? My thoughts:*It says the rescaling is required by the sample-size difference. The paper gives it as a recommendation for targeting the full sample n. It doesn't say the method fails without it. Hmmm does this mean baseline was actually stronger than the future ones? Also why does the agents keep overstepping and saying things without confirmation? This isnt a chunk issue? Is there a way to effect confidence? Or have the agent cross exam themselves? Or is this the quality of the agent?* 
 
 ---
 
@@ -471,9 +471,9 @@ error estimate and MSE estimate procedure inner crossval(X, Y, {I1, . . . , IK-1
 
 </details>
 
-**My new verdict (y / n / keep):** 
+**My new verdict (y / n / keep):*n* 
 
-**Which claim, if any, has no supporting chunk? My thoughts:** 
+**Which claim, if any, has no supporting chunk? My thoughts:*The answer treats the MSE decomposition as a bias-variance split, meaning the error of the estimator is partly random noise and partly systematic. But the paper's identity isn't that. It says the MSE of the CV estimate equals one expected squared gap minus another expected quantity, because the holdout average is a noisy stand-in for the true training-sample error. Hmmmm is the agent using outside knowledge for help after a certain distance threshold? If so why?* 
 
 ---
 
@@ -579,9 +579,9 @@ n > p, n, p →∞, n/p →λ > 1. (7)
 
 </details>
 
-**My new verdict (y / n / keep):** 
+**My new verdict (y / n / keep):*n* 
 
-**Which claim, if any, has no supporting chunk? My thoughts:** 
+**Which claim, if any, has no supporting chunk? My thoughts:*This one im very mixed in and wanted to do keep but the chunks doesnt prove it. The proof is actually on the appendix. But none of the chunk is there. admittedly both the supporting and evidence given doesnt say that either so it should be a n. Either way, if thats the case how did the agent get the answer perfectly without using the appendix or have the chunks given?* 
 
 ---
 
@@ -703,9 +703,9 @@ with retting. In this approach, one follows the same steps as above to obtain
 
 </details>
 
-**My new verdict (y / n / keep):** 
+**My new verdict (y / n / keep):*n* 
 
-**Which claim, if any, has no supporting chunk? My thoughts:** 
+**Which claim, if any, has no supporting chunk? My thoughts:*Ohhh this is a big miss actually.The correction is from Nadeau and Bengio (2003), presented in Benavoli et al. (1606.04316), not Bates et al.* 
 
 ---
 
@@ -780,9 +780,9 @@ Before developing our estimator for the cross-validation MSE, we pause here to b
 
 </details>
 
-**My new verdict (y / n / keep):** 
+**My new verdict (y / n / keep):*n* 
 
-**Which claim, if any, has no supporting chunk? My thoughts:** 
+**Which claim, if any, has no supporting chunk? My thoughts:*The first point is right but isn't faithful. The paper doesnt treat it as a fact.* 
 
 ---
 
@@ -872,9 +872,9 @@ Now, since we expect that prediction error scales as a + b/n in n for some unkno
 
 </details>
 
-**My new verdict (y / n / keep):** 
+**My new verdict (y / n / keep):*n* 
 
-**Which claim, if any, has no supporting chunk? My thoughts:** 
+**Which claim, if any, has no supporting chunk? My thoughts:*Source is wrong. This is something I need to think on fixing, this is a pattern that question 8 keeps citing bates instead of the the right source.* 
 
 ---
 
@@ -972,9 +972,9 @@ Cross-validation is a widely-used technique to estimate prediction error, but it
 
 </details>
 
-**My new verdict (y / n / keep):** 
+**My new verdict (y / n / keep):*n* 
 
-**Which claim, if any, has no supporting chunk? My thoughts:** 
+**Which claim, if any, has no supporting chunk? My thoughts:*The result is correct but the reasoning of result isn't.* 
 
 ---
 
@@ -1049,9 +1049,9 @@ Pattern Recognition and Machine Learning. Springer, 2007.
 
 </details>
 
-**My new verdict (y / n / keep):** 
+**My new verdict (y / n / keep):*n* 
 
-**Which claim, if any, has no supporting chunk? My thoughts:** 
+**Which claim, if any, has no supporting chunk? My thoughts:*The entral recommendation signed-rank test, is the wrong procedure for this question.* 
 
 ---
 
@@ -1119,9 +1119,9 @@ Cross-validation is a widely-used technique to estimate prediction error, but it
 
 </details>
 
-**My new verdict (y / n / keep):** 
+**My new verdict (y / n / keep):*n* 
 
-**Which claim, if any, has no supporting chunk? My thoughts:** 
+**Which claim, if any, has no supporting chunk? My thoughts:*The answer says there's no unbiased estimator because the errors are dependent. The paper doesn't say that. Section 4.1 of Bates et al. describes the dependence and parameterizes the covariance with a1, a2, and a3.* 
 
 ---
 
@@ -1187,9 +1187,9 @@ $$\left ( \widehat { \text {Err} } ^ { ( N C V ) } - \widehat { \text {bias} } -
 
 </details>
 
-**My new verdict (y / n / keep):** 
+**My new verdict (y / n / keep):*n* 
 
-**Which claim, if any, has no supporting chunk? My thoughts:** 
+**Which claim, if any, has no supporting chunk? My thoughts:*90% of it was correct except for this "Larger test sets relative to the total sample imply a larger correction, reflecting greater variance inflation.". The paper doesn't say this* 
 
 ---
 
@@ -1249,8 +1249,8 @@ In the setting of Figure 5, we report on the variance and bias squared of cross-
 
 </details>
 
-**My new verdict (y / n / keep):** 
+**My new verdict (y / n / keep):*n* 
 
-**Which claim, if any, has no supporting chunk? My thoughts:** 
+**Which claim, if any, has no supporting chunk? My thoughts:*The implication is right and the citation is improved, but the central "why" is still the same causal conflation.* 
 
 ---
