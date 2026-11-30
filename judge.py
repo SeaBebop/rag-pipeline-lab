@@ -80,9 +80,21 @@ def ask_judge(client, model: str, prompt: str) -> dict:
             raise
         reply = client.chat.completions.create(model=model, messages=messages)
     raw = reply.choices[0].message.content
+    return parse_verdict(raw)
+
+
+def parse_verdict(raw: str) -> dict:
+    """Parse the judge's JSON, tolerating stray backslashes (LaTeX in the reason) and extra text."""
     match = re.search(r"\{.*\}", raw, re.DOTALL)
-    data = json.loads(match.group(0)) if match else {}
-    return {"faithful": str(data.get("faithful", "")).lower()[:1], "reason": data.get("reason", raw[:200])}
+    candidate = match.group(0) if match else ""
+    for text in (candidate, re.sub(r'\\(?!["\\/bfnrtu])', r"\\\\", candidate)):
+        try:
+            data = json.loads(text)
+            return {"faithful": str(data.get("faithful", "")).lower()[:1], "reason": str(data.get("reason", ""))}
+        except json.JSONDecodeError:
+            continue
+    verdict = re.search(r'"faithful"\s*:\s*"([yn])"', raw, re.IGNORECASE)
+    return {"faithful": verdict.group(1).lower() if verdict else "", "reason": raw[:200]}
 
 
 def main():
