@@ -86,7 +86,7 @@ What the baseline showed:
 - hit@1 is unchanged at 5/10, and q1, q2 and q3 ranked a little lower. With 10 answerable questions these shifts are within noise.
 - Answers: 14/14 reviewed answers faithful.
 - **Cost of the change is negligible:** retrieval median 128 ms (vector was about 126 ms). The corpus is small, so every chunk is scored directly.
-- Generation: median 1.6 s, about 1,080 prompt and 150 completion tokens per query. Dollar cost is not computed until prices are set in `pricing.json`.
+- Generation: median 1.6 s, about 1,080 prompt and 150 completion tokens per query.
 
 **Decision:** keep hybrid as the final retrieval mode. It is the best on hit@5 and hit@3 and close to the baseline on MRR, but the evidence is modest, because of the small eval and because hit@1 did not improve.
 

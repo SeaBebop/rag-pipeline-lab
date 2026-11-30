@@ -39,7 +39,6 @@ Details and per-experiment analysis: [docs/results.md](docs/results.md). Side-by
 - Labels come from one person at page level. The `supporting` labels (extra helpful pages, used for the lenient metrics) were added after seeing retrieval results, so strict metrics are the headline.
 - Two papers only, so results may not transfer to other documents.
 - Docling extraction is slow on CPU (over 2 hours for both papers), so it is cached in `out/docling/`.
-- Dollar cost per query is not computed until prices are set in `pricing.json`.
 
 ## Pipeline
 
@@ -49,7 +48,7 @@ Details and per-experiment analysis: [docs/results.md](docs/results.md). Side-by
 | Chunk | `chunking.py` | Per-page recursive splitter, or section-based (`CHUNKING=section`) |
 | Index | `ingest.py`, `store.py` | `all-MiniLM-L6-v2` embeddings (local), Chroma store |
 | Retrieve | `query.py`, `hybrid.py` | Vector search, or hybrid with BM25 and rank fusion (`RETRIEVAL=hybrid`) |
-| Evaluate | `run_eval.py`, `scoring.py` | hit@k, MRR, precision/recall@k (strict and lenient), latency, tokens, cost |
+| Evaluate | `run_eval.py`, `scoring.py` | hit@k, MRR, precision/recall@k (strict and lenient), latency, tokens |
 | Compare | `compare.py`, `rescore.py` | Comparison table across runs; re-score saved runs after label changes |
 
 ## Run it
@@ -75,4 +74,4 @@ $env:RETRIEVAL = "hybrid"; python run_eval.py --name hybrid-v4
 
 The PDFs are not included (copyrighted), so add your own to `data/docs/Research Paper/`. The eval questions are specific to the original papers.
 
-LLM answers are optional. Set `OPENAI_API_KEY` and `LLM_MODEL`; without `LLM_MODEL` only retrieval runs. `LLM_BASE_URL` can point at a compatible endpoint. Per-token prices for cost estimates go in `pricing.json`.
+LLM answers are optional. Set `OPENAI_API_KEY` and `LLM_MODEL`; without `LLM_MODEL` only retrieval runs. `LLM_BASE_URL` can point at a compatible endpoint.

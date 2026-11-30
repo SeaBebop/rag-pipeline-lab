@@ -2,7 +2,7 @@
 
 Usage:  python run_eval.py [-k 5] [-a]
 By default retrieval only (no LLM), so it is free and fast to re-run after every change.
--a also asks the LLM to answer every question (needs LLM_MODEL; costs a few cents) and puts each answer
+-a also asks the LLM to answer every question (needs LLM_MODEL) and puts each answer
 in the report for you to review.
 Hit rate and MRR use answerable questions only; unanswerable ones just show what was retrieved.
 """
@@ -45,8 +45,7 @@ if __name__ == "__main__":
             result = generate_timed(build_prompt(q["question"], all_hits[q["id"]][: args.k]))
             answers[q["id"]] = result["text"]
             generations.append(result)
-    llm_model = os.environ.get("LLM_MODEL") if args.answers else None
-    performance = summarize(retrieval_ms, generations, llm_model)
+    performance = summarize(retrieval_ms, generations)
     metrics = compute_metrics(questions, {i: [(h["source"], h["page"]) for h in hs] for i, hs in all_hits.items()})
     ranks = {r["id"]: r["rank"] for r in metrics["questions"]}
     rows = [(q, all_hits[q["id"]], ranks[q["id"]]) for q in questions]
@@ -64,11 +63,9 @@ if __name__ == "__main__":
     p = performance
     summary += ["", "Performance:", f"- retrieval latency: median {p['retrieval_ms_median']:.0f} ms, p95 {p['retrieval_ms_p95']:.0f} ms"]
     if "generation_s_median" in p:
-        cost = f"${p['cost_per_query_usd']:.5f}" if p["cost_per_query_usd"] is not None else "n/a (fill in pricing.json)"
         summary += [
             f"- generation latency: median {p['generation_s_median']:.1f} s, p95 {p['generation_s_p95']:.1f} s",
             f"- tokens per query: {p['prompt_tokens_avg']:.0f} prompt, {p['completion_tokens_avg']:.0f} completion",
-            f"- estimated cost per query: {cost}",
         ]
 
     failures = [

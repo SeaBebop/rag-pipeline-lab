@@ -1,4 +1,0 @@
-{
-  "_note": "Fill in USD per 1,000,000 tokens from your provider's price page, and set as_of to the date you checked. Keys are LLM_MODEL values. Cost shows n/a while a model has no prices.",
-  "gpt-5.4-mini": {"input_per_mtok": null, "output_per_mtok": null, "as_of": null}
-}
