@@ -6,7 +6,7 @@
 | docling-v1 | docling | page 1000/150 | vector | 4/10 | 9/10 | 0.63 | 0.38 | 0.61 | 0.83 | 0.52 | 13/14 | - | - | - |
 | docling-clean-v2 | docling | page 1000/150 | vector | 5/10 | 9/10 | 0.68 | 0.40 | 0.73 | 0.88 | 0.50 | 13/14 | - | - | - |
 | section-v3 | docling | section 1000/150 | vector | 5/10 | 9/10 | 0.61 | 0.30 | 0.75 | 0.82 | 0.54 | 14/14 | - | - | - |
-| hybrid-v4 | docling | section 1000/150 | hybrid | 5/10 | 10/10 | 0.70 | 0.38 | 0.76 | 0.87 | 0.60 | - | 123 | - | - |
+| hybrid-v4 | docling | section 1000/150 | hybrid | 5/10 | 10/10 | 0.70 | 0.38 | 0.76 | 0.87 | 0.60 | 13/13 | 128 | 1.6 | - |
 
 ## First-hit rank per question (miss = expected page not retrieved)
 

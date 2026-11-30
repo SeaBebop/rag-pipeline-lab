@@ -10,6 +10,7 @@ One entry per experiment. Each change is evaluated on the same hand-labeled ques
 | `docling-v1` | Extractor: Docling with formula-to-LaTeX | 4/10 | 9/10 | 0.63 | 13/14 | [eval_2026-11-28_213641](../runs/eval_2026-11-28_213641.md) |
 | `docling-clean-v2` | Docling + cleaning (footnotes, image markers, ligatures, naïve) | 5/10 | 9/10 | 0.68 | 13/14 | [eval_2026-11-29_142205](../runs/eval_2026-11-29_142205.md) |
 | `section-v3` | Section-based chunking on cleaned Docling text | 5/10 | 9/10 | 0.61 | 14/14 | [eval_2026-11-29_191008](../runs/eval_2026-11-29_191008.md) |
+| `hybrid-v4` | Hybrid retrieval (vector + BM25, RRF) on section chunks | 5/10 | 10/10 | 0.70 | 13/13 | [eval_2026-11-29_194722](../runs/eval_2026-11-29_194722.md) |
 
 ## baseline-v0
 
@@ -71,3 +72,27 @@ What the baseline showed:
 **Caveat:** the supporting labels were written after seeing retrieval results, so strict metrics are the headline and lenient is secondary. Only 10 answerable questions, page-level labels, one labeler.
 
 
+
+## hybrid-v4: hybrid retrieval
+
+**Question:** does adding keyword search to vector search fix the questions where the right page ranks low or is missed (q8, q9, q11)?
+
+**Setup:** `RETRIEVAL=hybrid` (`hybrid.py`). Every chunk gets a vector rank and a BM25 keyword rank, and the two are merged with reciprocal rank fusion (k=60). Chunks with no keyword overlap get no keyword vote. Same section-chunked Docling index as `section-v3`; only retrieval changed.
+
+**Result:**
+
+- Every answer page is now in the top 3 (hit@3 6/10 to 10/10) and hit@5 reached 10/10. MRR recovered from 0.61 to 0.70, near the baseline's 0.73. Lenient MRR is 0.87.
+- q8 and q9 (Benavoli) are at rank 1. q4 and q5 are at rank 1.
+- hit@1 is unchanged at 5/10, and q1, q2 and q3 ranked a little lower. With 10 answerable questions these shifts are within noise.
+- Answers: 13/13 reviewed answers faithful (q10 not reviewed).
+- **Cost of the change is negligible:** retrieval median 128 ms (vector was about 126 ms). The corpus is small, so every chunk is scored directly.
+- Generation: median 1.6 s, about 1,080 prompt and 150 completion tokens per query. Dollar cost is not computed until prices are set in `pricing.json`.
+
+**Decision:** keep hybrid as the final retrieval mode. It is the best on hit@5 and hit@3 and close to the baseline on MRR, but the evidence is modest, because of the small eval and because hit@1 did not improve.
+
+## Limitations
+
+- 10 answerable questions, so one rank change moves MRR by about 0.05. Differences between versions are suggestive, not conclusive.
+- Page-level labels from one labeler. The `supporting` labels were added after seeing retrieval results, so strict metrics are the headline and lenient ones are secondary.
+- Only two papers, so results may not transfer to other documents.
+- Latency is measured on one CPU machine, with a warm-up call excluded.
