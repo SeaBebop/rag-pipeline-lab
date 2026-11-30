@@ -7,6 +7,7 @@ runs/eval_*.json, so it needs no re-ingest, no extraction and no LLM calls. The 
 import json
 from pathlib import Path
 
+from evidence import compute_evidence_metrics
 from scoring import compute_metrics
 
 QUESTIONS = Path("eval/questions.jsonl")
@@ -22,6 +23,9 @@ def main():
         metrics = compute_metrics(usable, {q["id"]: stored[q["id"]] for q in usable})
         run["questions"] = metrics.pop("questions")
         run["metrics"] = metrics
+        # Evidence scoring needs the stored chunk text (see evidence_eval.py for runs that lack it).
+        if "chunks" in run:
+            run["evidence"] = compute_evidence_metrics(usable, run["chunks"])
         path.write_text(json.dumps(run, indent=1), encoding="utf-8")
         print(f"{path.name} ({run['name'] or '-'}): hit@1 {metrics['hit'][1]}, MRR {metrics['mrr']:.2f}, "
               f"lenient MRR {metrics['lenient']['mrr']:.2f}")

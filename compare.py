@@ -58,6 +58,33 @@ def main():
             f"| {retr_ms} | {gen_s} | {tokens} |"
         )
 
+    lines += ["", "## Evidence-based retrieval (answer fragments from the paper found in retrieved chunks)", ""]
+    lines += [
+        "Scored by text, so it does not depend on page numbers or chunk size. Coverage = share of a question's fragments found in the top 5.",
+        "",
+        "| run | hit@1 | hit@3 | hit@5 | MRR | coverage@5 | avg chunk chars (top 5) |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for r in runs:
+        ev = r.get("evidence")
+        if ev:
+            h, ne = ev["hit"], ev["n_answerable"]
+            lines.append(
+                f"| {label(r)} | {h['1']}/{ne} | {h['3']}/{ne} | {h['5']}/{ne} | {ev['mrr']:.2f} "
+                f"| {ev['coverage']['5']:.2f} | {ev['avg_chunk_chars_top5']:.0f} |"
+            )
+        else:
+            lines.append(f"| {label(r)} | - | - | - | - | - | - |")
+
+    with_ev = [r for r in runs if r.get("evidence")]
+    if with_ev:
+        lines += ["", "Evidence first-hit rank per question (miss = no fragment in the top 10):", ""]
+        lines += ["| id | " + " | ".join(label(r) for r in with_ev) + " |", "|---|" + "---|" * len(with_ev)]
+        ev_by_id = [{q["id"]: q for q in r["evidence"]["questions"]} for r in with_ev]
+        for qid, q in ev_by_id[0].items():
+            if q["answerable"]:
+                lines.append(f"| {qid} | " + " | ".join(str(d[qid]["rank"] or "miss") for d in ev_by_id) + " |")
+
     lines += ["", "## First-hit rank per question (miss = expected page not retrieved)", ""]
     lines += ["| id | " + " | ".join(label(r) for r in runs) + " |", "|---|" + "---|" * len(runs)]
     by_id = [{q["id"]: q for q in r["questions"]} for r in runs]

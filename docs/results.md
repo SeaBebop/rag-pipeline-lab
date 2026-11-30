@@ -90,6 +90,34 @@ What the baseline showed:
 
 **Decision:** keep hybrid as the final retrieval mode. It is the best on hit@5 and hit@3 and close to the baseline on MRR, but the evidence is modest, because of the small eval and because hit@1 did not improve.
 
+## Evidence-based re-scoring
+
+**Why:** page labels can't fairly score section chunks. A chunk that spans pages is credited to one page, and Docling and PyMuPDF sometimes attribute the same text to different pages. Every version was re-scored by text instead.
+
+**Method:** for each answerable question, `evidence` in `eval/questions.jsonl` holds 2 to 4 short verbatim fragments from the paper, each tied to its source file. A retrieved chunk counts when it contains a fragment (lowercase, punctuation removed). Hit@k and MRR use "any fragment in the top k". Coverage@k is the share of a question's fragments found in the top k. This is independent of chunk size and page numbers. Each version's index was rebuilt and retrieval re-run (no LLM calls). For every version, the retrieved pages matched the saved run for all answerable questions, so the rebuilds are faithful. The only difference was q13 (out-of-corpus) in the baseline, where the order of results differed.
+
+| Version | hit@1 | hit@3 | hit@5 | MRR | coverage@5 | page-based MRR |
+|---|---|---|---|---|---|---|
+| `baseline-v0` | 3/10 | 6/10 | 8/10 | 0.48 | 0.57 | 0.73 |
+| `docling-v1` | 2/10 | 5/10 | 6/10 | 0.39 | 0.34 | 0.63 |
+| `docling-clean-v2` | 3/10 | 5/10 | 7/10 | 0.44 | 0.47 | 0.68 |
+| `section-v3` | 4/10 | 4/10 | 7/10 | 0.48 | 0.48 | 0.61 |
+| `hybrid-v4` | 4/10 | 9/10 | 9/10 | 0.60 | 0.64 | 0.70 |
+
+**What changed in the picture**
+
+- **Hybrid is clearly ahead under evidence scoring.** MRR 0.60 against 0.48 for the baseline, hit@3 9/10 against 6/10, and the best coverage. Under page scoring the baseline looked best on MRR, so this is the largest difference between the two views.
+- **Section chunking looks better than the page numbers suggested.** Its MRR ties the baseline (0.48) and hit@1 is higher (4/10 against 3/10), where page-based scoring had it lowest (0.61 against 0.73). That is consistent with part of its earlier drop being a start-page artifact. Its hit@3 is lower (4/10), so it is not a clean improvement.
+- **Raw Docling is the weakest version under both views** (MRR 0.39 against 0.48), and cleaning recovers part of it (0.44). The math fix for q6 still came at some retrieval cost.
+- **Evidence scoring is stricter overall.** Page-based MRR is higher in every version, because a chunk can be on the right page without containing the answer.
+
+**Caveats**
+
+- q3 has no evidence fragment in the top 10 for any version, even though its expected pages are retrieved at rank 2 or 3. Either the fragments are narrower than the passages that answer the question, or the answer text is split across chunks. I haven't resolved which.
+- The baseline loses q5's second fragment ("something beyond the usual"): PyMuPDF's reading order splits that phrase across two paragraphs, so no chunk contains it. This is a real extraction difference, but it affects only that one fragment.
+- Fragments were written after the answers had been reviewed, so they are not blind labels. 10 questions, one labeler.
+- The fragment "coverage far below" (q1) appears in 4 chunks on page 1, so it is weak evidence on its own.
+
 ## Limitations
 
 - 10 answerable questions, so one rank change moves MRR by about 0.05. Differences between versions are suggestive, not conclusive.

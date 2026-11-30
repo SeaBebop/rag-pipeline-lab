@@ -13,6 +13,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
+from evidence import compute_evidence_metrics
 from ingest import CHUNK_SIZE, OVERLAP, read_index_info
 from perf import summarize
 from query import build_prompt, generate_timed, retrieve
@@ -46,6 +47,8 @@ if __name__ == "__main__":
             answers[q["id"]] = result["text"]
             generations.append(result)
     performance = summarize(retrieval_ms, generations)
+    chunks_by_id = {i: [{"source": h["source"], "page": h["page"], "text": h["text"]} for h in hs] for i, hs in all_hits.items()}
+    evidence_metrics = compute_evidence_metrics(questions, chunks_by_id)
     metrics = compute_metrics(questions, {i: [(h["source"], h["page"]) for h in hs] for i, hs in all_hits.items()})
     ranks = {r["id"]: r["rank"] for r in metrics["questions"]}
     rows = [(q, all_hits[q["id"]], ranks[q["id"]]) for q in questions]
@@ -60,6 +63,10 @@ if __name__ == "__main__":
     summary += ["", "Lenient (expected + supporting pages count as relevant):"]
     summary += [f"- hit@{k}: {len_m['hit'][k]}/{n}" for k in (1, 5)] + [f"- MRR: {len_m['mrr']:.2f}"]
     summary += [f"- precision@5: {len_m['precision'][5]:.2f}"]
+    ev = evidence_metrics
+    summary += ["", "Evidence-based (an answer fragment from the paper appears in a retrieved chunk):"]
+    summary += [f"- hit@{k}: {ev['hit'][k]}/{ev['n_answerable']}" for k in (1, 3, 5)]
+    summary += [f"- MRR: {ev['mrr']:.2f}", f"- fragment coverage@5: {ev['coverage'][5]:.2f}"]
     p = performance
     summary += ["", "Performance:", f"- retrieval latency: median {p['retrieval_ms_median']:.0f} ms, p95 {p['retrieval_ms_p95']:.0f} ms"]
     if "generation_s_median" in p:
@@ -135,6 +142,8 @@ if __name__ == "__main__":
                 "index": info,
                 "retrieval": retrieval_mode,
                 "performance": performance,
+                "evidence": evidence_metrics,
+                "chunks": chunks_by_id,
                 "llm": os.environ.get("LLM_MODEL") if args.answers else None,
                 "metrics": {k: v for k, v in metrics.items() if k != "questions"},
                 "questions": metrics["questions"],

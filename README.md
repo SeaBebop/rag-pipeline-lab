@@ -14,7 +14,9 @@ The goal is less "build a chatbot" and more "learn what actually moves retrieval
 
 ## Results
 
-Questions: 10 answerable, 4 not answerable from the sources. Metrics: hit@k, MRR and precision/recall@k at page level, plus hand-reviewed answer faithfulness.
+Questions: 10 answerable, 4 not answerable from the sources. Metrics: hit@k, MRR and precision/recall@k at page level, evidence-based hit@k and MRR (is the answer text inside a retrieved chunk), and hand-reviewed answer faithfulness.
+
+**Page-level scoring** (the original labels):
 
 | Version | Change | hit@1 | hit@3 | hit@5 | MRR | Faithful |
 |---|---|---|---|---|---|---|
@@ -24,19 +26,33 @@ Questions: 10 answerable, 4 not answerable from the sources. Metrics: hit@k, MRR
 | `section-v3` | + section-based chunking | 5/10 | 6/10 | 9/10 | 0.61 | 14/14 |
 | `hybrid-v4` | + hybrid retrieval (vector + BM25) | 5/10 | 10/10 | 10/10 | 0.70 | 14/14 |
 
+**Evidence-based scoring** (same runs, re-scored by whether verbatim answer fragments from the paper appear in the retrieved chunks, independent of page numbers and chunk size):
+
+| Version | hit@1 | hit@3 | hit@5 | MRR | Fragment coverage@5 |
+|---|---|---|---|---|---|
+| `baseline-v0` | 3/10 | 6/10 | 8/10 | 0.48 | 0.57 |
+| `docling-v1` | 2/10 | 5/10 | 6/10 | 0.39 | 0.34 |
+| `docling-clean-v2` | 3/10 | 5/10 | 7/10 | 0.44 | 0.47 |
+| `section-v3` | 4/10 | 4/10 | 7/10 | 0.48 | 0.48 |
+| `hybrid-v4` | 4/10 | 9/10 | 9/10 | 0.60 | 0.64 |
+
+Page labels were the first scoring method. They break down for section chunks, which can span pages and are credited to one page, so every version was re-scored by text. The two methods disagree on the ranking: the baseline leads on page-level MRR, and hybrid leads on evidence-based MRR.
+
 What the experiments showed:
 
 - **Equations were the main answer failure.** Garbled math in the PDF text made the model misuse a formula (q6). Docling's LaTeX output fixed it.
 - **A chunk boundary broke q2.** The answer paragraph was split across a page break. Section-based chunking fixed it.
-- **Hybrid search put every answer page in the top 3** (hit@3 from 6/10 to 10/10) with no meaningful latency cost (about 128 ms retrieval).
-- **Ranking metrics did not clearly beat the baseline.** MRR ended slightly below it, and hit@1 did not improve. Answer faithfulness improved from 13/14 to 14/14.
+- **Hybrid search is the best retrieval setup under evidence scoring** (MRR 0.60 against 0.48 for the baseline, hit@3 9/10 against 6/10), with no meaningful latency cost (about 128 ms retrieval). Under page scoring the gain is smaller: it recovers to about the baseline.
+- **Raw Docling hurt retrieval under both scoring methods,** and cleaning recovered only part of it. The extraction fix traded some retrieval quality for correct math.
+- **Answer faithfulness improved from 13/14 to 14/14.**
 
 Details and per-experiment analysis: [docs/results.md](docs/results.md). Side-by-side table with precision, recall and latency: [runs/comparison.md](runs/comparison.md). Raw reports: [runs/](runs).
 
 ### Limitations
 
 - Only 10 answerable questions, so one rank change moves MRR by about 0.05. Differences between versions are suggestive, not conclusive.
-- Labels come from one person at page level. The `supporting` labels (extra helpful pages, used for the lenient metrics) were added after seeing retrieval results, so strict metrics are the headline.
+- Labels come from one person. The `supporting` page labels and the evidence fragments were written after seeing retrieval results and reviewing answers, so neither is a blind label. Page-based strict metrics and evidence metrics are reported side by side.
+- Evidence matching counts a chunk only if it contains a fragment, so an answer split across two chunks can score as a miss (q3 is one such case in every version).
 - Two papers only, so results may not transfer to other documents.
 - Docling extraction is slow on CPU (over 2 hours for both papers), so it is cached in `out/docling/`.
 
@@ -48,8 +64,8 @@ Details and per-experiment analysis: [docs/results.md](docs/results.md). Side-by
 | Chunk | `chunking.py` | Per-page recursive splitter, or section-based (`CHUNKING=section`) |
 | Index | `ingest.py`, `store.py` | `all-MiniLM-L6-v2` embeddings (local), Chroma store |
 | Retrieve | `query.py`, `hybrid.py` | Vector search, or hybrid with BM25 and rank fusion (`RETRIEVAL=hybrid`) |
-| Evaluate | `run_eval.py`, `scoring.py` | hit@k, MRR, precision/recall@k (strict and lenient), latency, tokens |
-| Compare | `compare.py`, `rescore.py` | Comparison table across runs; re-score saved runs after label changes |
+| Evaluate | `run_eval.py`, `scoring.py`, `evidence.py` | Page-based hit@k, MRR, precision/recall@k (strict and lenient); evidence-based hit@k, MRR, coverage; latency, tokens |
+| Compare | `compare.py`, `rescore.py`, `evidence_eval.py` | Comparison table across runs; re-score saved runs after label changes; add evidence scores to older runs |
 
 ## Run it
 

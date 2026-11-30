@@ -8,6 +8,33 @@
 | section-v3 | docling | section 1000/150 | vector | 5/10 | 9/10 | 0.61 | 0.30 | 0.75 | 0.82 | 0.54 | 14/14 | - | - | - |
 | hybrid-v4 | docling | section 1000/150 | hybrid | 5/10 | 10/10 | 0.70 | 0.38 | 0.76 | 0.87 | 0.60 | 14/14 | 128 | 1.6 | 1232 |
 
+## Evidence-based retrieval (answer fragments from the paper found in retrieved chunks)
+
+Scored by text, so it does not depend on page numbers or chunk size. Coverage = share of a question's fragments found in the top 5.
+
+| run | hit@1 | hit@3 | hit@5 | MRR | coverage@5 | avg chunk chars (top 5) |
+|---|---|---|---|---|---|---|
+| baseline-v0 | 3/10 | 6/10 | 8/10 | 0.48 | 0.57 | 830 |
+| docling-v1 | 2/10 | 5/10 | 6/10 | 0.39 | 0.34 | 828 |
+| docling-clean-v2 | 3/10 | 5/10 | 7/10 | 0.44 | 0.47 | 837 |
+| section-v3 | 4/10 | 4/10 | 7/10 | 0.48 | 0.48 | 732 |
+| hybrid-v4 | 4/10 | 9/10 | 9/10 | 0.60 | 0.64 | 784 |
+
+Evidence first-hit rank per question (miss = no fragment in the top 10):
+
+| id | baseline-v0 | docling-v1 | docling-clean-v2 | section-v3 | hybrid-v4 |
+|---|---|---|---|---|---|
+| q1 | 1 | 1 | 1 | 1 | 2 |
+| q2 | 5 | miss | miss | 5 | 3 |
+| q3 | miss | miss | miss | miss | miss |
+| q4 | 1 | 1 | 1 | 1 | 1 |
+| q5 | 3 | 6 | 5 | 4 | 1 |
+| q6 | 2 | 2 | 1 | 1 | 1 |
+| q7 | 2 | 2 | 2 | 5 | 2 |
+| q8 | miss | miss | miss | miss | 3 |
+| q9 | 1 | 2 | 2 | 1 | 1 |
+| q11 | 4 | 5 | 5 | 7 | 3 |
+
 ## First-hit rank per question (miss = expected page not retrieved)
 
 | id | baseline-v0 | docling-v1 | docling-clean-v2 | section-v3 | hybrid-v4 |
