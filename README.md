@@ -25,7 +25,8 @@ Questions: 10 answerable, 4 not answerable from the sources. Metrics: hit@k, MRR
 | `docling-clean-v2` | + text cleaning (footnotes, ligatures) | 5/10 | 9/10 | 9/10 | 0.68 | 13/14 | 10/14 |
 | `section-v3` | + section-based chunking | 5/10 | 6/10 | 9/10 | 0.61 | 14/14 | 10/14 |
 | `hybrid-v4` | + hybrid retrieval (vector + BM25) | 5/10 | 10/10 | 10/10 | 0.70 | 14/14 | 9/14 |
-| `tokens-hybrid-v5` | + chunks sized in tokens (256 max) | 5/10 | 9/10 | 9/10 | 0.65 | not reviewed | not reviewed |
+| `tokens-v5` | section chunks sized in tokens (256 max), vector search | 4/10 | 5/10 | 9/10 | 0.54 | 7/14 (strict from the start) | 7/14 |
+| `tokens-hybrid-v5` | same chunks with hybrid retrieval | 5/10 | 9/10 | 9/10 | 0.65 | not reviewed | not reviewed |
 
 **Evidence-based scoring** (same runs, re-scored by whether verbatim answer fragments from the paper appear in the retrieved chunks, independent of page numbers and chunk size):
 

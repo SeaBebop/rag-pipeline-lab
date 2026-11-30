@@ -22,6 +22,7 @@ REPORTS = [
     ("docling-clean-v2", "eval_2026-11-29_142205.md"),
     ("section-v3", "eval_2026-11-29_191008.md"),
     ("hybrid-v4", "eval_2026-11-29_194722.md"),
+    ("tokens-v5", "eval_2026-11-30_174842.md"),
 ]
 REVIEW = re.compile(r"My review: faithful \(y/n\):\s*([yn])?", re.IGNORECASE)
 CHUNK = re.compile(r"\*\*\[(\d+)\] (.+?) p\.(\d+) \(distance [\d.]+\)\*\*\n\n````text\n(.*?)\n````", re.DOTALL)

@@ -9,7 +9,7 @@
 | hybrid-v4 | docling | section 1000/150 | hybrid | 5/10 | 10/10 | 0.70 | 0.38 | 0.76 | 0.87 | 0.60 | 14/14 | 9/14 | 2 | 128 | 1.6 | 1232 |
 | section-v3b | docling | section 1000/150 | vector | 5/10 | 9/10 | 0.61 | 0.30 | 0.75 | 0.82 | 0.54 | - | - | - | 171 | - | - |
 | hybrid-v4b | docling | section 1000/150 | hybrid | 5/10 | 10/10 | 0.70 | 0.38 | 0.76 | 0.87 | 0.60 | - | - | - | 147 | - | - |
-| tokens-v5 | docling | section_tokens 256/0 | vector | 4/10 | 9/10 | 0.54 | 0.34 | 0.66 | 0.71 | 0.48 | - | - | - | 146 | - | - |
+| tokens-v5 | docling | section_tokens 256/0 | vector | 4/10 | 9/10 | 0.54 | 0.34 | 0.66 | 0.71 | 0.48 | 7/14 | 7/14 | 2 | 126 | 1.7 | 1168 |
 | tokens-hybrid-v5 | docling | section_tokens 256/0 | hybrid | 5/10 | 9/10 | 0.65 | 0.42 | 0.67 | 0.83 | 0.60 | - | - | - | 154 | - | - |
 
 ## Evidence-based retrieval (answer fragments from the paper found in retrieved chunks)
