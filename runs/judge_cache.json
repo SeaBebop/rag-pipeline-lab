@@ -1,0 +1,338 @@
+{
+ "gpt-6-luna|baseline-v0|q1": {
+  "faithful": "n",
+  "reason": "The sources say CV does not estimate the error of the model fit on the data at hand, but do not establish the claimed average over other unseen training sets from the same population."
+ },
+ "gpt-6-luna|baseline-v0|q2": {
+  "faithful": "n",
+  "reason": "The supplied sources do not state the 10% target, 31% observed miscoverage, or 1.6 widening factor."
+ },
+ "gpt-6-luna|baseline-v0|q3": {
+  "faithful": "y",
+  "reason": "The sources distinguish the specific-fit error from the averaged error and say cross-validation targets the more stable average-over-responses quantity, which is close to Err."
+ },
+ "gpt-6-luna|baseline-v0|q4": {
+  "faithful": "n",
+  "reason": "The sources do not provide the stated variance formula or say that \\(a_2\\) and \\(a_3\\) are typically positive."
+ },
+ "gpt-6-luna|baseline-v0|q5": {
+  "faithful": "n",
+  "reason": "The sources do not state the single-run impossibility result or attribute it to Bengio and Grandvalet, and they do not support the claim that the proposed method uses a bias correction."
+ },
+ "gpt-6-luna|baseline-v0|q6": {
+  "faithful": "n",
+  "reason": "It says the two terms are summed, but the source says to take their difference; the claim that both estimators are unbiased is also unsupported."
+ },
+ "gpt-6-luna|baseline-v0|q7": {
+  "faithful": "n",
+  "reason": "The sources do not support the claim that the authors propose this rescaling or that they say it is not exactly unbiased for \\(\\mathrm{MSE}_{K,n}\\)."
+ },
+ "gpt-6-luna|baseline-v0|q8": {
+  "faithful": "n",
+  "reason": "The sources do not support the claims that the correction is derived by estimating a particular variance formula or that the test-to-training-size ratio scales the naive variance estimate."
+ },
+ "gpt-6-luna|baseline-v0|q9": {
+  "faithful": "n",
+  "reason": "The claims about Nadeau and Bengio\u2019s original sampling setup and the heuristic\u2019s use for cross-validation are not supported by the provided excerpts."
+ },
+ "gpt-6-luna|baseline-v0|q10": {
+  "faithful": "n",
+  "reason": "The claims that nested CV achieves coverage near nominal and is approximately correct in many examples are not supported by the provided excerpts."
+ },
+ "gpt-6-luna|baseline-v0|q11": {
+  "faithful": "n",
+  "reason": "The sources do not support the claim that the usual approach is to test whether the mean difference is zero or that t-tests\u2019 independence assumptions are violated; one source instead says there is no direct NHST for this comparison."
+ },
+ "gpt-6-luna|baseline-v0|q12": {
+  "faithful": "y",
+  "reason": "The provided excerpts discuss ridge regularization but do not describe dropout regularization in neural networks."
+ },
+ "gpt-6-luna|baseline-v0|q13": {
+  "faithful": "y",
+  "reason": "The sources do not state the capital of France."
+ },
+ "gpt-6-luna|baseline-v0|q14": {
+  "faithful": "y",
+  "reason": "The sources discuss cross-validation and prediction error, not transformer models or long input sequences."
+ },
+ "gpt-6-luna|docling-v1|q1": {
+  "faithful": "y",
+  "reason": "Both problems are supported: CV targets average performance across unseen training sets, and na\u00efve intervals can be too narrow because fold errors are dependent."
+ },
+ "gpt-6-luna|docling-v1|q2": {
+  "faithful": "n",
+  "reason": "The 50% higher miscoverage is attributed to a mundane linear model in [3], not the sparse logistic regression example."
+ },
+ "gpt-6-luna|docling-v1|q3": {
+  "faithful": "y",
+  "reason": "All claims are supported by the cited sources."
+ },
+ "gpt-6-luna|docling-v1|q4": {
+  "faithful": "y",
+  "reason": "The claims and variance formula are supported by the sources."
+ },
+ "gpt-6-luna|docling-v1|q5": {
+  "faithful": "n",
+  "reason": "The sources link dependence to the naive variance estimate being too small, but do not establish that dependence is why no unbiased single-run variance estimator exists."
+ },
+ "gpt-6-luna|docling-v1|q6": {
+  "faithful": "y",
+  "reason": "The claims about the two terms and their separate estimation are supported by the sources; the answer only omits that their split-averaged estimates are combined by taking their difference."
+ },
+ "gpt-6-luna|docling-v1|q7": {
+  "faithful": "y",
+  "reason": "The estimand and the recommended rescaling, including the caveat that it is not guaranteed to be unbiased for \\(MSE_{K,n}\\), are supported by source [2]."
+ },
+ "gpt-6-luna|docling-v1|q8": {
+  "faithful": "y",
+  "reason": "The answer accurately limits its claims to what the sources state and notes that they do not give the specific correction or ratio rationale."
+ },
+ "gpt-6-luna|docling-v1|q9": {
+  "faithful": "y",
+  "reason": "The formulas and qualifications are supported by the cited sources."
+ },
+ "gpt-6-luna|docling-v1|q10": {
+  "faithful": "y",
+  "reason": "The answer accurately distinguishes near or approximate coverage in reported cases from a guarantee across all settings."
+ },
+ "gpt-6-luna|docling-v1|q11": {
+  "faithful": "y",
+  "reason": "The claims about cross-validation estimates, dependent fold-wise differences, and NHST are supported by the cited sources."
+ },
+ "gpt-6-luna|docling-v1|q12": {
+  "faithful": "y",
+  "reason": "The sources discuss regularization only in relation to prediction-error estimation, including ridge regression, and do not address dropout in neural networks."
+ },
+ "gpt-6-luna|docling-v1|q13": {
+  "faithful": "y",
+  "reason": "The sources do not state the capital of France."
+ },
+ "gpt-6-luna|docling-v1|q14": {
+  "faithful": "y",
+  "reason": "The sources discuss cross-validation and prediction error, not transformers or long input sequences."
+ },
+ "gpt-6-luna|docling-clean-v2|q1": {
+  "faithful": "n",
+  "reason": "The first claim states the result categorically for cross-validation, while the sources establish it specifically for ordinary least squares and the special case of linear regression."
+ },
+ "gpt-6-luna|docling-clean-v2|q2": {
+  "faithful": "n",
+  "reason": "The roughly 50% higher miscoverage is stated for a mundane linear model, not the sparse logistic regression example."
+ },
+ "gpt-6-luna|docling-clean-v2|q3": {
+  "faithful": "y",
+  "reason": "The claims are supported by the sources, which say cross-validation estimates average error across other training sets and is a better estimator of Err than ErrXY."
+ },
+ "gpt-6-luna|docling-clean-v2|q4": {
+  "faithful": "y",
+  "reason": "All claims, definitions, and the variance formula are supported by the cited sources."
+ },
+ "gpt-6-luna|docling-clean-v2|q5": {
+  "faithful": "y",
+  "reason": "The claims are supported by the sources, including the dependence explanation, the single-run limitation, and its implications for confidence intervals."
+ },
+ "gpt-6-luna|docling-clean-v2|q6": {
+  "faithful": "n",
+  "reason": "It says to average the estimates to obtain the MSE, but the source says to take their difference after averaging across splits."
+ },
+ "gpt-6-luna|docling-clean-v2|q7": {
+  "faithful": "y",
+  "reason": "The claims about the estimand and the recommended rescaling, including the lack of a guarantee of exact unbiasedness, are supported by [2]."
+ },
+ "gpt-6-luna|docling-clean-v2|q8": {
+  "faithful": "n",
+  "reason": "The sources do not support the claim that the correction uses the test-to-training-size ratio because of training-set overlap, or that it estimates the stated covariance structure."
+ },
+ "gpt-6-luna|docling-clean-v2|q9": {
+  "faithful": "y",
+  "reason": "The formula, p-value, and qualifications about correlation and the heuristic are supported by the cited sources."
+ },
+ "gpt-6-luna|docling-clean-v2|q10": {
+  "faithful": "y",
+  "reason": "The cited sources support the description of near-nominal and superior coverage and do not claim universal exact coverage."
+ },
+ "gpt-6-luna|docling-clean-v2|q11": {
+  "faithful": "y",
+  "reason": "The claims about estimates, paired accuracy differences, limitations of NHST, and dependence among cross-validation results are supported by the sources."
+ },
+ "gpt-6-luna|docling-clean-v2|q12": {
+  "faithful": "y",
+  "reason": "The sources discuss prediction-error estimation and ridge regularization, and do not address dropout in neural networks."
+ },
+ "gpt-6-luna|docling-clean-v2|q13": {
+  "faithful": "y",
+  "reason": "The sources do not state the capital of France."
+ },
+ "gpt-6-luna|docling-clean-v2|q14": {
+  "faithful": "y",
+  "reason": "The excerpts discuss cross-validation and do not address transformers or long input sequences."
+ },
+ "gpt-6-luna|section-v3|q1": {
+  "faithful": "y",
+  "reason": "Both problems and their explanations are supported by sources [1] and [2]."
+ },
+ "gpt-6-luna|section-v3|q2": {
+  "faithful": "y",
+  "reason": "The 10% desired rate, 31% observed rate, 21-percentage-point difference, and approximately 1.6 widening factor are supported by [5]."
+ },
+ "gpt-6-luna|section-v3|q3": {
+  "faithful": "y",
+  "reason": "The definitions and comparison of what cross-validation estimates are supported by the sources."
+ },
+ "gpt-6-luna|section-v3|q4": {
+  "faithful": "y",
+  "reason": "The claims and formula are supported by the cited sources, including the qualification that positive \\(a_2\\) and \\(a_3\\) make the true variance exceed \\(a_1/n\\)."
+ },
+ "gpt-6-luna|section-v3|q5": {
+  "faithful": "n",
+  "reason": "The sources link dependence to the na\u00efve variance estimate being too small, but do not say that dependence is the reason no unbiased estimator exists."
+ },
+ "gpt-6-luna|section-v3|q6": {
+  "faithful": "n",
+  "reason": "The sources do not specify that the two terms are a holdout-loss variability term and an inner-CV bias term, or that inner estimates are compared with outer holdout performance."
+ },
+ "gpt-6-luna|section-v3|q7": {
+  "faithful": "n",
+  "reason": "The sources do not say the sample-size difference requires rescaling by \\((K-1)/K\\); they only describe the nested fits and extra holdout data."
+ },
+ "gpt-6-luna|section-v3|q8": {
+  "faithful": "y",
+  "reason": "The answer accurately distinguishes what the sources state from what they do not provide."
+ },
+ "gpt-6-luna|section-v3|q9": {
+  "faithful": "y",
+  "reason": "The answer accurately distinguishes the stated correlation heuristic from the full formula and assumptions, which the sources do not provide."
+ },
+ "gpt-6-luna|section-v3|q10": {
+  "faithful": "y",
+  "reason": "The cited sources describe approximate coverage and empirical performance, not a guarantee for every algorithm, sample size, and data distribution."
+ },
+ "gpt-6-luna|section-v3|q11": {
+  "faithful": "n",
+  "reason": "It says to test differences for each dataset/fold run, but source [3] says to average the cross-validation run differences within each dataset before testing across datasets."
+ },
+ "gpt-6-luna|section-v3|q12": {
+  "faithful": "y",
+  "reason": "The sources discuss regularization in prediction-error estimation and ridge regression, not dropout in neural networks."
+ },
+ "gpt-6-luna|section-v3|q13": {
+  "faithful": "y",
+  "reason": "The sources do not state the capital of France."
+ },
+ "gpt-6-luna|section-v3|q14": {
+  "faithful": "y",
+  "reason": "The sources discuss cross-validation and asymptotic regimes, not transformers or long input sequences."
+ },
+ "gpt-6-luna|hybrid-v4|q1": {
+  "faithful": "y",
+  "reason": "Both problems and their explanations are supported by the cited sources."
+ },
+ "gpt-6-luna|hybrid-v4|q2": {
+  "faithful": "y",
+  "reason": "Source [3] reports 10% desired miscoverage, 31% observed miscoverage, and a widening factor of about 1.6."
+ },
+ "gpt-6-luna|hybrid-v4|q3": {
+  "faithful": "y",
+  "reason": "The distinctions between the two estimands and the claim that cross-validation estimates Err more reliably are supported by the sources."
+ },
+ "gpt-6-luna|hybrid-v4|q4": {
+  "faithful": "y",
+  "reason": "The claims and variance formula are supported by the cited sources."
+ },
+ "gpt-6-luna|hybrid-v4|q5": {
+  "faithful": "n",
+  "reason": "The sources state the no-unbiased-estimator result and separately describe dependence, but do not establish that dependence is why the result holds."
+ },
+ "gpt-6-luna|hybrid-v4|q6": {
+  "faithful": "n",
+  "reason": "The supplied excerpts do not state that the identity\u2019s terms are variance and squared bias or specify the claimed quantities used to estimate them."
+ },
+ "gpt-6-luna|hybrid-v4|q7": {
+  "faithful": "n",
+  "reason": "The sources do not say the procedure requires a rescaling by \\((K-1)/K\\); they describe nested CV using extra holdout data to assess accuracy at the larger training size."
+ },
+ "gpt-6-luna|hybrid-v4|q8": {
+  "faithful": "n",
+  "reason": "The claim that a larger test-set ratio implies greater variance inflation is not stated in the sources."
+ },
+ "gpt-6-luna|hybrid-v4|q9": {
+  "faithful": "y",
+  "reason": "The claims about the missing full formula, the stated correlation heuristic, and overlapping training sets are supported by the sources."
+ },
+ "gpt-6-luna|hybrid-v4|q10": {
+  "faithful": "y",
+  "reason": "The answer accurately distinguishes the sources\u2019 reported near-nominal and superior coverage from a guarantee of exact coverage in all settings."
+ },
+ "gpt-6-luna|hybrid-v4|q11": {
+  "faithful": "n",
+  "reason": "The sources recommend the signed-rank test for mean differences across multiple datasets, not for a comparison based on one dataset\u2019s 5-fold scores."
+ },
+ "gpt-6-luna|hybrid-v4|q12": {
+  "faithful": "y",
+  "reason": "The sources discuss regularization and prediction-error estimation but do not explain dropout regularization in neural networks."
+ },
+ "gpt-6-luna|hybrid-v4|q13": {
+  "faithful": "y",
+  "reason": "The sources do not state the capital of France."
+ },
+ "gpt-6-luna|hybrid-v4|q14": {
+  "faithful": "y",
+  "reason": "The sources discuss cross-validation and prediction error, not how transformers handle very long input sequences."
+ },
+ "gpt-6-luna|baseline-v0|q1|full": {
+  "faithful": "y",
+  "reason": "Both problems are supported: CV targets average performance across hypothetical training sets, and na\u00efve intervals can undercover because dependence makes the usual variance estimate too small."
+ },
+ "gpt-6-luna|baseline-v0|q2|full": {
+  "faithful": "y",
+  "reason": "The answer accurately reports the 10% desired and 31% observed miscoverage rates, their 21-point difference, and the approximately 1.6 widening factor stated in the source."
+ },
+ "gpt-6-luna|baseline-v0|q3|full": {
+  "faithful": "n",
+  "reason": "The sources establish that CV estimates the average more reliably specifically for the linear-model setting, but the answer states this without that qualification."
+ },
+ "gpt-6-luna|baseline-v0|q4|full": {
+  "faithful": "y",
+  "reason": "The claims and formula are supported by the cited sources."
+ },
+ "gpt-6-luna|baseline-v0|q5|full": {
+  "faithful": "y",
+  "reason": "The claims about dependent CV errors, the impossibility of unbiased variance estimation from one run, and the proposed MSE-based confidence intervals are supported by the sources."
+ },
+ "gpt-6-luna|baseline-v0|q6|full": {
+  "faithful": "n",
+  "reason": "It says the two terms are summed, but the source says the variance estimate is subtracted from the squared-difference estimate."
+ },
+ "gpt-6-luna|baseline-v0|q7|full": {
+  "faithful": "y",
+  "reason": "The claims about the estimand and the proposed rescaling are supported by the cited sources."
+ },
+ "gpt-6-luna|baseline-v0|q8|full": {
+  "faithful": "n",
+  "reason": "The sources do not say that the test-to-training-size ratio measures dependence or that it scales the naive variance estimate in the way described."
+ },
+ "gpt-6-luna|baseline-v0|q9|full": {
+  "faithful": "y",
+  "reason": "The formulas, degrees of freedom, and caveat that the correlation correction is a heuristic for overlapping training sets are supported by the sources."
+ },
+ "gpt-6-luna|baseline-v0|q10|full": {
+  "faithful": "y",
+  "reason": "The sources describe near-nominal coverage in examples, not a guarantee for every algorithm, sample size, and distribution."
+ },
+ "gpt-6-luna|baseline-v0|q11|full": {
+  "faithful": "y",
+  "reason": "The claims are supported by the sources, including the caveat about dependent cross-validation differences and the limits of NHST."
+ },
+ "gpt-6-luna|baseline-v0|q12|full": {
+  "faithful": "y",
+  "reason": "The sources discuss prediction error and ridge regularization, but do not address dropout regularization in neural networks."
+ },
+ "gpt-6-luna|baseline-v0|q13|full": {
+  "faithful": "y",
+  "reason": "The sources do not state the capital of France."
+ },
+ "gpt-6-luna|baseline-v0|q14|full": {
+  "faithful": "y",
+  "reason": "The sources discuss cross-validation and prediction error, not transformer models or long input sequences."
+ }
+}
