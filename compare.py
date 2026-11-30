@@ -38,18 +38,25 @@ def main():
 
     lines = [
         "# Experiment comparison\n",
-        "| run | extractor | chunk | hit@1 | hit@5 | MRR | P@5 | R@5 | lenient MRR | lenient P@5 | faithful |",
-        "|---|---|---|---|---|---|---|---|---|---|---|",
+        "| run | extractor | chunk | retrieval | hit@1 | hit@5 | MRR | P@5 | R@5 | lenient MRR | lenient P@5 | faithful | retr. ms (median) | gen s (median) | $/query |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for r in runs:
         m, idx, n = r["metrics"], r["index"], r["metrics"]["n_answerable"]
         review = RUNS_DIR / r.get("review_report", r["report"])
         len_m = m.get("lenient")
         lenient = f"{len_m['mrr']:.2f} | {len_m['precision']['5']:.2f}" if len_m else "- | -"
+        perf = r.get("performance", {})
+        retr_ms = f"{perf['retrieval_ms_median']:.0f}" if "retrieval_ms_median" in perf else "-"
+        gen_s = f"{perf['generation_s_median']:.1f}" if "generation_s_median" in perf else "-"
+        cost = perf.get("cost_per_query_usd")
+        cost_cell = f"{cost:.5f}" if cost is not None else "-"
         lines.append(
             f"| {label(r)} | {idx.get('extractor', '?')} | {idx.get('chunking', 'page')} {idx.get('chunk_size', '?')}/{idx.get('overlap', '?')} "
+            f"| {r.get('retrieval', 'vector')} "
             f"| {m['hit']['1']}/{n} | {m['hit']['5']}/{n} | {m['mrr']:.2f} "
-            f"| {m['precision']['5']:.2f} | {m['recall']['5']:.2f} | {lenient} | {faithfulness(review)} |"
+            f"| {m['precision']['5']:.2f} | {m['recall']['5']:.2f} | {lenient} | {faithfulness(review)} "
+            f"| {retr_ms} | {gen_s} | {cost_cell} |"
         )
 
     lines += ["", "## First-hit rank per question (miss = expected page not retrieved)", ""]

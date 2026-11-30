@@ -9,14 +9,15 @@ Hit rate and MRR use answerable questions only; unanswerable ones just show what
 import argparse
 import json
 import os
+import time
 from datetime import datetime
 from pathlib import Path
 
 from ingest import CHUNK_SIZE, OVERLAP, read_index_info
-from query import build_prompt, generate, retrieve
-from store import EMBED_MODEL
-
+from perf import summarize
+from query import build_prompt, generate_timed, retrieve
 from scoring import CUTOFFS, compute_metrics, expected_of, failure_type
+from store import EMBED_MODEL
 
 QUESTIONS = Path("eval/questions.jsonl")
 RUNS_DIR = Path("runs")
@@ -34,12 +35,18 @@ if __name__ == "__main__":
     questions = [json.loads(line) for line in QUESTIONS.read_text(encoding="utf-8").splitlines() if line.strip()]
     max_k = max(CUTOFFS + (args.k,))
 
-    all_hits, answers = {}, {}
+    retrieve(questions[0]["question"], max_k)  # warm-up: first call loads the embedding model, not representative
+    all_hits, answers, retrieval_ms, generations = {}, {}, [], []
     for q in questions:
+        start = time.perf_counter()
         all_hits[q["id"]] = retrieve(q["question"], max_k)
+        retrieval_ms.append((time.perf_counter() - start) * 1000)
         if args.answers:
-            answers[q["id"]] = generate(build_prompt(q["question"], all_hits[q["id"]][: args.k]))
-
+            result = generate_timed(build_prompt(q["question"], all_hits[q["id"]][: args.k]))
+            answers[q["id"]] = result["text"]
+            generations.append(result)
+    llm_model = os.environ.get("LLM_MODEL") if args.answers else None
+    performance = summarize(retrieval_ms, generations, llm_model)
     metrics = compute_metrics(questions, {i: [(h["source"], h["page"]) for h in hs] for i, hs in all_hits.items()})
     ranks = {r["id"]: r["rank"] for r in metrics["questions"]}
     rows = [(q, all_hits[q["id"]], ranks[q["id"]]) for q in questions]
@@ -54,6 +61,15 @@ if __name__ == "__main__":
     summary += ["", "Lenient (expected + supporting pages count as relevant):"]
     summary += [f"- hit@{k}: {len_m['hit'][k]}/{n}" for k in (1, 5)] + [f"- MRR: {len_m['mrr']:.2f}"]
     summary += [f"- precision@5: {len_m['precision'][5]:.2f}"]
+    p = performance
+    summary += ["", "Performance:", f"- retrieval latency: median {p['retrieval_ms_median']:.0f} ms, p95 {p['retrieval_ms_p95']:.0f} ms"]
+    if "generation_s_median" in p:
+        cost = f"${p['cost_per_query_usd']:.5f}" if p["cost_per_query_usd"] is not None else "n/a (fill in pricing.json)"
+        summary += [
+            f"- generation latency: median {p['generation_s_median']:.1f} s, p95 {p['generation_s_p95']:.1f} s",
+            f"- tokens per query: {p['prompt_tokens_avg']:.0f} prompt, {p['completion_tokens_avg']:.0f} completion",
+            f"- estimated cost per query: {cost}",
+        ]
 
     failures = [
         f"| {q['id']} | {failure_type(rank)} | {rank or '-'} | {', '.join(f'p{h['page']}' for h in hits[:args.k])} |"
@@ -95,13 +111,14 @@ if __name__ == "__main__":
         )
 
     now = datetime.now()
+    retrieval_mode = os.environ.get("RETRIEVAL", "vector")
     RUNS_DIR.mkdir(exist_ok=True)
     path = RUNS_DIR / f"eval_{now:%Y-%m-%d_%H%M%S}.md"
     info = read_index_info()
     path.write_text(
         f"# Retrieval eval {now:%Y-%m-%d %H:%M:%S}\n\n"
         f"## Settings\n\n- run name: {args.name or '-'}\n- extractor: {info.get('extractor', 'unknown')}\n"
-        f"- chunking: {info.get('chunking', 'page')}\n"
+        f"- chunking: {info.get('chunking', 'page')}\n- retrieval: {retrieval_mode}\n"
         f"- chunk size / overlap: {info.get('chunk_size', CHUNK_SIZE)} / {info.get('overlap', OVERLAP)} characters\n"
         f"- embedding model: {EMBED_MODEL}\n"
         f"- k shown: {args.k}\n- LLM: {os.environ.get('LLM_MODEL') if args.answers else 'not used'}\n"
@@ -119,6 +136,8 @@ if __name__ == "__main__":
                 "report": path.name,
                 "timestamp": now.isoformat(timespec="seconds"),
                 "index": info,
+                "retrieval": retrieval_mode,
+                "performance": performance,
                 "llm": os.environ.get("LLM_MODEL") if args.answers else None,
                 "metrics": {k: v for k, v in metrics.items() if k != "questions"},
                 "questions": metrics["questions"],

@@ -11,6 +11,7 @@ Every run is saved as a Markdown report in runs/.
 import argparse
 import os
 import re
+import time
 from datetime import datetime
 from pathlib import Path
 
@@ -30,6 +31,11 @@ Answer:"""
 
 
 def retrieve(question: str, k: int) -> list[dict]:
+    """RETRIEVAL env var: "vector" (default) or "hybrid" (vector + BM25 keyword search)."""
+    if os.environ.get("RETRIEVAL", "vector") == "hybrid":
+        from hybrid import retrieve_hybrid
+
+        return retrieve_hybrid(question, k)
     result = get_collection().query(query_embeddings=embed([question]), n_results=k)
     return [
         {"text": text, "distance": dist, **meta}
@@ -42,14 +48,26 @@ def build_prompt(question: str, hits: list[dict]) -> str:
     return PROMPT.format(sources=sources, question=question)
 
 
-def generate(prompt: str) -> str:
+def generate_timed(prompt: str) -> dict:
+    """Call the LLM and return the answer with latency and token usage."""
     from openai import OpenAI
 
     client = OpenAI(base_url=os.environ.get("LLM_BASE_URL"))
+    start = time.perf_counter()
     reply = client.chat.completions.create(
         model=os.environ["LLM_MODEL"], messages=[{"role": "user", "content": prompt}], temperature=0
     )
-    return reply.choices[0].message.content
+    usage = reply.usage
+    return {
+        "text": reply.choices[0].message.content,
+        "seconds": time.perf_counter() - start,
+        "prompt_tokens": usage.prompt_tokens if usage else None,
+        "completion_tokens": usage.completion_tokens if usage else None,
+    }
+
+
+def generate(prompt: str) -> str:
+    return generate_timed(prompt)["text"]
 
 
 def save_report(question: str, k: int, hits: list[dict], prompt: str, answer: str | None) -> Path:

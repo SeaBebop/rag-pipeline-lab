@@ -1,0 +1,743 @@
+{
+ "name": "hybrid-v4",
+ "report": "eval_2026-11-29_192947.md",
+ "timestamp": "2026-11-29T19:29:47",
+ "index": {
+  "extractor": "docling",
+  "chunking": "section",
+  "chunk_size": 1000,
+  "overlap": 150,
+  "n_chunks": 334
+ },
+ "retrieval": "hybrid",
+ "performance": {
+  "retrieval_ms_median": 123.1220999998186,
+  "retrieval_ms_p95": 156.52810000028694
+ },
+ "llm": null,
+ "metrics": {
+  "n_answerable": 10,
+  "hit": {
+   "1": 5,
+   "3": 10,
+   "5": 10,
+   "10": 10
+  },
+  "mrr": 0.7,
+  "precision": {
+   "1": 0.5,
+   "3": 0.5333333333333333,
+   "5": 0.38,
+   "10": 0.27
+  },
+  "recall": {
+   "1": 0.33333333333333337,
+   "3": 0.7611111111111111,
+   "5": 0.7611111111111111,
+   "10": 0.8444444444444444
+  },
+  "lenient": {
+   "hit": {
+    "1": 8,
+    "3": 10,
+    "5": 10,
+    "10": 10
+   },
+   "mrr": 0.8666666666666666,
+   "precision": {
+    "1": 0.8,
+    "3": 0.7333333333333333,
+    "5": 0.6,
+    "10": 0.48
+   }
+  }
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "answerable": true,
+   "rank": 2,
+   "rank_lenient": 1,
+   "failure": "poor_rank",
+   "pages": [
+    [
+     "Bates.pdf",
+     3
+    ],
+    [
+     "Bates.pdf",
+     1
+    ],
+    [
+     "Bates.pdf",
+     11
+    ],
+    [
+     "Bates.pdf",
+     1
+    ],
+    [
+     "Bates.pdf",
+     3
+    ],
+    [
+     "Bates.pdf",
+     1
+    ],
+    [
+     "Bates.pdf",
+     2
+    ],
+    [
+     "Bates.pdf",
+     2
+    ],
+    [
+     "Bates.pdf",
+     19
+    ],
+    [
+     "Bates.pdf",
+     11
+    ]
+   ]
+  },
+  {
+   "id": "q2",
+   "answerable": true,
+   "rank": 3,
+   "rank_lenient": 3,
+   "failure": "poor_rank",
+   "pages": [
+    [
+     "Bates.pdf",
+     17
+    ],
+    [
+     "Bates.pdf",
+     33
+    ],
+    [
+     "Bates.pdf",
+     2
+    ],
+    [
+     "Bates.pdf",
+     35
+    ],
+    [
+     "Bates.pdf",
+     16
+    ],
+    [
+     "Bates.pdf",
+     1
+    ],
+    [
+     "Bates.pdf",
+     20
+    ],
+    [
+     "Bates.pdf",
+     38
+    ],
+    [
+     "Bates.pdf",
+     16
+    ],
+    [
+     "Bates.pdf",
+     19
+    ]
+   ]
+  },
+  {
+   "id": "q3",
+   "answerable": true,
+   "rank": 3,
+   "rank_lenient": 1,
+   "failure": "poor_rank",
+   "pages": [
+    [
+     "Bates.pdf",
+     2
+    ],
+    [
+     "Bates.pdf",
+     1
+    ],
+    [
+     "Bates.pdf",
+     5
+    ],
+    [
+     "Bates.pdf",
+     1
+    ],
+    [
+     "Bates.pdf",
+     5
+    ],
+    [
+     "Bates.pdf",
+     3
+    ],
+    [
+     "Bates.pdf",
+     9
+    ],
+    [
+     "Bates.pdf",
+     5
+    ],
+    [
+     "Bates.pdf",
+     8
+    ],
+    [
+     "Bates.pdf",
+     17
+    ]
+   ]
+  },
+  {
+   "id": "q4",
+   "answerable": true,
+   "rank": 1,
+   "rank_lenient": 1,
+   "failure": "ok",
+   "pages": [
+    [
+     "Bates.pdf",
+     12
+    ],
+    [
+     "Bates.pdf",
+     11
+    ],
+    [
+     "Bates.pdf",
+     11
+    ],
+    [
+     "Bates.pdf",
+     23
+    ],
+    [
+     "Bates.pdf",
+     42
+    ],
+    [
+     "Bates.pdf",
+     3
+    ],
+    [
+     "Bates.pdf",
+     1
+    ],
+    [
+     "Bates.pdf",
+     5
+    ],
+    [
+     "Bates.pdf",
+     23
+    ],
+    [
+     "Bates.pdf",
+     8
+    ]
+   ]
+  },
+  {
+   "id": "q5",
+   "answerable": true,
+   "rank": 1,
+   "rank_lenient": 1,
+   "failure": "ok",
+   "pages": [
+    [
+     "Bates.pdf",
+     12
+    ],
+    [
+     "Bates.pdf",
+     11
+    ],
+    [
+     "Bates.pdf",
+     11
+    ],
+    [
+     "Bates.pdf",
+     22
+    ],
+    [
+     "Bates.pdf",
+     1
+    ],
+    [
+     "Bates.pdf",
+     1
+    ],
+    [
+     "Bates.pdf",
+     12
+    ],
+    [
+     "Bates.pdf",
+     3
+    ],
+    [
+     "Bates.pdf",
+     13
+    ],
+    [
+     "Bates.pdf",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "q6",
+   "answerable": true,
+   "rank": 1,
+   "rank_lenient": 1,
+   "failure": "ok",
+   "pages": [
+    [
+     "Bates.pdf",
+     13
+    ],
+    [
+     "Bates.pdf",
+     11
+    ],
+    [
+     "Bates.pdf",
+     14
+    ],
+    [
+     "Bates.pdf",
+     15
+    ],
+    [
+     "Bates.pdf",
+     14
+    ],
+    [
+     "Bates.pdf",
+     15
+    ],
+    [
+     "Bates.pdf",
+     13
+    ],
+    [
+     "Bates.pdf",
+     11
+    ],
+    [
+     "Bates.pdf",
+     19
+    ],
+    [
+     "Bates.pdf",
+     12
+    ]
+   ]
+  },
+  {
+   "id": "q7",
+   "answerable": true,
+   "rank": 2,
+   "rank_lenient": 1,
+   "failure": "poor_rank",
+   "pages": [
+    [
+     "Bates.pdf",
+     15
+    ],
+    [
+     "Bates.pdf",
+     14
+    ],
+    [
+     "Bates.pdf",
+     8
+    ],
+    [
+     "Bates.pdf",
+     42
+    ],
+    [
+     "Bates.pdf",
+     15
+    ],
+    [
+     "Bates.pdf",
+     15
+    ],
+    [
+     "Bates.pdf",
+     19
+    ],
+    [
+     "Bates.pdf",
+     15
+    ],
+    [
+     "Bates.pdf",
+     2
+    ],
+    [
+     "Bates.pdf",
+     11
+    ]
+   ]
+  },
+  {
+   "id": "q8",
+   "answerable": true,
+   "rank": 1,
+   "rank_lenient": 1,
+   "failure": "ok",
+   "pages": [
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     4
+    ],
+    [
+     "Bates.pdf",
+     12
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     3
+    ],
+    [
+     "Bates.pdf",
+     13
+    ],
+    [
+     "Bates.pdf",
+     12
+    ],
+    [
+     "Bates.pdf",
+     2
+    ],
+    [
+     "Bates.pdf",
+     42
+    ],
+    [
+     "Bates.pdf",
+     11
+    ],
+    [
+     "Bates.pdf",
+     26
+    ],
+    [
+     "Bates.pdf",
+     42
+    ]
+   ]
+  },
+  {
+   "id": "q9",
+   "answerable": true,
+   "rank": 1,
+   "rank_lenient": 1,
+   "failure": "ok",
+   "pages": [
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     4
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     3
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     4
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     11
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     19
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     10
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     4
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     17
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     4
+    ],
+    [
+     "Bates.pdf",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "q10",
+   "answerable": false,
+   "rank": null,
+   "rank_lenient": null,
+   "failure": "n/a",
+   "pages": [
+    [
+     "Bates.pdf",
+     1
+    ],
+    [
+     "Bates.pdf",
+     19
+    ],
+    [
+     "Bates.pdf",
+     11
+    ],
+    [
+     "Bates.pdf",
+     3
+    ],
+    [
+     "Bates.pdf",
+     16
+    ],
+    [
+     "Bates.pdf",
+     14
+    ],
+    [
+     "Bates.pdf",
+     1
+    ],
+    [
+     "Bates.pdf",
+     3
+    ],
+    [
+     "Bates.pdf",
+     25
+    ],
+    [
+     "Bates.pdf",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "q11",
+   "answerable": true,
+   "rank": 3,
+   "rank_lenient": 3,
+   "failure": "poor_rank",
+   "pages": [
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     18
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     26
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     3
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     2
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     34
+    ],
+    [
+     "Bates.pdf",
+     24
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     30
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     18
+    ],
+    [
+     "Bates.pdf",
+     22
+    ],
+    [
+     "Bates.pdf",
+     22
+    ]
+   ]
+  },
+  {
+   "id": "q12",
+   "answerable": false,
+   "rank": null,
+   "rank_lenient": null,
+   "failure": "n/a",
+   "pages": [
+    [
+     "Bates.pdf",
+     19
+    ],
+    [
+     "Bates.pdf",
+     39
+    ],
+    [
+     "Bates.pdf",
+     40
+    ],
+    [
+     "Bates.pdf",
+     20
+    ],
+    [
+     "Bates.pdf",
+     22
+    ],
+    [
+     "Bates.pdf",
+     5
+    ],
+    [
+     "Bates.pdf",
+     22
+    ],
+    [
+     "Bates.pdf",
+     22
+    ],
+    [
+     "Bates.pdf",
+     1
+    ],
+    [
+     "Bates.pdf",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "q13",
+   "answerable": false,
+   "rank": null,
+   "rank_lenient": null,
+   "failure": "n/a",
+   "pages": [
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     3
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     19
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     19
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     3
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     5
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     3
+    ],
+    [
+     "Bates.pdf",
+     19
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     3
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     3
+    ],
+    [
+     "Bates.pdf",
+     20
+    ]
+   ]
+  },
+  {
+   "id": "q14",
+   "answerable": false,
+   "rank": null,
+   "rank_lenient": null,
+   "failure": "n/a",
+   "pages": [
+    [
+     "Bates.pdf",
+     3
+    ],
+    [
+     "Bates.pdf",
+     9
+    ],
+    [
+     "Bates.pdf",
+     33
+    ],
+    [
+     "Bates.pdf",
+     15
+    ],
+    [
+     "Bates.pdf",
+     15
+    ],
+    [
+     "Bates.pdf",
+     42
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     32
+    ],
+    [
+     "Bates.pdf",
+     25
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     24
+    ],
+    [
+     "Bates.pdf",
+     1
+    ]
+   ]
+  }
+ ]
+}
