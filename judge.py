@@ -66,6 +66,20 @@ def parse_report(path: Path) -> list[dict]:
     return out
 
 
+def cache_key(model: str, name: str, item: dict) -> str:
+    # Verdicts judged on truncated report text must not be reused for the full chunks.
+    return f"{model}|{name}|{item['id']}" + ("|full" if item.get("full") else "")
+
+
+def full_chunks(name: str) -> dict[str, list[tuple]]:
+    """Top-5 chunks with their full text from the run JSON; older Markdown reports cut chunks to 400 characters."""
+    for path in sorted(RUNS_DIR.glob("eval_*.json"), reverse=True):
+        run = json.loads(path.read_text(encoding="utf-8"))
+        if run["name"] == name and "chunks" in run:
+            return {qid: [(c["source"], c["page"], c["text"]) for c in chunks[:5]] for qid, chunks in run["chunks"].items()}
+    return {}
+
+
 def build_prompt(item: dict) -> str:
     sources = "\n\n".join(f"[{i}] ({src}, p.{page})\n{body}" for i, (src, page, body) in enumerate(item["chunks"], 1))
     return JUDGE_PROMPT.format(sources=sources, question=item["question"], answer=item["answer"])
@@ -103,6 +117,13 @@ def main():
     args = parser.parse_args()
 
     parsed = {name: parse_report(RUNS_DIR / fname) for name, fname in REPORTS}
+    for name, items in parsed.items():
+        full = full_chunks(name)
+        for item in items:
+            better = full.get(item["id"])
+            # Use the full text only where it is longer than what the report shows (the baseline report truncates).
+            if better and sum(len(b) for _, _, b in better) > sum(len(b) for _, _, b in item["chunks"]) + 50:
+                item["chunks"], item["full"] = better, True
     total = sum(len(v) for v in parsed.values())
     print(f"Parsed {total} answers: " + ", ".join(f"{n} {len(v)}" for n, v in parsed.items()))
     missing = [(n, i["id"]) for n, v in parsed.items() for i in v if not i["chunks"] or not i["hand"]]
@@ -121,7 +142,7 @@ def main():
     cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
     for name, items in parsed.items():
         for item in items:
-            key = f"{model}|{name}|{item['id']}"
+            key = cache_key(model, name, item)
             if key not in cache:
                 cache[key] = ask_judge(client, model, build_prompt(item))
                 CACHE.write_text(json.dumps(cache, indent=1), encoding="utf-8")
@@ -130,7 +151,7 @@ def main():
     lines += ["| run | answers | agree | judge says unfaithful | hand says unfaithful |", "|---|---|---|---|---|"]
     disagreements, agree_all, n_all = [], 0, 0
     for name, items in parsed.items():
-        verdicts = [(i, cache[f"{model}|{name}|{i['id']}"]) for i in items if i["hand"]]
+        verdicts = [(i, cache[cache_key(model, name, i)]) for i in items if i["hand"]]
         agree = sum(i["hand"] == v["faithful"] for i, v in verdicts)
         agree_all, n_all = agree_all + agree, n_all + len(verdicts)
         lines.append(
