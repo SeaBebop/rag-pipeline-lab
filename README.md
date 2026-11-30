@@ -16,13 +16,13 @@ The goal is less "build a chatbot" and more "learn what actually moves retrieval
 
 Questions: 10 answerable, 4 not answerable from the sources. Metrics: hit@k, MRR and precision/recall@k at page level, plus hand-reviewed answer faithfulness.
 
-| Version | Change | hit@1 | hit@5 | MRR | Faithful |
-|---|---|---|---|---|---|
-| `baseline-v0` | PyMuPDF, 1000-char chunks, vector search | 6/10 | 9/10 | 0.73 | 13/14 |
-| `docling-v1` | Docling extractor (equations as LaTeX) | 4/10 | 9/10 | 0.63 | 13/14 |
-| `docling-clean-v2` | + text cleaning (footnotes, ligatures) | 5/10 | 9/10 | 0.68 | 13/14 |
-| `section-v3` | + section-based chunking | 5/10 | 9/10 | 0.61 | 14/14 |
-| `hybrid-v4` | + hybrid retrieval (vector + BM25) | 5/10 | 10/10 | 0.70 | 14/14 |
+| Version | Change | hit@1 | hit@3 | hit@5 | MRR | Faithful |
+|---|---|---|---|---|---|---|
+| `baseline-v0` | PyMuPDF, 1000-char chunks, vector search | 6/10 | 9/10 | 9/10 | 0.73 | 13/14 |
+| `docling-v1` | Docling extractor (equations as LaTeX) | 4/10 | 9/10 | 9/10 | 0.63 | 13/14 |
+| `docling-clean-v2` | + text cleaning (footnotes, ligatures) | 5/10 | 9/10 | 9/10 | 0.68 | 13/14 |
+| `section-v3` | + section-based chunking | 5/10 | 6/10 | 9/10 | 0.61 | 14/14 |
+| `hybrid-v4` | + hybrid retrieval (vector + BM25) | 5/10 | 10/10 | 10/10 | 0.70 | 14/14 |
 
 What the experiments showed:
 
