@@ -147,6 +147,16 @@ What the baseline showed:
 - **Distance does not reach the model:** the prompt contains only the source name, page and chunk text, so nothing in the prompt depends on retrieval distance.
 - The severity tags for the three originally unfaithful answers (baseline q6, docling-v1 q2, docling-clean-v2 q2) were drafted by the assistant. The other 15 come from the reviewer's notes.
 
+## section-v3b and hybrid-v4b: heading fix
+
+**Question:** the chunk inspector showed heading-only chunks (for example `## B Data splitting`, 19 characters). Do they matter?
+
+**Change:** in `split_sections`, a heading with no body of its own is kept with the text that follows, instead of becoming a chunk that holds only a title. 334 chunks became 324, none of them heading-only. Five chunks are now slightly over 1000 characters (max 1046), because a bare heading stays with a long next paragraph.
+
+**Result:** no change in any retrieval metric. Page-based hit@1 5/10, MRR 0.61 (section) and 0.70 (hybrid); evidence-based MRR 0.48 and 0.60; identical to `section-v3` and `hybrid-v4`. It is a tidiness fix and the originals remain the reference rows. Faithfulness was not re-reviewed for these runs.
+
+**Still open:** 29 of 76 appendix chunks are over the embedding model's 256-token limit, mostly equation-heavy proofs, so only the first part of each is embedded.
+
 ## Limitations
 
 - 10 answerable questions, so one rank change moves MRR by about 0.05. Differences between versions are suggestive, not conclusive.
