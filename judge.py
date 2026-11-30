@@ -1,0 +1,139 @@
+"""LLM-as-judge check of answer faithfulness, compared with the hand reviews.
+
+Usage:  python judge.py --dry-run     # parse the saved reports and show one prompt; no API calls
+        python judge.py               # judge every answer in the five reviewed reports (needs JUDGE_MODEL + OPENAI_API_KEY)
+Set JUDGE_MODEL to a model different from the one that wrote the answers, to avoid a model favouring its own output.
+It reads each saved report's answer and the top-5 chunks shown to the generator, asks the judge whether every claim
+is supported by those chunks, and compares the verdict with your "My review: faithful" mark. Verdicts are cached in
+runs/judge_cache.json so reruns only call the API for new items. Results go to runs/judge_results.md.
+"""
+import argparse
+import json
+import os
+import re
+from pathlib import Path
+
+RUNS_DIR = Path("runs")
+CACHE = RUNS_DIR / "judge_cache.json"
+OUT = RUNS_DIR / "judge_results.md"
+REPORTS = [
+    ("baseline-v0", "eval_2026-11-27_195808.md"),
+    ("docling-v1", "eval_2026-11-28_213641.md"),
+    ("docling-clean-v2", "eval_2026-11-29_142205.md"),
+    ("section-v3", "eval_2026-11-29_191008.md"),
+    ("hybrid-v4", "eval_2026-11-29_194722.md"),
+]
+REVIEW = re.compile(r"My review: faithful \(y/n\):\s*([yn])?", re.IGNORECASE)
+CHUNK = re.compile(r"\*\*\[(\d+)\] (.+?) p\.(\d+) \(distance [\d.]+\)\*\*\n\n````text\n(.*?)\n````", re.DOTALL)
+
+JUDGE_PROMPT = """You are checking whether an answer is faithful to the sources it was given.
+
+Sources (numbered):
+{sources}
+
+Question: {question}
+
+Answer to check:
+{answer}
+
+An answer is faithful if every factual claim it makes is supported by the sources above. Claims from outside knowledge,
+numbers or formulas that the sources do not give, or claims that contradict the sources make it unfaithful. An answer that
+says the sources do not contain the answer is faithful, because it makes no unsupported claim.
+
+Reply with JSON only: {{"faithful": "y" or "n", "reason": "<one short sentence naming any unsupported claim>"}}"""
+
+
+def parse_report(path: Path) -> list[dict]:
+    """One dict per question that has an LLM answer: id, question, answer, chunks, hand verdict."""
+    text = path.read_text(encoding="utf-8")
+    out = []
+    for block in re.split(r"(?m)^### (?=q\d+:)", text)[1:]:
+        qid, rest = block.split(":", 1)
+        question = rest.split("\n", 1)[0].strip()
+        answer_match = re.search(r"\*\*LLM answer \([^)]*\)\*\*\n\n(.*?)\n\nMy review:", block, re.DOTALL)
+        review = REVIEW.search(block)
+        if not answer_match:
+            continue
+        out.append(
+            {
+                "id": qid.strip(),
+                "question": question,
+                "answer": answer_match.group(1).strip(),
+                "chunks": [(m.group(2), int(m.group(3)), m.group(4)) for m in CHUNK.finditer(block)],
+                "hand": (review.group(1) or "").lower() if review else "",
+            }
+        )
+    return out
+
+
+def build_prompt(item: dict) -> str:
+    sources = "\n\n".join(f"[{i}] ({src}, p.{page})\n{body}" for i, (src, page, body) in enumerate(item["chunks"], 1))
+    return JUDGE_PROMPT.format(sources=sources, question=item["question"], answer=item["answer"])
+
+
+def ask_judge(client, model: str, prompt: str) -> dict:
+    messages = [{"role": "user", "content": prompt}]
+    try:
+        reply = client.chat.completions.create(model=model, messages=messages, temperature=0)
+    except Exception as error:  # some models reject a temperature setting
+        if "temperature" not in str(error).lower():
+            raise
+        reply = client.chat.completions.create(model=model, messages=messages)
+    raw = reply.choices[0].message.content
+    match = re.search(r"\{.*\}", raw, re.DOTALL)
+    data = json.loads(match.group(0)) if match else {}
+    return {"faithful": str(data.get("faithful", "")).lower()[:1], "reason": data.get("reason", raw[:200])}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args()
+
+    parsed = {name: parse_report(RUNS_DIR / fname) for name, fname in REPORTS}
+    total = sum(len(v) for v in parsed.values())
+    print(f"Parsed {total} answers: " + ", ".join(f"{n} {len(v)}" for n, v in parsed.items()))
+    missing = [(n, i["id"]) for n, v in parsed.items() for i in v if not i["chunks"] or not i["hand"]]
+    if missing:
+        print("Missing chunks or hand review for:", missing)
+    if args.dry_run:
+        print("\n--- sample prompt ---\n" + build_prompt(parsed["hybrid-v4"][1])[:1800])
+        return
+
+    model = os.environ.get("JUDGE_MODEL")
+    if not model:
+        raise SystemExit("Set JUDGE_MODEL (and OPENAI_API_KEY) first.")
+    from openai import OpenAI
+
+    client = OpenAI(base_url=os.environ.get("LLM_BASE_URL"))
+    cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+    for name, items in parsed.items():
+        for item in items:
+            key = f"{model}|{name}|{item['id']}"
+            if key not in cache:
+                cache[key] = ask_judge(client, model, build_prompt(item))
+                CACHE.write_text(json.dumps(cache, indent=1), encoding="utf-8")
+
+    lines = [f"# LLM judge vs hand review (judge: {model})", ""]
+    lines += ["| run | answers | agree | judge says unfaithful | hand says unfaithful |", "|---|---|---|---|---|"]
+    disagreements, agree_all, n_all = [], 0, 0
+    for name, items in parsed.items():
+        verdicts = [(i, cache[f"{model}|{name}|{i['id']}"]) for i in items if i["hand"]]
+        agree = sum(i["hand"] == v["faithful"] for i, v in verdicts)
+        agree_all, n_all = agree_all + agree, n_all + len(verdicts)
+        lines.append(
+            f"| {name} | {len(verdicts)} | {agree}/{len(verdicts)} | {sum(v['faithful'] == 'n' for _, v in verdicts)} "
+            f"| {sum(i['hand'] == 'n' for i, _ in verdicts)} |"
+        )
+        disagreements += [(name, i, v) for i, v in verdicts if i["hand"] != v["faithful"]]
+    lines += ["", f"Overall agreement: {agree_all}/{n_all}.", "", "## Disagreements", ""]
+    for name, item, verdict in disagreements:
+        lines += [f"- **{name} {item['id']}**: you said {item['hand']}, judge said {verdict['faithful'] or '?'}. {verdict['reason']}"]
+    if not disagreements:
+        lines.append("- none")
+    OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()
