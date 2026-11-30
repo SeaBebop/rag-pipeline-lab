@@ -37,6 +37,20 @@ def split_text(text: str, chunk_size: int = 1000, overlap: int = 150, separators
     return chunks
 
 
+def _group_sections(pages: list[dict]) -> list[list[tuple[int, str]]]:
+    """Paragraphs grouped by markdown heading, as [(page, paragraph), ...] per section."""
+    sections: list[list[tuple[int, str]]] = []
+    for page in pages:
+        for para in (p for p in page["text"].split("\n\n") if p.strip()):
+            starts_section = para.lstrip().startswith("#") or not sections
+            if starts_section and sections and all(p.startswith("#") for _, p in sections[-1]):
+                starts_section = False  # previous section is only headings so far
+            if starts_section:
+                sections.append([])
+            sections[-1].append((page["page"], para.strip()))
+    return sections
+
+
 def split_sections(pages: list[dict], chunk_size: int = 1000, overlap: int = 150) -> list[tuple[int, str]]:
     """Chunk by section (markdown headings) across page breaks. Returns [(page, text)].
 
@@ -47,18 +61,8 @@ def split_sections(pages: list[dict], chunk_size: int = 1000, overlap: int = 150
     A chunk is cited to the page where it starts. A paragraph longer than chunk_size falls back to
     split_text (with overlap); otherwise there is no overlap, because chunks end at paragraph breaks.
     """
-    sections: list[list[tuple[int, str]]] = []
-    for page in pages:
-        for para in (p for p in page["text"].split("\n\n") if p.strip()):
-            starts_section = para.lstrip().startswith("#") or not sections
-            if starts_section and sections and all(p.startswith("#") for _, p in sections[-1]):
-                starts_section = False  # previous section is only headings so far
-            if starts_section:
-                sections.append([])
-            sections[-1].append((page["page"], para.strip()))
-
     chunks = []
-    for section in sections:
+    for section in _group_sections(pages):
         current, start_page = "", section[0][0]
         for page_no, para in section:
             pieces = [para] if len(para) <= chunk_size else split_text(para, chunk_size, overlap)
@@ -74,3 +78,78 @@ def split_sections(pages: list[dict], chunk_size: int = 1000, overlap: int = 150
         if current:
             chunks.append((start_page, current))
     return chunks
+
+
+def _fit_pieces(text: str, budget: int, count) -> list[str]:
+    """Split text into pieces of at most `budget` tokens, preferring line, then sentence, then word breaks."""
+    if count(text) <= budget:
+        return [text]
+    sep = next((s for s in ("\n", ". ", " ") if s in text), None)
+    if sep is None:
+        from tokens import cut_to_tokens
+
+        return cut_to_tokens(text, budget)
+    pieces, current = [], ""
+    for part in text.split(sep):
+        candidate = f"{current}{sep}{part}" if current else part
+        if count(candidate) <= budget:
+            current = candidate
+            continue
+        if current:
+            pieces.append(current)
+            current = ""
+        if count(part) <= budget:
+            current = part
+        else:
+            pieces.extend(_fit_pieces(part, budget, count))  # part has no `sep`, so this uses a finer break
+    if current:
+        pieces.append(current)
+    return pieces
+
+
+def split_sections_tokens(pages: list[dict], max_tokens: int = 256) -> list[tuple[int, str]]:
+    """Section chunking (see split_sections) with chunk size measured in embedding-model tokens.
+
+    The embedding model reads at most 256 tokens and silently drops the rest, and equations in LaTeX use many
+    tokens per character, so a character limit lets equation-heavy chunks run over. Here every chunk is measured
+    with the model's own tokenizer and stays within max_tokens, so nothing is cut off before embedding.
+    Same rules as split_sections otherwise: paragraphs packed whole, a bare heading kept with the text after it,
+    chunks cited to the page they start on. There is no overlap, including inside paragraphs that must be split.
+    """
+    from tokens import count_tokens
+
+    chunks = []
+    for section in _group_sections(pages):
+        current, start_page = "", section[0][0]
+        queue = list(section)
+        while queue:
+            page_no, para = queue.pop(0)
+            if count_tokens(para) > max_tokens:
+                queue[:0] = [(page_no, p) for p in _fit_pieces(para, max_tokens, count_tokens)]
+                continue
+            candidate = f"{current}\n\n{para}" if current else para
+            if count_tokens(candidate) <= max_tokens:
+                if not current:
+                    start_page = page_no
+                current = candidate
+            elif current and all(p.startswith("#") for p in current.split("\n\n")):
+                # A bare heading stays with the text after it, so fit the first part of that text beside the heading.
+                budget = max_tokens - count_tokens(current) + 2
+                while True:
+                    first, *rest = _fit_pieces(para, budget, count_tokens)
+                    if count_tokens(f"{current}\n\n{first}") <= max_tokens or budget <= 16:
+                        break
+                    budget -= 8
+                current = f"{current}\n\n{first}"
+                queue[:0] = [(page_no, p) for p in rest]
+            else:
+                chunks.append((start_page, current))
+                current, start_page = para, page_no
+        if current:
+            chunks.append((start_page, current))
+
+    # Final guard: re-tokenizing a cut piece can differ slightly, so make sure nothing is over the limit.
+    guarded = []
+    for page_no, text in chunks:
+        guarded += [(page_no, p) for p in _fit_pieces(text, max_tokens, count_tokens)]
+    return guarded

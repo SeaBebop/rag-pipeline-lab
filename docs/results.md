@@ -157,6 +157,40 @@ What the baseline showed:
 
 **Still open:** 29 of 76 appendix chunks are over the embedding model's 256-token limit, mostly equation-heavy proofs, so only the first part of each is embedded.
 
+## The 256-token cut-off: audit and token-sized chunks (tokens-v5)
+
+**Problem:** the embedding model (`all-MiniLM-L6-v2`) reads at most 256 tokens per chunk, counting its two special tokens, and drops the rest without warning. Chunk size was set in characters (1000), and equations written in LaTeX use many tokens per character, so a quarter of the chunks ran over.
+
+**Audit of the `section-v3b` index** (`audit_truncation.py`, 324 chunks):
+
+| | Chunks | Over 256 tokens | Lost share of an over-limit chunk (median / mean / max) | Lost characters overall |
+|---|---|---|---|---|
+| Whole index | 324 | 81 (25%) | 19% / 23% / 57% | 7.4% |
+| Bates appendix | 69 | 27 (39%) | 32% / 32% / 52% | 16.1% |
+
+- **Distribution:** of the 81 over-limit chunks, 13 lose under 10% of their text, 33 lose 10-25%, 29 lose 25-50% and 6 lose over 50%. The median chunk loses 59 tokens, the worst 246.
+- **LaTeX is the main cause:** 45 of 81 LaTeX-containing chunks were over the limit against 36 of 243 others (56% against 15%). In the appendix, 23 of 35 LaTeX chunks were over, against 4 of 34 others.
+- **What is lost in the appendix:** of the 27 over-limit chunks, 21 lose equation text, 3 lose table rows and 3 lose prose. They are the proofs on pages 26 to 32 and a few results tables (pages 33, 38). The largest losses are about half of a chunk: table rows on p33 and p38 (51-52%) and proof steps on p27-p29 (45-46%).
+- **Answer evidence:** of 28 evidence-fragment occurrences in the index, 27 were visible to the embedder and 1 was hidden in a lost tail: q3's "across possible training sets" in `Bates-p4-c18` (275 tokens). q3 was the one question with no evidence hit in any earlier version, so the cut-off is one possible cause, but its other fragment was visible, so it is not the whole explanation.
+- The LLM still sees the full chunk once it is retrieved, and BM25 in hybrid search reads the full text. Only the vector side is affected.
+
+**Change:** `CHUNKING=section_tokens` (`split_sections_tokens` in `chunking.py`, token counting in `tokens.py`). Same section chunking as `section-v3b`, but each chunk is measured with the embedding model's own tokenizer and kept within 256 tokens. Long paragraphs are split at line, sentence or word breaks, and a bare heading stays with the text after it. Two differences besides the unit: there is no overlap inside split paragraphs (the character version had 150 characters), and the unit of chunk size is tokens. Result: 342 chunks (324 before), maximum 256 tokens, median 211, none over the limit, none heading-only. Seven chunks are under 40 tokens, for example a one-line acknowledgement and a heading with a short paragraph.
+
+**Result:**
+
+| Version | page hit@1 / @3 / @5 | page MRR | evidence hit@1 / @3 / @5 | evidence MRR | coverage@5 |
+|---|---|---|---|---|---|
+| `section-v3b` (vector) | 5 / 6 / 9 | 0.61 | 4 / 4 / 7 | 0.48 | 0.48 |
+| `tokens-v5` (vector) | 4 / 5 / 9 | 0.54 | 4 / 5 / 7 | 0.51 | 0.55 |
+| `hybrid-v4b` | 5 / 10 / 10 | 0.70 | 4 / 9 / 9 | 0.60 | 0.64 |
+| `tokens-hybrid-v5` | 5 / 9 / 9 | 0.65 | 5 / 8 / 10 | 0.66 | 0.78 |
+
+- **Evidence-based scoring improved.** The hybrid version reaches evidence MRR 0.66 (from 0.60), coverage@5 0.78 (from 0.64) and hit@5 10/10. q3 gets its first evidence hit (rank 4 in hybrid, 7 in vector) and q8 moves from rank 3 to 2.
+- **Page-based scoring got worse** (MRR 0.61 to 0.54 for vector, 0.70 to 0.65 for hybrid; hit@3 dropped from 10/10 to 9/10 for hybrid). The two views disagree again. A likely reason is that smaller chunks put more of the same page's text into the top 5, and a chunk is credited only to its starting page, but this was not tested.
+- With 10 questions, these differences are a handful of rank changes, and hit@3 for hybrid is lower under both views. I would call this suggestive for evidence retrieval, not a clear win.
+- Retrieval latency is unchanged (median 154 ms against 147 ms).
+- **Faithfulness was not measured for these runs.** Answers need `run_eval.py -a` and a review under the strict rule.
+
 ## Limitations
 
 - 10 answerable questions, so one rank change moves MRR by about 0.05. Differences between versions are suggestive, not conclusive.

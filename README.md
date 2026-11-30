@@ -25,6 +25,7 @@ Questions: 10 answerable, 4 not answerable from the sources. Metrics: hit@k, MRR
 | `docling-clean-v2` | + text cleaning (footnotes, ligatures) | 5/10 | 9/10 | 9/10 | 0.68 | 13/14 | 10/14 |
 | `section-v3` | + section-based chunking | 5/10 | 6/10 | 9/10 | 0.61 | 14/14 | 10/14 |
 | `hybrid-v4` | + hybrid retrieval (vector + BM25) | 5/10 | 10/10 | 10/10 | 0.70 | 14/14 | 9/14 |
+| `tokens-hybrid-v5` | + chunks sized in tokens (256 max) | 5/10 | 9/10 | 9/10 | 0.65 | not reviewed | not reviewed |
 
 **Evidence-based scoring** (same runs, re-scored by whether verbatim answer fragments from the paper appear in the retrieved chunks, independent of page numbers and chunk size):
 
@@ -35,6 +36,7 @@ Questions: 10 answerable, 4 not answerable from the sources. Metrics: hit@k, MRR
 | `docling-clean-v2` | 3/10 | 5/10 | 7/10 | 0.44 | 0.47 |
 | `section-v3` | 4/10 | 4/10 | 7/10 | 0.48 | 0.48 |
 | `hybrid-v4` | 4/10 | 9/10 | 9/10 | 0.60 | 0.64 |
+| `tokens-hybrid-v5` | 5/10 | 8/10 | 10/10 | 0.66 | 0.78 |
 
 Page labels were the first scoring method. They break down for section chunks, which can span pages and are credited to one page, so every version was re-scored by text. The two methods disagree on the ranking: the baseline leads on page-level MRR, and hybrid leads on evidence-based MRR.
 
@@ -44,6 +46,7 @@ What the experiments showed:
 - **A chunk boundary broke q2.** The answer paragraph was split across a page break. Section-based chunking fixed it.
 - **Hybrid search is the best retrieval setup under evidence scoring** (MRR 0.60 against 0.48 for the baseline, hit@3 9/10 against 6/10), with no meaningful latency cost (about 128 ms retrieval). Under page scoring the gain is smaller: it recovers to about the baseline.
 - **Raw Docling hurt retrieval under both scoring methods,** and cleaning recovered only part of it.
+- **A quarter of the chunks ran over the embedding model's 256-token limit** and were silently cut before embedding (equation-heavy text is the main cause). Sizing chunks in tokens removed the cut-off and improved evidence-based retrieval (hybrid MRR 0.60 to 0.66, coverage 0.64 to 0.78), while page-based scores dropped slightly. See [docs/results.md](docs/results.md#the-256-token-cut-off-audit-and-token-sized-chunks-tokens-v5).
 - **Better retrieval did not make answers more faithful.** An LLM judge disagreed with 15 of my 70 faithfulness marks, always on the strict side. After re-reading those 15 against the chunks, faithfulness is 11/14 for the baseline and 9/14 for `hybrid-v4`. The answer model often adds causal reasoning or the wrong procedure that no retrieved chunk states, so a stricter answer prompt is the next thing to test.
 
 Details and per-experiment analysis: [docs/results.md](docs/results.md). Side-by-side table with precision, recall and latency: [runs/comparison.md](runs/comparison.md). Raw reports: [runs/](runs).
@@ -62,11 +65,12 @@ Details and per-experiment analysis: [docs/results.md](docs/results.md). Side-by
 | Stage | File | Notes |
 |---|---|---|
 | Extract | `extract.py` | PyMuPDF (default) or Docling (`EXTRACTOR=docling`), with cleaning and a cache |
-| Chunk | `chunking.py` | Per-page recursive splitter, or section-based (`CHUNKING=section`) |
+| Chunk | `chunking.py`, `tokens.py` | Per-page recursive splitter, section-based (`CHUNKING=section`), or section-based sized in embedding-model tokens (`CHUNKING=section_tokens`) |
 | Index | `ingest.py`, `store.py` | `all-MiniLM-L6-v2` embeddings (local), Chroma store |
 | Retrieve | `query.py`, `hybrid.py` | Vector search, or hybrid with BM25 and rank fusion (`RETRIEVAL=hybrid`) |
 | Evaluate | `run_eval.py`, `scoring.py`, `evidence.py` | Page-based hit@k, MRR, precision/recall@k (strict and lenient); evidence-based hit@k, MRR, coverage; latency, tokens |
 | Compare | `compare.py`, `rescore.py`, `evidence_eval.py` | Comparison table across runs; re-score saved runs after label changes; add evidence scores to older runs |
+| Inspect | `inspect_chunks.py`, `audit_truncation.py` | Browse chunks with token counts; measure text lost to the 256-token embedding limit |
 | Judge | `judge.py` | LLM-as-judge faithfulness check against the hand reviews (`JUDGE_MODEL`); strict re-review record in `eval/faithfulness_review.json` |
 
 ## Run it

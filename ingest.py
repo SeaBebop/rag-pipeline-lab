@@ -4,13 +4,15 @@ import os
 import sys
 from pathlib import Path
 
-from chunking import split_sections, split_text
+from chunking import split_sections, split_sections_tokens, split_text
 from extract import PAPERS_DIR, extract_pages
 from store import DB_PATH, embed, get_collection
 
 CHUNK_SIZE = 1000  # characters
 OVERLAP = 150
-# "page" (default) or "section" (needs markdown headings, i.e. EXTRACTOR=docling)
+MAX_TOKENS = 256  # embedding-model tokens, used when CHUNKING=section_tokens
+# "page" (default), "section" (needs markdown headings, i.e. EXTRACTOR=docling), or "section_tokens"
+# (section chunking sized in embedding-model tokens instead of characters)
 CHUNKING = os.environ.get("CHUNKING", "page")
 INDEX_INFO = Path(DB_PATH) / "index_info.json"
 
@@ -23,7 +25,9 @@ def main():
     ids, texts, metas = [], [], []
     for pdf in pdfs:
         pages = extract_pages(pdf)
-        if CHUNKING == "section":
+        if CHUNKING == "section_tokens":
+            chunks = split_sections_tokens(pages, MAX_TOKENS)
+        elif CHUNKING == "section":
             chunks = split_sections(pages, CHUNK_SIZE, OVERLAP)
         else:
             # Per page: every chunk is tied to one exact page for citations.
@@ -51,8 +55,9 @@ def main():
             {
                 "extractor": os.environ.get("EXTRACTOR", "pymupdf"),
                 "chunking": CHUNKING,
-                "chunk_size": CHUNK_SIZE,
-                "overlap": OVERLAP,
+                "chunk_unit": "tokens" if CHUNKING == "section_tokens" else "characters",
+                "chunk_size": MAX_TOKENS if CHUNKING == "section_tokens" else CHUNK_SIZE,
+                "overlap": 0 if CHUNKING == "section_tokens" else OVERLAP,
                 "n_chunks": collection.count(),
             }
         ),

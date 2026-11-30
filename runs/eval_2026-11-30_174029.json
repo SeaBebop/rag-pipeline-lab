@@ -1,0 +1,1614 @@
+{
+ "name": "tokens-hybrid-v5",
+ "report": "eval_2026-11-30_174029.md",
+ "timestamp": "2026-11-30T17:40:29",
+ "index": {
+  "extractor": "docling",
+  "chunking": "section_tokens",
+  "chunk_unit": "tokens",
+  "chunk_size": 256,
+  "overlap": 0,
+  "n_chunks": 342
+ },
+ "retrieval": "hybrid",
+ "performance": {
+  "retrieval_ms_median": 153.93710000353167,
+  "retrieval_ms_p95": 803.7645000003977
+ },
+ "evidence": {
+  "n_answerable": 10,
+  "hit": {
+   "1": 5,
+   "3": 8,
+   "5": 10,
+   "10": 10
+  },
+  "mrr": 0.6616666666666666,
+  "coverage": {
+   "1": 0.3,
+   "3": 0.65,
+   "5": 0.775,
+   "10": 0.8083333333333333
+  },
+  "avg_chunk_chars_top5": 816.56,
+  "questions": [
+   {
+    "id": "q1",
+    "answerable": true,
+    "rank": 1,
+    "coverage": {
+     "1": 1.0,
+     "3": 1.0,
+     "5": 1.0,
+     "10": 1.0
+    }
+   },
+   {
+    "id": "q2",
+    "answerable": true,
+    "rank": 3,
+    "coverage": {
+     "1": 0.0,
+     "3": 1.0,
+     "5": 1.0,
+     "10": 1.0
+    }
+   },
+   {
+    "id": "q3",
+    "answerable": true,
+    "rank": 4,
+    "coverage": {
+     "1": 0.0,
+     "3": 0.0,
+     "5": 0.5,
+     "10": 0.5
+    }
+   },
+   {
+    "id": "q4",
+    "answerable": true,
+    "rank": 1,
+    "coverage": {
+     "1": 0.3333333333333333,
+     "3": 0.6666666666666666,
+     "5": 0.6666666666666666,
+     "10": 0.6666666666666666
+    }
+   },
+   {
+    "id": "q5",
+    "answerable": true,
+    "rank": 1,
+    "coverage": {
+     "1": 1.0,
+     "3": 1.0,
+     "5": 1.0,
+     "10": 1.0
+    }
+   },
+   {
+    "id": "q6",
+    "answerable": true,
+    "rank": 1,
+    "coverage": {
+     "1": 0.3333333333333333,
+     "3": 0.6666666666666666,
+     "5": 0.6666666666666666,
+     "10": 0.6666666666666666
+    }
+   },
+   {
+    "id": "q7",
+    "answerable": true,
+    "rank": 3,
+    "coverage": {
+     "1": 0.0,
+     "3": 0.5,
+     "5": 0.5,
+     "10": 0.5
+    }
+   },
+   {
+    "id": "q8",
+    "answerable": true,
+    "rank": 2,
+    "coverage": {
+     "1": 0.0,
+     "3": 1.0,
+     "5": 1.0,
+     "10": 1.0
+    }
+   },
+   {
+    "id": "q9",
+    "answerable": true,
+    "rank": 1,
+    "coverage": {
+     "1": 0.3333333333333333,
+     "3": 0.6666666666666666,
+     "5": 0.6666666666666666,
+     "10": 1.0
+    }
+   },
+   {
+    "id": "q10",
+    "answerable": false,
+    "rank": 4,
+    "coverage": {
+     "1": 0.0,
+     "3": 0.0,
+     "5": 0.5,
+     "10": 0.5
+    }
+   },
+   {
+    "id": "q11",
+    "answerable": true,
+    "rank": 5,
+    "coverage": {
+     "1": 0.0,
+     "3": 0.0,
+     "5": 0.75,
+     "10": 0.75
+    }
+   }
+  ]
+ },
+ "chunks": {
+  "q1": [
+   {
+    "source": "Bates.pdf",
+    "page": 1,
+    "text": "## Abstract\n\nCross-validation is a widely-used technique to estimate prediction error, but its behavior is complex and not fully understood. Ideally, one would like to think that cross-validation estimates the prediction error for the model at hand, fit to the training data. We prove that this is not the case for the linear model fit by ordinary least squares; rather it estimates the average prediction error of models fit on other unseen training sets drawn from the same population. We further show that this phenomenon occurs for most popular estimates of prediction error, including data splitting, bootstrapping, and Mallow's Cp. Next, the standard confidence intervals for prediction error derived from cross-validation may have coverage far below the desired level. Because each data point is used for both training and testing, there are correlations among the measured accuracies for each fold, and so the usual estimate of variance is too small. We introduce a nested cross-validation scheme to estimate this variance more accurately, and we show empirically that this modification leads to intervals with approximately correct coverage in many examples where traditional cross-validation intervals fail."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 11,
+    "text": "## 4 Confidence intervals with nested cross-validation\n\nIn this section, we develop an estimator for the MSE of the cross-validation point estimate. Our ultimate goal is then to use the estimated MSE to give confidence intervals for prediction error with approximately valid coverage."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 1,
+    "text": "## 1 Introduction\n\nWhen deploying a predictive model, it is important to understand its prediction accuracy on future test points, so both good point estimates and accurate confidence intervals for prediction error are essential. Cross-validation (CV) is a widely-used approach for these two tasks, but in spite of its seeming simplicity, its operating properties remain opaque. Considering first estimation, it turns out be challenging to precisely state the estimand corresponding to the cross-validation point estimate. In this work, we show that the the estimand of CV is not the accuracy of the model fit on the data at hand, but is instead the average accuracy over many hypothetical data sets. Specifically, we show that the CV estimate of error has larger mean squared error (MSE) when estimating the prediction error of the final model than when estimating the average prediction error of models across many unseen data sets for the special case of linear regression. Turning to confidence intervals for prediction error, we show that na\u00efve intervals based on CV can fail badly, giving coverage far below the nominal level; we provide a simple example soon in Section 1.1"
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 3,
+    "text": "## 1.3 Our contribution\n\nThis work has two main thrusts. First, we study the choice of estimand for CV, giving results for the special case of the linear model. We prove a finite-sample conditional independence result (Theorem 1) with a supporting asymptotic result (Theorem 2) that together show that CV does not estimate the error of the specific model fit on the observed training set, but is instead estimating the average error over many training sets (Corollary 2 and Corollary 3). We also show that this holds for the other common estimates of prediction error: data splitting (Section 3.4), Mallow's Cp (Section 3.5), and bootstrap (Appendix A). Second, we introduce a modified cross-validation scheme to give accurate confidence intervals for prediction error. We prove that our estimate for the MSE of the CV point estimate is unbiased (Theorem 3). Moreover, we validate our method with extensive numerical experiments, confirming that the coverage is consistently better than that of standard cross-validation (Section 5)."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 2,
+    "text": "Turning to the question of inference, one important use of CV is to deliver confidence intervals for the prediction error (or, similarly, an estimate of the standard error) to accompany a point estimate. The second primary goal in this work is to provide such confidence intervals, which cannot be reliably created with na\u00efve methods, as shown in our example in Figure 1. A fundamental prior result shows that there is no unbiased estimator of the standard error of the CV point estimate based on one instance of CV (Bengio and Grandvalet, 2004). As a result, to obtain standard error estimates, one would either need to modify the CV procedure or make additional assumptions. Pursuing the former, Dietterich (1998) and Nadeau and Bengio (2003) proposes sampling schemes where the data is split in half, and CV is carried out within each half separately. This yields an estimate of standard error, but it will typically be much too conservative since the internal CV model fits each use a samples size that is less than half of the full sample"
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 2,
+    "text": "## 1.2 Related work\n\nCross-validation is used ubiquitously to estimate the prediction error of a model (Allen, 1974; Geisser, 1975; Stone, 1977). The enduring popularity of CV is due to the fact that it is a conceptually simple improvement over a one-time train-test split (Blum et al., 1999). CV is part of a broader landscape of resampling techniques to estimate prediction error, with bootstrap-based techniques as the most common alternative (Efron, 1983, 1986; Efron and Tibshirani, 1997, 1993). The other main category of prediction error estimates are based on analytic adjustments such as Mallow's Cp (Mallows, 1973), AIC (Akaike, 1974), BIC (Schwarz, 1978), and general covariance penalties (Stein, 1981; Efron, 2004). The present work is primarily concerned with CV, but also addresses the properties of bootstrap, data splitting and covariance penalty methods."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 11,
+    "text": "## 4.1 Dependence structure of CV errors\n\nBefore developing our estimator for the cross-validation MSE, we pause here to build up intuition for why the na\u00efve CV confidence intervals for prediction error can fail, as seen previously in our example in Section 1.1. The na\u00efve CV intervals are too small, on average, because the true sampling variance of \u0302 Err(CV) is larger than the na\u00efve estimate fl se would suggest. In particular, this estimate of the variance of the CV point estimate assumes that the observed errors e1, . . . , en are independent. This is not true-the observed errors have less information than an independent sample since each point is used for both training and testing, which induces dependence among these terms."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 8,
+    "text": "^ { 2 } \\right ] \\right | & = o ( 1 / n ) .$$\n\nThe asymptotic theory perfectly predicts the experimental results presented in Figure 5; we see that even for moderate sample size, the scalings is exactly as anticipated. The main conclusion is that for a linearly invariant estimate of prediction error that has precision 1/\u221an, our results show that asymptotically one has lower estimation error when estimating Err compared to ErrXY . Similarly, the correlation between a linearly invariant estimate and ErrXY goes to zero. These theoretical predictions are also corroborated by the experimental results presented in Figure F.6. Thus, cross-validation is estimating the average error Err more so than the specific error ErrXY .\n\nRemark 2. Note that the results in this section apply both to K-fold cross-validation with fixed K, and leaveone-out cross validation where K = n. Formally, the results require only that one is using some sequence of linearly invariant estimators."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 19,
+    "text": "Second, we discussed inference for cross-validation, deriving an estimator for the MSE of the CV point estimate, nested CV. The nested CV scheme has consistently superior coverage compared to na\u00efve crossvalidation confidence intervals, which makes it an appealing choice for providing confidence intervals for prediction error. Nonetheless, we wish to be clear that nested CV is more computationally intensive than standard CV-we use about 1000 times more model fits per example because of the repeated splitting. For example, in the logistic regression example from Section 1.1, nested CV takes about 10 seconds on a personal computer.\n\nTable 4: Performance of cross-validation (CV),nested cross-validation (NCV), and data splitting (DS) with the real data sets. The nominal (target) error rate is 10%, i.e., 5% above and below. Other details as in Table 1."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 12,
+    "text": "The MSE in (9) contains both a bias term (due to the reduced sample size used by \u0302 Err(CV) ) and variance term. See Section 3.3 for a discussion of the bias. Thus, we can view the MSE as a slightly conservative version of the variance of the cross-validation estimator. In any case, the MSE is the relevant quantity for creating confidence intervals around a possibly biased point estimate, since it accounts for both bias and variance. With this in mind, we will use an estimate of the MSE to construct confidence intervals for ErrXY . Previewing the remainder of this section, we will produce confidence intervals for ErrXY as follows:"
+   }
+  ],
+  "q2": [
+   {
+    "source": "Bates.pdf",
+    "page": 17,
+    "text": "## 5.1.2 High-dimensional sparse logistic regression\n\nWe return to the high-dimensional logistic regression model introduced in Section 1.1, generalizing slightly. We consider n \u2208 {90, 200} with p = 1000 features. The feature matrix has standard normal entries with an autoregressive covariance pattern such that adjacent columns have covariance \u03c1. In each case, we take k = 4 nonzero entries of the covariance matrix and use sparse logistic regression. We report on the results in Table 2 and give the width2 in Figure 10. Again, NCV gives intervals with coverage much closer to the nominal level.\n\nFigure 10: Size of the nested CV intervals relative to the size of the na\u00efve CV intervals in the high-dimensional sparse logistic regression experiment from Section 5.1.2."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 33,
+    "text": "## F.5 CV in the proportional region\n\nWe next show some experimental results further exploring the regime from Section 3.2. In Figure F.6, we compare the accuracy of CV when covering Err compared to its accuracy when covering ErrXY , and we find that it has higher accuracy for the former, by a constant fraction as n, p \u2192 \u221e. We also see that ErrXY and \u0302 Err(CV) are essentially uncorrelated.\n\nFigure F.2: Size of the nested CV intervals relative to the size of the na\u00efve CV intervals in the low-dimensional logistic regression example from Section 5.1.1.\n\nFigure F.3: Width of nested CV intervals relative to the width of the na\u00efve CV intervals in the experiment from Section 5.2.1\n\nFigure F.4: Size of the nested CV intervals relative to the size of the na\u00efve CV intervals in the highdimensional sparse regression example from Section 5.2.2."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 2,
+    "text": "with n = 90 observations of p = 1000 features, and a coefficient vector \u03b8 = c \u00b7 (1, 1, 1, 1, 0, 0, . . . )&gt; \u2208 Rp with four nonzero entries of equal strength. The feature matrix X \u2208 Rn\u00d7p is comprised of independent and identically distributed (i.i.d.) standard normal variables, and we chose the signal strength c so that the Bayes misclassi\ue004cation rate is 20%. We estimate the parameters using `1-penalized logistic regression with a fixed penalty level. In this case, na\u00efve confidence intervals for prediction error are far too small: intervals with desired miscoverage of 10% give 31% miscoverage in our simulation. We visualize this in Figure 1. The intervals need to be made larger by a factor of about 1.6 to obtain coverage at the desired level in this case."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 35,
+    "text": "Figure F.5: The CV inflation and coverage of the na\u00efve interval in the low-dimensional linear model with 20 features. The dark grey horizontal line in the middle panel gives the nominal miscoverage level. The right panel gives the average width of the confidence interval.\n\nFigure F.6: Simulation results comparing the error of CV when estimating Err to its error when estimating ErrXY . Left: the mean absolute deviation between \u0302 Err(CV) and Err or ErrXY . Right: cor(\u0302 Err(CV) , ErrXY )\n\nNext, we plot the coverage of CV in Figure F.7, and see that it is far from the nominal level, even as n and p grow and the intervals have oracle debiasing so that they are centered around the correct value. In Figure F.8, we show that these intervals have higher than the nominal miscoverage rate in both tails, confirming that the miscoverage rate is not due to bias-it is due to the intervals being too narrow."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 16,
+    "text": "Table 1: Performance of cross-validation (CV), nested cross-validation (NCV), and data splitting with refitting (DS) in the low-dimensional logistic regression model from Section 5.1.1. Each row is a setting with a different signal strength, indexed by the Bayes error: the error of the true model. The nominal total error rate is 10%, i.e., 5% above and below. A \"Hi\" miscoverage is one where the confidence interval is too large and the point estimate falls below the interval; conversely for a \"Lo\" miscoverage. The standard error in each coverage estimate reported is about 0.5%. The \"Target\" column indicates the target of coverage-the intervals are always generated identically, but we report the coverage of both Err and ErrXY ."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 1,
+    "text": "## 1.1 A simple illustration\n\nAs a motivating example where na\u00efve cross-validation confidence intervals fail, we consider a sparse logistic regression model\n\n$$P ( Y _ { i } = 1 \\, | \\, X _ { i } = x _ { i } ) = \\frac { 1 } { 1 + \\exp \\{ - x _ { i } ^ { \\top } \\theta \\} } \\quad i = 1 , \\dots , n ,$$\n\nFigure 1: A plot of the true error of a model versus the CV estimates for 1000 replicates of the model from Section 1.1. The blue curve shows the average midpoint of the na\u00efve CV confidence intervals. The green bands show the average 90% confidence interval for prediction error given by na\u00efve CV. The red curves show the 5% and 95% quantiles from a quantile regression fit. To achieve nominal coverage, the green curves should approximate the red curves, but they are too narrow in this case."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 16,
+    "text": "Next, we return to the question of estimands, as in Section 3. Since we do not have analytical results for the logistic regression model, we explore this in simulation. Here, we consider problems where the Bayes error rate is 22.5%, and vary n and p. We investigate two quantities. First, we investigate the correlation of \u0302 Err(CV) and ErrXY , and we find that it is small but larger than in the OLS case. See Figure 9. Next, we check whether \u0302 Err has higher precision for Err than for ErrXY . To this end, we compute the expected value of |\u0302 Err(CV) - Err| and of |\u0302 Err(CV) - ErrXY |, and plot their relative difference in the right panel of Figure 9. We find that the CV point estimate is again slightly more precise as an estimate of Err than of ErrXY in this setting.\n\nFigure 9: Behavior of cross-validation with a logistic regression model. Left: the correlation between the point estimate and instance-specific error. Right: fraction change in mean absolute deviation of the point estimate with respect to ErrXY versus Err."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 38,
+    "text": "Table F.6: Performance of various methods with the real data sets. \"S. Logistic\" is the sparse logistic model from Section 1.1. Other details as in\n\n| OOB Hi Lo 9% 2% 5% 9% 1% 3%   | 3% 4% 2% 2%   | 1% 4% 2% 4%   | 2% 5% 2% 5%   | 19% 1% 11% 0 %   |\n|-------------------------------|---------------|---------------|---------------|------------------|\n| .632 Hi Lo 0% 0%              | 1% 8% 0% 6%   | 1% 6% 1% 7%   | 1% 8% 1% 8%   | 4% 3% 2% 0%      |\n| Miscoverage Lo                | 7% 4%         |               |               |                  |"
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 19,
+    "text": "We again use sparse linear or logistic regression as our fitting algorithm. The results are reported in Table 4. We find that nested CV generally has coverage that is much closer to the nominal rate than na\u00efve CV. Data splitting has poor coverage in this case due to the small sample size, but is significantly better with = 100 samples than with n = 50 samples."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 20,
+    "text": "A fundamental open question is to understand under what conditions the standard CV intervals will be badly behaved, making the nested CV computations necessary. Roughly speaking, we expect the standard CV intervals to perform better when n/p is larger and when more regularization is used. In our experiments, we saw that even in the mundane linear model with n/p = 10, the miscoverage rate of standard CV was about 50% larger than the nominal rate. As n increases, however, the violation decreases. Moreover, the asymptotic results in Austern and Zhou (2020) and Bayle et al. (2020) show that the coverage is correct in the p fixed, n \u2192 \u221e limiting regime. The stability conditions therein may also be able to shed light on settings with small samples or high-dimensions. We look forward to future work in this direction."
+   }
+  ],
+  "q3": [
+   {
+    "source": "Bates.pdf",
+    "page": 1,
+    "text": "## Abstract\n\nCross-validation is a widely-used technique to estimate prediction error, but its behavior is complex and not fully understood. Ideally, one would like to think that cross-validation estimates the prediction error for the model at hand, fit to the training data. We prove that this is not the case for the linear model fit by ordinary least squares; rather it estimates the average prediction error of models fit on other unseen training sets drawn from the same population. We further show that this phenomenon occurs for most popular estimates of prediction error, including data splitting, bootstrapping, and Mallow's Cp. Next, the standard confidence intervals for prediction error derived from cross-validation may have coverage far below the desired level. Because each data point is used for both training and testing, there are correlations among the measured accuracies for each fold, and so the usual estimate of variance is too small. We introduce a nested cross-validation scheme to estimate this variance more accurately, and we show empirically that this modification leads to intervals with approximately correct coverage in many examples where traditional cross-validation intervals fail."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 2,
+    "text": "In spite of CV's apparent simplicity, the formal properties of this procedure are subtle; the seemingly basic question \"what is cross-validation estimating?\" has engendered considerable debate. Although the predictive accuracy of the model fit on the observed training data may seem like a natural estimand, it has been observed that the CV estimator tracks this quantity only weakly, suggesting that CV should instead be treated as an estimator of the average prediction error across training sets (Zhang, 1995; Hastie et al., 2009; Yousef, 2020). See also Rosset and Tibshirani (2020) and Wager (2020) for a discussion about different potential estimands. In this work, we discuss this phenomenon in detail for the case of the linear model. Our main result uses a conditional independence argument to explain the aforementioned weak relationship between CV and the instance-specific error."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 5,
+    "text": "Figure 2: Possible targets of inference for cross-validation. Here, (X, Y ) is the training data and ErrXY is the average error of the model fit on (X, Y ) on a test data set of infinite size. From left to right, the random variables above are a constant, a function of X only, and a function of (X, Y ).\n\n| Err              | Err X          | Err XY                 |\n|------------------|----------------|------------------------|\n| average over X,Y | average over Y | instance-specific error |"
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 5,
+    "text": "## 3.1 ErrX: a different target of inference\n\nThe two most natural estimands of interest to the analyst are ErrXY , the error of the model that was fit on our actual training set, and Err, the average error of the fitting algorithm run on same-sized datasets drawn from the underlying distribution P . The former quantity is of the most interest to a practitioner deploying a specific model, whereas the latter may be of interest to a researcher comparing different fitting algorithms. While it may initially appear that the quantity ErrXY is easier to estimate-since it concerns the model at hand-it has been observed that the cross-validation estimate provides little information about ErrXY (Zhang, 1995; Hastie et al., 2009; Yousef, 2020), a phenomenon sometimes called the weak correlation issue.\n\nWe now prove that CV has lower MSE for estimating Err than it does for ErrXY , for the special case of the linear model. In this sense, CV should be viewed as an estimate of Err rather than of ErrXY . In order to state this formally, for this section only, assume the homoskedastic linear model holds:"
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 1,
+    "text": "## 1 Introduction\n\nWhen deploying a predictive model, it is important to understand its prediction accuracy on future test points, so both good point estimates and accurate confidence intervals for prediction error are essential. Cross-validation (CV) is a widely-used approach for these two tasks, but in spite of its seeming simplicity, its operating properties remain opaque. Considering first estimation, it turns out be challenging to precisely state the estimand corresponding to the cross-validation point estimate. In this work, we show that the the estimand of CV is not the accuracy of the model fit on the data at hand, but is instead the average accuracy over many hypothetical data sets. Specifically, we show that the CV estimate of error has larger mean squared error (MSE) when estimating the prediction error of the final model than when estimating the average prediction error of models across many unseen data sets for the special case of linear regression. Turning to confidence intervals for prediction error, we show that na\u00efve intervals based on CV can fail badly, giving coverage far below the nominal level; we provide a simple example soon in Section 1.1"
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 8,
+    "text": "^ { 2 } \\right ] \\right | & = o ( 1 / n ) .$$\n\nThe asymptotic theory perfectly predicts the experimental results presented in Figure 5; we see that even for moderate sample size, the scalings is exactly as anticipated. The main conclusion is that for a linearly invariant estimate of prediction error that has precision 1/\u221an, our results show that asymptotically one has lower estimation error when estimating Err compared to ErrXY . Similarly, the correlation between a linearly invariant estimate and ErrXY goes to zero. These theoretical predictions are also corroborated by the experimental results presented in Figure F.6. Thus, cross-validation is estimating the average error Err more so than the specific error ErrXY .\n\nRemark 2. Note that the results in this section apply both to K-fold cross-validation with fixed K, and leaveone-out cross validation where K = n. Formally, the results require only that one is using some sequence of linearly invariant estimators."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 3,
+    "text": "## 1.3 Our contribution\n\nThis work has two main thrusts. First, we study the choice of estimand for CV, giving results for the special case of the linear model. We prove a finite-sample conditional independence result (Theorem 1) with a supporting asymptotic result (Theorem 2) that together show that CV does not estimate the error of the specific model fit on the observed training set, but is instead estimating the average error over many training sets (Corollary 2 and Corollary 3). We also show that this holds for the other common estimates of prediction error: data splitting (Section 3.4), Mallow's Cp (Section 3.5), and bootstrap (Appendix A). Second, we introduce a modified cross-validation scheme to give accurate confidence intervals for prediction error. We prove that our estimate for the MSE of the CV point estimate is unbiased (Theorem 3). Moreover, we validate our method with extensive numerical experiments, confirming that the coverage is consistently better than that of standard cross-validation (Section 5)."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 9,
+    "text": "## 3.4 Data splitting\n\nPerhaps the simplest way to estimate prediction error is to split the data into two disjoint sets, one for training and one for estimating the prediction accuracy. The previous results also shed light on the properties of data splitting. In particular, we will show that when estimating prediction error with data splitting, refitting the model on the full data incurs additional variance that can make the confidence intervals slightly too small, even asymptotically. This is not a cause for practical concern, but it is another manifestation of the fact that linearly invariant estimators are estimating average prediction error, and ErrXY contains additional, independent variation. We report on the details in Appendix B.\n\n1We thank an anonymous reviewer for feedback on this topic."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 5,
+    "text": "Lemma 1. When using OLS as the fitting algorithm and squared-error loss, the cross-validation estimate of prediction error, \u0302 Err(CV) , is linearly invariant.\n\nNote that linear invariance is a deterministic property of an estimator and does not rely on any distributional assumptions.\n\nFigure 3: Left: mean squared error of the CV point estimate of prediction error relative to three different estimands: Err, ErrX, and ErrXY . Center: coverage of Err, ErrX, and ErrXY by the na\u00efve cross-validation intervals in a homoskedastic Gaussian linear model. The nominal miscoverage rate is 10%. Each pair of points connected by a line represents 2000 replicates with the same feature matrix X. Right: 2000 replicates with the same feature matrix and the line of best fit (blue)."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 3,
+    "text": "Accompanying these algorithmic proposals, there is some theoretical understanding of the asymptotic behavior of CV. Dudoit and van der Laan (2005) proves a central limit theorem (CLT) for a cross validation estimator, although it does not come with an estimate of the standard error. LeDell et al. (2015) provides a consistent estimator for the standard error in the special case of estimating the AUC, and Benkeser et al. (2020) conducts a higher-order asymptotic analyses for AUC and other metrics, yielding a more efficient estimator for accuracy with a consistent standard error estimate. Further theoretical results establish the asymptotic normality of the CV estimate in more general cases (Austern and Zhou, 2020; Bayle et al., 2020). The former considers the average prediction error across training sets (similar to our goal herein), and introduces an asymptotically valid estimate of the standard error; see Appendix F.9 for an experiment with this estimator. The latter estimates a different estimand: the average prediction error of the models fit on the subsamples, and introduces a valid estimate of standard error for this quantity"
+   }
+  ],
+  "q4": [
+   {
+    "source": "Bates.pdf",
+    "page": 12,
+    "text": "see Bengio and Grandvalet (2004). The constants a2 and a3 will typically be positive, in which case var(\u00af e) &gt; a1/n, and so estimating the variance of \u00af e as fl se2 results in an estimate that is too small. For example, in the setting from Section 1.1, the estimated variance is approximately a factor of 2.65 too small, so the na\u00efve confidence intervals are too small by a factor of \u221a2.65 \u2248 1.6. In order to correctly estimate the variance of \u00af e, it would suffice to estimate a1, a2, and a3, but Bengio and Grandvalet (2004) proves surprising fact that there is no unbiased estimator of var(\u00af e) based on a single run of cross-validation. Thus, estimating a1, a2, and a3 cannot be done from a single run of cross-validation. Although this result suggests that something beyond the usual cross-validation will be required to give good estimates of the standard error of \u0302 Err(CV) , it does not imply that it is impossible to get such estimates with other approaches."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 11,
+    "text": "## 4.1 Dependence structure of CV errors\n\nBefore developing our estimator for the cross-validation MSE, we pause here to build up intuition for why the na\u00efve CV confidence intervals for prediction error can fail, as seen previously in our example in Section 1.1. The na\u00efve CV intervals are too small, on average, because the true sampling variance of \u0302 Err(CV) is larger than the na\u00efve estimate fl se would suggest. In particular, this estimate of the variance of the CV point estimate assumes that the observed errors e1, . . . , en are independent. This is not true-the observed errors have less information than an independent sample since each point is used for both training and testing, which induces dependence among these terms."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 11,
+    "text": "In particular, the covariance matrix of the errors e1, . . . , en has the block structure shown in Figure 7. As such, it is parameterized by only three numbers: a1 := var(e1), a2 := cov(ei, ej) for i, j in the same fold, and a3 := cov(ei, ej) for i, j in different folds (Bengio and Grandvalet, 2004). It is easy to see that the variance of \u00af e is\n\n$$v a _ { \\tilde { e } } = \\frac { 1 } { n } a _ { 1 } + \\frac { n / K - 1 } { n } a _ { 2 } + \\frac { n - n / K } { n } a _ { 3 } ;$$\n\nN\n\nFigure 7: Covariance structure of the CV errors. Red entries correspond to the covariance between points in the same fold, and blue entries correspond to the covariance between points in different folds."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 1,
+    "text": "The source of this behavior is the estimation of the variance used to compute the width of the interval: it does not account for the correlation between the error estimates in different folds, which arises because each data point is used for both training and testing. As a result, the estimate of variance is too small and the intervals are too narrow. To address this issue, we develop a modification of cross-validation, nested cross-validation (NCV), that achieves coverage near the nominal level, even in challenging cases where the usual cross-validation intervals have miscoverage rates two to three times larger than the nominal rate."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 42,
+    "text": "How does Errk-fold relate to Err and ErrXY ? We offer some initial observations here. First, we carry out a numerical experiment, returning to the OLS setting of Figure 3. Here, we find that cross-validation is a better estimate of Err than of Errk-fold, and a worse estimate of Errk-fold than of ErrXY . See Figure I.14. In this setting, the correlation between \u0302 Err(CV) and ErrXY is less than 1%, whereas the correlation between \u0302 Err(CV) and Errk-fold is 8.5%. That is, the CV point estimate is tracking the variation in Errk-fold in a non-negligible way; see Figure I.15. In view of the definition of the k-fold test error, we expect that this correlation is nontrivial asymptotically, but we set aside a full investigation of this asymptotic correlation to future work.\n\nNext, we consider the an estimator for the variance of (\u0302 Err(CV) - Errk-fold) from Bayle et al. (2020). The first estimate is the all-pairs variance estimator,"
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 3,
+    "text": "Accompanying these algorithmic proposals, there is some theoretical understanding of the asymptotic behavior of CV. Dudoit and van der Laan (2005) proves a central limit theorem (CLT) for a cross validation estimator, although it does not come with an estimate of the standard error. LeDell et al. (2015) provides a consistent estimator for the standard error in the special case of estimating the AUC, and Benkeser et al. (2020) conducts a higher-order asymptotic analyses for AUC and other metrics, yielding a more efficient estimator for accuracy with a consistent standard error estimate. Further theoretical results establish the asymptotic normality of the CV estimate in more general cases (Austern and Zhou, 2020; Bayle et al., 2020). The former considers the average prediction error across training sets (similar to our goal herein), and introduces an asymptotically valid estimate of the standard error; see Appendix F.9 for an experiment with this estimator. The latter estimates a different estimand: the average prediction error of the models fit on the subsamples, and introduces a valid estimate of standard error for this quantity"
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 8,
+    "text": "^ { 2 } \\right ] \\right | & = o ( 1 / n ) .$$\n\nThe asymptotic theory perfectly predicts the experimental results presented in Figure 5; we see that even for moderate sample size, the scalings is exactly as anticipated. The main conclusion is that for a linearly invariant estimate of prediction error that has precision 1/\u221an, our results show that asymptotically one has lower estimation error when estimating Err compared to ErrXY . Similarly, the correlation between a linearly invariant estimate and ErrXY goes to zero. These theoretical predictions are also corroborated by the experimental results presented in Figure F.6. Thus, cross-validation is estimating the average error Err more so than the specific error ErrXY .\n\nRemark 2. Note that the results in this section apply both to K-fold cross-validation with fixed K, and leaveone-out cross validation where K = n. Formally, the results require only that one is using some sequence of linearly invariant estimators."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 5,
+    "text": "Lemma 1. When using OLS as the fitting algorithm and squared-error loss, the cross-validation estimate of prediction error, \u0302 Err(CV) , is linearly invariant.\n\nNote that linear invariance is a deterministic property of an estimator and does not rely on any distributional assumptions.\n\nFigure 3: Left: mean squared error of the CV point estimate of prediction error relative to three different estimands: Err, ErrX, and ErrXY . Center: coverage of Err, ErrX, and ErrXY by the na\u00efve cross-validation intervals in a homoskedastic Gaussian linear model. The nominal miscoverage rate is 10%. Each pair of points connected by a line represents 2000 replicates with the same feature matrix X. Right: 2000 replicates with the same feature matrix and the line of best fit (blue)."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 1,
+    "text": "## Abstract\n\nCross-validation is a widely-used technique to estimate prediction error, but its behavior is complex and not fully understood. Ideally, one would like to think that cross-validation estimates the prediction error for the model at hand, fit to the training data. We prove that this is not the case for the linear model fit by ordinary least squares; rather it estimates the average prediction error of models fit on other unseen training sets drawn from the same population. We further show that this phenomenon occurs for most popular estimates of prediction error, including data splitting, bootstrapping, and Mallow's Cp. Next, the standard confidence intervals for prediction error derived from cross-validation may have coverage far below the desired level. Because each data point is used for both training and testing, there are correlations among the measured accuracies for each fold, and so the usual estimate of variance is too small. We introduce a nested cross-validation scheme to estimate this variance more accurately, and we show empirically that this modification leads to intervals with approximately correct coverage in many examples where traditional cross-validation intervals fail."
+   },
+   {
+    "source": "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+    "page": 27,
+    "text": "Equation (12) models the fact that the cross-validation measures xi = {xi1, xi2, . . . , xin} of the i-th data set are jointly multivariate-normal distributed with the same mean (\u00b5i), same variance (\u03c3i) and correlation (\u03c1). In fact, it states that, for each dataset i, xi is multivariate normal with mean 1\u00b5i (where 1 is a vector of ones) and covariance matrix \u03a3i defined as follows: the diagonal elements are \u03c32 i and the out-of-diagonal elements are \u03c1\u03c32 i , where \u03c1 = nte ntr . This model is the same we discussed in Section 3. Equation (13) models the fact that the mean difference of accuracies in the single datasets, \u00b5i, depends on \u00b50 that is the average difference of accuracy between the two classifiers on the population of data sets. This is the quantity we aim at estimating. Equation (13) assumes the \u00b5i's to be drawn from a high-level Student distribution with mean \u00b50, variance \u03c32 0 and degrees of freedom \u03bd"
+   }
+  ],
+  "q5": [
+   {
+    "source": "Bates.pdf",
+    "page": 12,
+    "text": "see Bengio and Grandvalet (2004). The constants a2 and a3 will typically be positive, in which case var(\u00af e) &gt; a1/n, and so estimating the variance of \u00af e as fl se2 results in an estimate that is too small. For example, in the setting from Section 1.1, the estimated variance is approximately a factor of 2.65 too small, so the na\u00efve confidence intervals are too small by a factor of \u221a2.65 \u2248 1.6. In order to correctly estimate the variance of \u00af e, it would suffice to estimate a1, a2, and a3, but Bengio and Grandvalet (2004) proves surprising fact that there is no unbiased estimator of var(\u00af e) based on a single run of cross-validation. Thus, estimating a1, a2, and a3 cannot be done from a single run of cross-validation. Although this result suggests that something beyond the usual cross-validation will be required to give good estimates of the standard error of \u0302 Err(CV) , it does not imply that it is impossible to get such estimates with other approaches."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 22,
+    "text": "## References\n\n- Akaike, H. (1974). A new look at the statistical model identification. IEEE Transactions on Automatic Control, 19(6):716-723.\n- Allen, D. (1974). The relationship between variable selection and data augmentation and a method of prediction. Technometrics, 16:125-7.\n- Arlot, S. and Celisse, A. (2010). A survey of cross-validation procedures for model selection. Statistics Surveys, 4:40-79.\n- Austern, M. and Zhou, W. (2020). Asymptotics of cross-validation. arXiv preprint. arXiv:2001.11111.\n- Bayle, P., Bayle, A., Mackey, L., and Janson, L. (2020). Cross-validation confidence intervals for test error. In Conference on Neural Information Processing Systems.\n- Bengio, Y. and Grandvalet, Y. (2004). No unbiased estimator of the variance of k-fold cross-validation. Journal of Machine Learning Research, 5:1089-1105."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 12,
+    "text": "The MSE in (9) contains both a bias term (due to the reduced sample size used by \u0302 Err(CV) ) and variance term. See Section 3.3 for a discussion of the bias. Thus, we can view the MSE as a slightly conservative version of the variance of the cross-validation estimator. In any case, the MSE is the relevant quantity for creating confidence intervals around a possibly biased point estimate, since it accounts for both bias and variance. With this in mind, we will use an estimate of the MSE to construct confidence intervals for ErrXY . Previewing the remainder of this section, we will produce confidence intervals for ErrXY as follows:"
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 11,
+    "text": "## 4.1 Dependence structure of CV errors\n\nBefore developing our estimator for the cross-validation MSE, we pause here to build up intuition for why the na\u00efve CV confidence intervals for prediction error can fail, as seen previously in our example in Section 1.1. The na\u00efve CV intervals are too small, on average, because the true sampling variance of \u0302 Err(CV) is larger than the na\u00efve estimate fl se would suggest. In particular, this estimate of the variance of the CV point estimate assumes that the observed errors e1, . . . , en are independent. This is not true-the observed errors have less information than an independent sample since each point is used for both training and testing, which induces dependence among these terms."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 11,
+    "text": "## 4 Confidence intervals with nested cross-validation\n\nIn this section, we develop an estimator for the MSE of the cross-validation point estimate. Our ultimate goal is then to use the estimated MSE to give confidence intervals for prediction error with approximately valid coverage."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 1,
+    "text": "## Abstract\n\nCross-validation is a widely-used technique to estimate prediction error, but its behavior is complex and not fully understood. Ideally, one would like to think that cross-validation estimates the prediction error for the model at hand, fit to the training data. We prove that this is not the case for the linear model fit by ordinary least squares; rather it estimates the average prediction error of models fit on other unseen training sets drawn from the same population. We further show that this phenomenon occurs for most popular estimates of prediction error, including data splitting, bootstrapping, and Mallow's Cp. Next, the standard confidence intervals for prediction error derived from cross-validation may have coverage far below the desired level. Because each data point is used for both training and testing, there are correlations among the measured accuracies for each fold, and so the usual estimate of variance is too small. We introduce a nested cross-validation scheme to estimate this variance more accurately, and we show empirically that this modification leads to intervals with approximately correct coverage in many examples where traditional cross-validation intervals fail."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 1,
+    "text": "The source of this behavior is the estimation of the variance used to compute the width of the interval: it does not account for the correlation between the error estimates in different folds, which arises because each data point is used for both training and testing. As a result, the estimate of variance is too small and the intervals are too narrow. To address this issue, we develop a modification of cross-validation, nested cross-validation (NCV), that achieves coverage near the nominal level, even in challenging cases where the usual cross-validation intervals have miscoverage rates two to three times larger than the nominal rate."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 3,
+    "text": "## 1.3 Our contribution\n\nThis work has two main thrusts. First, we study the choice of estimand for CV, giving results for the special case of the linear model. We prove a finite-sample conditional independence result (Theorem 1) with a supporting asymptotic result (Theorem 2) that together show that CV does not estimate the error of the specific model fit on the observed training set, but is instead estimating the average error over many training sets (Corollary 2 and Corollary 3). We also show that this holds for the other common estimates of prediction error: data splitting (Section 3.4), Mallow's Cp (Section 3.5), and bootstrap (Appendix A). Second, we introduce a modified cross-validation scheme to give accurate confidence intervals for prediction error. We prove that our estimate for the MSE of the CV point estimate is unbiased (Theorem 3). Moreover, we validate our method with extensive numerical experiments, confirming that the coverage is consistently better than that of standard cross-validation (Section 5)."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 12,
+    "text": "To recap, the primary issue with the na\u00efve cross-validation confidence intervals is that they rely on an independence assumption that is violated: they implicitly assume that a2 = 0 and a3 = 0. Thus, the usual estimate of the variance of \u0302 Err(CV) is too small, resulting in poor coverage. To remedy this issue, we develop an estimator that empirically estimates the variance of \u0302 Err(CV) across many subsamples. Avoiding the faulty independence approximation leads to intervals with superior coverage. We turn to details of our proposed procedure next."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 1,
+    "text": "## 1 Introduction\n\nWhen deploying a predictive model, it is important to understand its prediction accuracy on future test points, so both good point estimates and accurate confidence intervals for prediction error are essential. Cross-validation (CV) is a widely-used approach for these two tasks, but in spite of its seeming simplicity, its operating properties remain opaque. Considering first estimation, it turns out be challenging to precisely state the estimand corresponding to the cross-validation point estimate. In this work, we show that the the estimand of CV is not the accuracy of the model fit on the data at hand, but is instead the average accuracy over many hypothetical data sets. Specifically, we show that the CV estimate of error has larger mean squared error (MSE) when estimating the prediction error of the final model than when estimating the average prediction error of models across many unseen data sets for the special case of linear regression. Turning to confidence intervals for prediction error, we show that na\u00efve intervals based on CV can fail badly, giving coverage far below the nominal level; we provide a simple example soon in Section 1.1"
+   }
+  ],
+  "q6": [
+   {
+    "source": "Bates.pdf",
+    "page": 13,
+    "text": "## 4.3 A nested CV estimate of MSE\n\n## 4.3.1 A holdout MSE identity\n\nWe now give a generic decomposition of the mean-squared error of an estimate of prediction error, which will enable use to estimate MSEK,n. Consider a single split of the data into a training set and holdout set, i.e., we partition I = {1, . . . , n} into I(train) and I(out) calling the training set ( \u02dcX, \u02dc Y ). Using only ( \u02dcX, \u02dc Y ), we use our fitting procedure to obtain estimated parameters \u02c6 \u03b8(train) = A( \u02dcX, \u02dc Y ), and further assume we have some estimate of \u0302 Err \u02dcX \u02dc Y of the prediction error Err \u02dcX \u02dc Y defined in (13). Here, \u0302 Err \u02dcX \u02dc Y is any estimator of Err \u02dcX \u02dc Y based only on ( \u02dcX, \u02dc Y ), such as cross-validation using only ( \u02dcX, \u02dc Y )"
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 11,
+    "text": "## 4 Confidence intervals with nested cross-validation\n\nIn this section, we develop an estimator for the MSE of the cross-validation point estimate. Our ultimate goal is then to use the estimated MSE to give confidence intervals for prediction error with approximately valid coverage."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 13,
+    "text": "The expectations above are over the complete data (X, Y ). The lemma follows from adding and subtracting Err \u02dcX \u02dc Y within term (a) then showing the cross-term is zero with a nested conditional expectation argument.\n\nThis identity is of interest, since both (a) and (b) can be estimated from the data, which leads to an estimate of the MSE term. Specifically, we propose the following estimation strategy:\n\n1. Repeatedly split the data into I(train) and I(out), and for each split, do the following:\n2. (i) Apply cross-validation to I(train) to obtain \u0302 Err \u02dcX \u02dc Y and use I(out) to obtain \u00af e(out) , and then estimate (a) with (\u0302 Err \u02dcX \u02dc Y - \u00af e(out) )2 .\n3. (ii) Estimate (b) with empirical variance of {ei}i\u2208I(out) divided by the size of I(out).\n2. Average together estimates of (a) and (b) across all random splits and take their difference as in (11) to obtain an estimate of MSE."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 14,
+    "text": "## 4.3.2 The MSE estimator\n\nBuilding from Lemma 3, we now turn to our proposed estimate of MSE, the heart of this section. We follow the estimation strategy described above, using (K - 1)-fold CV as the estimator \u0302 Err \u02dcX \u02dc Y . This gives an estimate of (a) and (b), and hence an estimate for the MSE, as described above. We also get a point estimate of error by taking the empirical mean of \u0302 Err \u02dcX \u02dc Y across the many splits. See Figure 8 for a visualization of the nested CV sample splitting, and see Algorithm 1 for a detailed description. We denote the resulting estimate of mean squared error by \u0302 MSE(NCV) and the point estimate for prediction error \u0302 Err(NCV) .\n\nIn view of Lemme 3, we see that the estimator \u0302 MSE(NCV) is targeting the MSE of \u0302 Err(CV) as an estimate of ErrXY , as we record formally next.\n\nTheorem 3 (Estimand of nested CV). For a nested CV with a sample of size n,"
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 13,
+    "text": "Note that the estimates for both (a) and (b) are unbiased, so the resulting MSE estimate is unbiased for the MSE term in (11). In the next section, we will pursue this strategy for the particular case where \u0302 Err \u02dcX \u02dc Y is itself a cross-validation estimate based only on ( \u02dcX, \u02dc Y ).\n\nFigure 8: Visualization of nested CV. Using only the folds on left of the vertical line, we perform the usual cross-validation by holding out one fold at a time (the dark grey fold) and then fitting on the remaining folds (the light grey folds). The fresh holdout points (the blue fold) are never used in the inner CV step."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 14,
+    "text": "This result shows that \u0302 MSE(NCV) obtained by nested CV is estimating the MSE of (K - 1)-fold crossvalidation on a sample of size n(K - 1)/K. Since nested CV uses an inner loop with samples of size n(K - 1)/K, we recommend re-scaling to obtain an estimate for a sample of size n by instead taking \u0302 MSE = (K - 1)/K \u00b7 \u0302 MSE(NCV) (although this re-scaled version is not guaranteed to be exactly unbiased for MSEK,n). As a minor detail, in practice we also restrict fl\u0302 MSE to fall between fl se (the estimated standard error if one had n independent points) and \u221aK \u00b7 fl se (the estimated standard error if one had only n/K independent points). This is a minor implementation detail prevents implausible values of \u0302 MSE from arising. After adjusting the point estimate \u0302 Err(NCV) with a bias correction discussed next, we form our final confidence intervals as in (10)."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 15,
+    "text": "Remark 4 (The sample size difference and the target of inference.). Note that the estimator \u0302 Err(NCV) uses models fit on with n(K - 2)/K data points, whereas the target of inference in Theorem 3, MSEK-1,n\u2032 , is defined with respect to the prediction accuracy of a model fit with n(K - 1)/K points. How can the former be used to estimate the latter? The answer is that the nested CV procedure relies also on fits of size n(K -1)/K, see the definition of \u02c6 \u03b8 in the \"nested crossval\" subroutine of Algorithm 1. Nested CV compares the predicted accuracy on the models from n(K-2)/K data points to the estimated accuracy of the models with n(K-1)/K data points, using the extra holdout data to asses this accuracy."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 13,
+    "text": "Let {e(out) i }i\u2208I(out) be the losses of the fitted model \u02c6 f(\u00b7, \u02c6 \u03b8(train) ) on the holdout set, and let \u00af e(out) be their average. The MSE of \u0302 Err \u02dcX \u02dc Y can be written as follows:\n\nLemma 3 (Holdout MSE identity). In the setting above"
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 12,
+    "text": "The MSE in (9) contains both a bias term (due to the reduced sample size used by \u0302 Err(CV) ) and variance term. See Section 3.3 for a discussion of the bias. Thus, we can view the MSE as a slightly conservative version of the variance of the cross-validation estimator. In any case, the MSE is the relevant quantity for creating confidence intervals around a possibly biased point estimate, since it accounts for both bias and variance. With this in mind, we will use an estimate of the MSE to construct confidence intervals for ErrXY . Previewing the remainder of this section, we will produce confidence intervals for ErrXY as follows:"
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 11,
+    "text": "## 4.1 Dependence structure of CV errors\n\nBefore developing our estimator for the cross-validation MSE, we pause here to build up intuition for why the na\u00efve CV confidence intervals for prediction error can fail, as seen previously in our example in Section 1.1. The na\u00efve CV intervals are too small, on average, because the true sampling variance of \u0302 Err(CV) is larger than the na\u00efve estimate fl se would suggest. In particular, this estimate of the variance of the CV point estimate assumes that the observed errors e1, . . . , en are independent. This is not true-the observed errors have less information than an independent sample since each point is used for both training and testing, which induces dependence among these terms."
+   }
+  ],
+  "q7": [
+   {
+    "source": "Bates.pdf",
+    "page": 42,
+    "text": "## I Connection with results about the k-fold test error\n\nAnother estimand considered in the cross-validation literature is the k-fold test error: the average accuracy of the k submodels fit during cross-validation (e.g., Bayle et al., 2020). Formally, this quantity is defined as\n\n$$E r r _ { k \\text {fold} } = \\frac { 1 } { K } \\sum _ { k = 1 } ^ { K } \\mathbb { E } \\left [ \\ell ( \\hat { f } ( X _ { n + 1 } , \\hat { \\theta } ^ { ( - k ) } ) , Y _ { n + 1 } ) \\, | \\, ( X , Y ) \\right ] ,$$"
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 15,
+    "text": "Remark 4 (The sample size difference and the target of inference.). Note that the estimator \u0302 Err(NCV) uses models fit on with n(K - 2)/K data points, whereas the target of inference in Theorem 3, MSEK-1,n\u2032 , is defined with respect to the prediction accuracy of a model fit with n(K - 1)/K points. How can the former be used to estimate the latter? The answer is that the nested CV procedure relies also on fits of size n(K -1)/K, see the definition of \u02c6 \u03b8 in the \"nested crossval\" subroutine of Algorithm 1. Nested CV compares the predicted accuracy on the models from n(K-2)/K data points to the estimated accuracy of the models with n(K-1)/K data points, using the extra holdout data to asses this accuracy."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 14,
+    "text": "## 4.3.2 The MSE estimator\n\nBuilding from Lemma 3, we now turn to our proposed estimate of MSE, the heart of this section. We follow the estimation strategy described above, using (K - 1)-fold CV as the estimator \u0302 Err \u02dcX \u02dc Y . This gives an estimate of (a) and (b), and hence an estimate for the MSE, as described above. We also get a point estimate of error by taking the empirical mean of \u0302 Err \u02dcX \u02dc Y across the many splits. See Figure 8 for a visualization of the nested CV sample splitting, and see Algorithm 1 for a detailed description. We denote the resulting estimate of mean squared error by \u0302 MSE(NCV) and the point estimate for prediction error \u0302 Err(NCV) .\n\nIn view of Lemme 3, we see that the estimator \u0302 MSE(NCV) is targeting the MSE of \u0302 Err(CV) as an estimate of ErrXY , as we record formally next.\n\nTheorem 3 (Estimand of nested CV). For a nested CV with a sample of size n,"
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 15,
+    "text": "## Algorithm 1 Nested Cross-validation\n\n```\n\nInput: data (X, Y ), fitting algorithm A, loss `, number of folds, K, number of repetitions R procedure nested crossval(X, Y ) fl primary algorithm es \u2190 [] fl initialize empty vectors a list \u2190 [] fl (a) terms b list \u2190 [] fl (b) terms for r \u2208 {1, . . . , R} do Randomly assign points to folds I1, . . . , IK for k \u2208 {1, . . . , K} do fl outer CV loop e(in) \u2190 inner crossval(X, Y, {I1, . . "
+   },
+   {
+    "source": "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+    "page": 26,
+    "text": "## 4.3.1 Hierarchical models\n\nIn Section 3 we have presented the Bayesian correlated t-test that is used for the analysis of cross-validation results on a single dataset. In particular, it makes inference about the mean difference of accuracy between two classifiers in the i-th dataset (\u00b5i) by exploiting three pieces of information: the sample mean (\u00afxi), the variability of the data (sample standard deviation \u02c6\u03c3i) and the correlation due to the overlapping training set (\u03c1). This test can only be applied to a single dataset. We have already discussed the fact that there is no direct NHST able to extend the above statistical comparison to multiple datasets, i.e., that takes as inputs the m runs of the k-fold cross-validation results for each dataset and returns as output a statistical decision about which classifier is better in all the datasets. The usual NHST procedure that is employed for performing such analysis has two steps: (1) compute the mean difference of accuracy for each dataset \u00afxi; (2) perform a NHST to establish if the two classifiers have different performance or not based on these mean differences of accuracy"
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 15,
+    "text": "## 4.3.3 Estimation of bias\n\nThe nested CV computations also yield a convenient estimate of the bias of the NCV point estimate of error, \u0302 Err(NCV) . They key idea is that nested CV considers both models fit with n(K - 2)/K data points and with n(K - 1)/K data points, and comparing their these models gives an estimate of bias; see Appendix C. This aspect of nested CV is not critical-the MSE estimation above is the core of our proposal."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 8,
+    "text": "^ { 2 } \\right ] \\right | & = o ( 1 / n ) .$$\n\nThe asymptotic theory perfectly predicts the experimental results presented in Figure 5; we see that even for moderate sample size, the scalings is exactly as anticipated. The main conclusion is that for a linearly invariant estimate of prediction error that has precision 1/\u221an, our results show that asymptotically one has lower estimation error when estimating Err compared to ErrXY . Similarly, the correlation between a linearly invariant estimate and ErrXY goes to zero. These theoretical predictions are also corroborated by the experimental results presented in Figure F.6. Thus, cross-validation is estimating the average error Err more so than the specific error ErrXY .\n\nRemark 2. Note that the results in this section apply both to K-fold cross-validation with fixed K, and leaveone-out cross validation where K = n. Formally, the results require only that one is using some sequence of linearly invariant estimators."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 19,
+    "text": "Second, we discussed inference for cross-validation, deriving an estimator for the MSE of the CV point estimate, nested CV. The nested CV scheme has consistently superior coverage compared to na\u00efve crossvalidation confidence intervals, which makes it an appealing choice for providing confidence intervals for prediction error. Nonetheless, we wish to be clear that nested CV is more computationally intensive than standard CV-we use about 1000 times more model fits per example because of the repeated splitting. For example, in the logistic regression example from Section 1.1, nested CV takes about 10 seconds on a personal computer.\n\nTable 4: Performance of cross-validation (CV),nested cross-validation (NCV), and data splitting (DS) with the real data sets. The nominal (target) error rate is 10%, i.e., 5% above and below. Other details as in Table 1."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 2,
+    "text": "In spite of CV's apparent simplicity, the formal properties of this procedure are subtle; the seemingly basic question \"what is cross-validation estimating?\" has engendered considerable debate. Although the predictive accuracy of the model fit on the observed training data may seem like a natural estimand, it has been observed that the CV estimator tracks this quantity only weakly, suggesting that CV should instead be treated as an estimator of the average prediction error across training sets (Zhang, 1995; Hastie et al., 2009; Yousef, 2020). See also Rosset and Tibshirani (2020) and Wager (2020) for a discussion about different potential estimands. In this work, we discuss this phenomenon in detail for the case of the linear model. Our main result uses a conditional independence argument to explain the aforementioned weak relationship between CV and the instance-specific error."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 1,
+    "text": "The source of this behavior is the estimation of the variance used to compute the width of the interval: it does not account for the correlation between the error estimates in different folds, which arises because each data point is used for both training and testing. As a result, the estimate of variance is too small and the intervals are too narrow. To address this issue, we develop a modification of cross-validation, nested cross-validation (NCV), that achieves coverage near the nominal level, even in challenging cases where the usual cross-validation intervals have miscoverage rates two to three times larger than the nominal rate."
+   }
+  ],
+  "q8": [
+   {
+    "source": "Bates.pdf",
+    "page": 12,
+    "text": "see Bengio and Grandvalet (2004). The constants a2 and a3 will typically be positive, in which case var(\u00af e) &gt; a1/n, and so estimating the variance of \u00af e as fl se2 results in an estimate that is too small. For example, in the setting from Section 1.1, the estimated variance is approximately a factor of 2.65 too small, so the na\u00efve confidence intervals are too small by a factor of \u221a2.65 \u2248 1.6. In order to correctly estimate the variance of \u00af e, it would suffice to estimate a1, a2, and a3, but Bengio and Grandvalet (2004) proves surprising fact that there is no unbiased estimator of var(\u00af e) based on a single run of cross-validation. Thus, estimating a1, a2, and a3 cannot be done from a single run of cross-validation. Although this result suggests that something beyond the usual cross-validation will be required to give good estimates of the standard error of \u0302 Err(CV) , it does not imply that it is impossible to get such estimates with other approaches."
+   },
+   {
+    "source": "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+    "page": 3,
+    "text": "Moreover, the correlation cannot be estimated from data; Nadeau and Bengio (2003) have proven that there is no unbiased estimator of the correlation of the results obtained on the different folds. Introducing some approximations, they have proposed a heuristic to choose the correlation parameter: \u03c1 = nte ntot , where nte, ntr and ntot = nte + ntr respectively denote the size of the training set, of the test set and of the whole available data set.2\n\n[1. See http://www.cs.waikato.ac.nz/ml/weka/.](http://www.cs.waikato.ac.nz/ml/weka/)"
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 13,
+    "text": "$$\\left ( \\widehat { \\text {Err} } ^ { ( N C V ) } - \\widehat { \\text {bias} } - z _ { 1 - \\alpha / 2 } \\cdot \\sqrt { \\widehat { \\text {MSE} } } , \\quad \\widehat { \\text {Err} } ^ { ( N C V ) } - \\widehat { \\text {bias} } + z _ { 1 - \\alpha / 2 } \\cdot \\sqrt { \\widehat { \\text {MSE} } } \\right ) .$$\n\nAbove, \u0302 Err(NCV) is similar to the CV estimate of error except across many random splits, and \u0302 MSE is our estimator for MSE-the heart of this section. In addition, we allow for the possibility of correcting for the sample size bias with an estimator \u0302 bias; we use one that arises naturally from the computations already carried out to estimate the MSE (Section 4.3.3)."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 1,
+    "text": "The source of this behavior is the estimation of the variance used to compute the width of the interval: it does not account for the correlation between the error estimates in different folds, which arises because each data point is used for both training and testing. As a result, the estimate of variance is too small and the intervals are too narrow. To address this issue, we develop a modification of cross-validation, nested cross-validation (NCV), that achieves coverage near the nominal level, even in challenging cases where the usual cross-validation intervals have miscoverage rates two to three times larger than the nominal rate."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 2,
+    "text": "Turning to the question of inference, one important use of CV is to deliver confidence intervals for the prediction error (or, similarly, an estimate of the standard error) to accompany a point estimate. The second primary goal in this work is to provide such confidence intervals, which cannot be reliably created with na\u00efve methods, as shown in our example in Figure 1. A fundamental prior result shows that there is no unbiased estimator of the standard error of the CV point estimate based on one instance of CV (Bengio and Grandvalet, 2004). As a result, to obtain standard error estimates, one would either need to modify the CV procedure or make additional assumptions. Pursuing the former, Dietterich (1998) and Nadeau and Bengio (2003) proposes sampling schemes where the data is split in half, and CV is carried out within each half separately. This yields an estimate of standard error, but it will typically be much too conservative since the internal CV model fits each use a samples size that is less than half of the full sample"
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 42,
+    "text": "Notice this results in (very slightly) smaller confidence intervals than the na\u00efve intervals we consider in this work. Thus, the performance of the so-called na\u00efve estimator in the simulations presented in this work is essentially the coverage of the CIs created using the central limit theorem of Bayle et al. (2020) together with this variance estimator (the coverage of the na\u00efve estimator in this work is slightly larger). Since these CLT intervals are shown to be asymptotically exact for the quantity Errk-fold, the poor coverage that we observe in our simulations is due either to (i) the limiting behavior derived in Bayle et al. (2020) is not a good approximation at the modest sample sizes we consider (ii) there is different precision when estimating ErrXY compared to Errk-fold. Regarding the first point, that work introduced algorithmic stability conditions that may not be satisfied in the high-dimensional or low sample size settings we consider.\n\nand\n\nFigure I.14: MSE of the cross-validation point estimate for estimating four targets of inference."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 22,
+    "text": "## References\n\n- Akaike, H. (1974). A new look at the statistical model identification. IEEE Transactions on Automatic Control, 19(6):716-723.\n- Allen, D. (1974). The relationship between variable selection and data augmentation and a method of prediction. Technometrics, 16:125-7.\n- Arlot, S. and Celisse, A. (2010). A survey of cross-validation procedures for model selection. Statistics Surveys, 4:40-79.\n- Austern, M. and Zhou, W. (2020). Asymptotics of cross-validation. arXiv preprint. arXiv:2001.11111.\n- Bayle, P., Bayle, A., Mackey, L., and Janson, L. (2020). Cross-validation confidence intervals for test error. In Conference on Neural Information Processing Systems.\n- Bengio, Y. and Grandvalet, Y. (2004). No unbiased estimator of the variance of k-fold cross-validation. Journal of Machine Learning Research, 5:1089-1105."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 12,
+    "text": "The MSE in (9) contains both a bias term (due to the reduced sample size used by \u0302 Err(CV) ) and variance term. See Section 3.3 for a discussion of the bias. Thus, we can view the MSE as a slightly conservative version of the variance of the cross-validation estimator. In any case, the MSE is the relevant quantity for creating confidence intervals around a possibly biased point estimate, since it accounts for both bias and variance. With this in mind, we will use an estimate of the MSE to construct confidence intervals for ErrXY . Previewing the remainder of this section, we will produce confidence intervals for ErrXY as follows:"
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 26,
+    "text": "## C Bias estimation\n\nThe NCV estimate of prediction error is unbiased for Err for the procedure with a reduced sample size of n(K - 2)/K, but this will be typically be slightly biased upwards for Err with the full sample size. This discrepancy can be estimated by running both the usual K-fold CV and nested CV. An unbiased estimated for the difference in Err at a sample of size n(K - 2)/K (the sample size used in nested CV) to a sample of size n(K - 1)/K (the sample size used in standard CV) is\n\n$$\\widehat { E r r } ^ { ( N C V ) } - \\widehat { E r r } ^ { ( C V ) } .$$\n\nNow, since we expect that prediction error scales as a + b/n in n for some unknown constants a and b (the parametric rate), an estimator for the difference in in Err at a sample of size n to Err at a sample of size n(K - 2)/K (the sample size of each model used in nested CV) is then:"
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 11,
+    "text": "## 4.1 Dependence structure of CV errors\n\nBefore developing our estimator for the cross-validation MSE, we pause here to build up intuition for why the na\u00efve CV confidence intervals for prediction error can fail, as seen previously in our example in Section 1.1. The na\u00efve CV intervals are too small, on average, because the true sampling variance of \u0302 Err(CV) is larger than the na\u00efve estimate fl se would suggest. In particular, this estimate of the variance of the CV point estimate assumes that the observed errors e1, . . . , en are independent. This is not true-the observed errors have less information than an independent sample since each point is used for both training and testing, which induces dependence among these terms."
+   }
+  ],
+  "q9": [
+   {
+    "source": "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+    "page": 4,
+    "text": "$$S t \\left ( \\bar { x } ; n - 1 , \\mu , \\left ( \\frac { 1 } { n } + \\frac { \\rho } { 1 - \\rho } \\right ) \\hat { \\sigma } ^ { 2 } \\right ) .$$\n\nFor \u03c1 = 0, we obtain the traditional t-test. For \u03c1 = nte ntot , we obtain the correlated t-test proposed by Nadeau and Bengio (2003) to account for the correlation due to the overlapping training sets. Usually the test is run in a two-sided fashion. Its hypotheses are: H0 : \u00b5 = 0; H1 : \u00b5 \u0338= 0. The p-value of the statistic under the null hypotheses is:\n\n$$p = 2 \\cdot ( 1 - \\mathcal { T } _ { n - 1 } ( | t ( x , 0 ) | ) ) ,$$"
+   },
+   {
+    "source": "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+    "page": 4,
+    "text": "Table 2 reports the two-sided p-values for each comparison on each dataset obtained via the correlated t-test. The common practice in NHST is to declare all the comparisons such that p \u2264 0.05 as significant, i.e., the accuracy of the two classifiers is significantly different on that dataset. Conversely, all the comparisons with p &gt; 0.05 are declared not significant.\n\n2. Nadeau and Bengio (2003) considered the case in which random training and test sets are drawn from the original data set. This is slightly different from k-fold cross-validation, in which the folds are designed not to overlap. However the correlation heuristic by Nadeau and Bengio (2003) has since become commonly used to analyse the cross-validation results (Bouckaert, 2003).\n\nNote that these significance tests can, under the NHST paradigm, only be considered in isolation, while combined they require either an omnibus test like ANOVA or corrections for multiple comparisons.\n\nTable 2: Two sided p-values for each dataset. The difference is significant (p &lt; 0.05) in 19 out of 54 comparisons."
+   },
+   {
+    "source": "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+    "page": 11,
+    "text": "In (6), we have reported the posterior distribution obtained under the matching priorfor which the probability of the Bayesian correlated t-test and the p-value of the frequentist correlated t-test are numerically equivalent. Our aim is to show that although they are numerically equivalent the inferences drawn by the two approaches are very different. In particular we will show that a different interpretation of the same numerical value can completely change our prospective and allow us to make informative decisions. In other words, in this case the cassock does make the priest!"
+   },
+   {
+    "source": "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+    "page": 19,
+    "text": "The test is typically used as follows. The null hypothesis is that the median of the distribution from which the zi's are sampled is 0; when the test rejects the null hypothesis, it claims that it is significantly different from 0. The test ranks the zi's according to their absolute value and then compares the ranks of the positive differences and negative differences. The test statistic is:\n\n$$\\begin{matrix} 3 0 \\\\ 2 0 \\end{matrix}$$\n\nwhere ri(|zi|) is the rank of |zi| and\n\n$$\\text {for} \\ n h c \\text { versus } a o d e \\text { (left) and}$$\n\nFor instance, let us consider the following two cases z = {-2, -1, 4, 5} or z = {-1, 4, 5}, then the statistic is t = 7 and, respectively, t = 5. For a large enough number of samples (e.g., q &gt; 10), the statistic under the null hypothesis is approximately normally distributed and in this case the two-sided test is performed as follows:"
+   },
+   {
+    "source": "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+    "page": 10,
+    "text": "$$p ( x | \\mu , \\Sigma ) = \\frac { \\exp ( - \\frac { 1 } { 2 } ( x - 1 \\mu ) ^ { T } \\Sigma ^ { - 1 } ( x - 1 \\mu ) ) } { ( 2 \\pi ) ^ { n / 2 } \\sqrt { | \\Sigma | } } .$$\n\nThe likelihood (5) does not allow to estimate \u03c1 from data, since the maximum likelihood estimate of \u03c1 is \u02c6 \u03c1 = 0 regardless the observations (Corani and Benavoli, 2015). This confirms that \u03c1 is not identifiable: thus the Bayesian correlated t-test adopts the same heuristic \u03c1 = nte ntot suggested by Nadeau and Bengio (2003).\n\nIn Bayesian estimation, we aim at estimating the unknown parameters \u00b5, \u03bd = 1/\u03c32 and in particular \u00b5, which is the parameter of interest in the Bayesian correlated t-test. To this end, we consider the following prior:"
+   },
+   {
+    "source": "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+    "page": 4,
+    "text": "## Frequentist correlated t-test\n\nThe correlated t-test is based on the modified Student's t-statistic:\n\n$$t ( x , \\mu ) = \\frac { \\overline { x } - \\mu } { \\sqrt { \\hat { \\sigma } ^ { 2 } ( \\frac { 1 } { n } + \\frac { \\rho } { 1 - \\rho } ) } } = \\frac { \\overline { x } - \\mu } { \\sqrt { \\hat { \\sigma } ^ { 2 } ( \\frac { 1 } { n } + \\frac { n _ { t e } } { n _ { t r } } ) } } ,$$\n\nwhere x = 1n \u2211ni=1 xi and \u02c6\u03c3 = \u221a 1 n-1 \u2211ni=1 (xi - x)2 are the sample mean and sample standard deviation of the data x, \u03c1 is the correlation between the observations and \u00b5 is the value of the mean we aim at testing. The statistic follows a Student distribution with n - 1 degrees of freedom:"
+   },
+   {
+    "source": "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+    "page": 3,
+    "text": "Since during cross-validation we have provided both classifiers with the same training and test sets, we can compare the classifiers by considering the difference in accuracies on each test set. This yields the vector of differences of accuracies x = {x1, x2, . . . , xn}, where n = 100 (10 runs of 10-fold cross-validation). We can compute the mean of the vector of differences x, i.e., the mean difference of accuracy between the two classifiers, and statistically evaluate whether the mean difference is significantly different from zero. In frequentist analysis, we would perform a NHST using the t-test. The problem is that the t-test assumes the observations to be independent. However, the differences of accuracies are not independent of each other because of the overlapping training sets used in crossvalidation. Thus the usual t-test is not calibrated when applied to the analysis of crossvalidation results: when sampling the data under the null hypothesis its rate of Type I errors is much larger than \u03b1 (Dietterich, 1998)"
+   },
+   {
+    "source": "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+    "page": 17,
+    "text": "By applying the Bayesian correlated t-test with rope and taking decisions as discussed in the previous section, we can draw more informative conclusions. In 74/341=22% of the rejections failed by NHST, the posterior probability of the rope is larger than 0.95, allowing to declare that the two analyzed classifiers are practically equivalent. In the remaining cases, no conclusion can be drawn with probability 0.95.\n\nThe rope thus provides a sensible null hypothesis which can be accepted on the basis of the data. When this happens we conclude that the two classifiers are practically equivalent. This is impossible with the NHST.\n\nTable 5: Results referring to comparisons in which the NHST correlated t-test does not reject the null.\n\n| pair       |   When NHST does not reject the null - Data sets - (out of 54) | When NHST does not reject the null - Bayesian decision - P(rope) >.95   | When NHST does not reject the null - Bayesian decision - No decision   |"
+   },
+   {
+    "source": "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+    "page": 3,
+    "text": "Moreover, the correlation cannot be estimated from data; Nadeau and Bengio (2003) have proven that there is no unbiased estimator of the correlation of the results obtained on the different folds. Introducing some approximations, they have proposed a heuristic to choose the correlation parameter: \u03c1 = nte ntot , where nte, ntr and ntot = nte + ntr respectively denote the size of the training set, of the test set and of the whole available data set.2\n\n[1. See http://www.cs.waikato.ac.nz/ml/weka/.](http://www.cs.waikato.ac.nz/ml/weka/)"
+   },
+   {
+    "source": "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+    "page": 8,
+    "text": "Researchers may be interested in the probability that two classifiers are equivalent. For instance, a recent paper contains the following conclusion: \"there is no significant difference between (...) under the significance level of 0.05. This is quite a remarkable conclusion.\" This is not correct, we cannot conclude anything in this case! Consider for example Figure 3 (left), which shows the density plot of the differences of accuracy between nbc and aode for the dataset audiology. The correlated t-test gives a p-value p = 0.622 and so it fails to reject the null hypothesis. However, NHST does not allow us to reach any conclusion about the possibility that the two classifiers may actually be equivalent in this dataset, although the majority of data (density plot) seems to support this hypothesis. We tend to interpret these cases as acceptance of the null hypothesis or to even (mis)understand the p value as a \"62.2% probability that the performance of the classifiers is the same\""
+   }
+  ],
+  "q10": [
+   {
+    "source": "Bates.pdf",
+    "page": 1,
+    "text": "The source of this behavior is the estimation of the variance used to compute the width of the interval: it does not account for the correlation between the error estimates in different folds, which arises because each data point is used for both training and testing. As a result, the estimate of variance is too small and the intervals are too narrow. To address this issue, we develop a modification of cross-validation, nested cross-validation (NCV), that achieves coverage near the nominal level, even in challenging cases where the usual cross-validation intervals have miscoverage rates two to three times larger than the nominal rate."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 19,
+    "text": "Second, we discussed inference for cross-validation, deriving an estimator for the MSE of the CV point estimate, nested CV. The nested CV scheme has consistently superior coverage compared to na\u00efve crossvalidation confidence intervals, which makes it an appealing choice for providing confidence intervals for prediction error. Nonetheless, we wish to be clear that nested CV is more computationally intensive than standard CV-we use about 1000 times more model fits per example because of the repeated splitting. For example, in the logistic regression example from Section 1.1, nested CV takes about 10 seconds on a personal computer.\n\nTable 4: Performance of cross-validation (CV),nested cross-validation (NCV), and data splitting (DS) with the real data sets. The nominal (target) error rate is 10%, i.e., 5% above and below. Other details as in Table 1."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 11,
+    "text": "## 4 Confidence intervals with nested cross-validation\n\nIn this section, we develop an estimator for the MSE of the cross-validation point estimate. Our ultimate goal is then to use the estimated MSE to give confidence intervals for prediction error with approximately valid coverage."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 1,
+    "text": "## Abstract\n\nCross-validation is a widely-used technique to estimate prediction error, but its behavior is complex and not fully understood. Ideally, one would like to think that cross-validation estimates the prediction error for the model at hand, fit to the training data. We prove that this is not the case for the linear model fit by ordinary least squares; rather it estimates the average prediction error of models fit on other unseen training sets drawn from the same population. We further show that this phenomenon occurs for most popular estimates of prediction error, including data splitting, bootstrapping, and Mallow's Cp. Next, the standard confidence intervals for prediction error derived from cross-validation may have coverage far below the desired level. Because each data point is used for both training and testing, there are correlations among the measured accuracies for each fold, and so the usual estimate of variance is too small. We introduce a nested cross-validation scheme to estimate this variance more accurately, and we show empirically that this modification leads to intervals with approximately correct coverage in many examples where traditional cross-validation intervals fail."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 3,
+    "text": "## 1.3 Our contribution\n\nThis work has two main thrusts. First, we study the choice of estimand for CV, giving results for the special case of the linear model. We prove a finite-sample conditional independence result (Theorem 1) with a supporting asymptotic result (Theorem 2) that together show that CV does not estimate the error of the specific model fit on the observed training set, but is instead estimating the average error over many training sets (Corollary 2 and Corollary 3). We also show that this holds for the other common estimates of prediction error: data splitting (Section 3.4), Mallow's Cp (Section 3.5), and bootstrap (Appendix A). Second, we introduce a modified cross-validation scheme to give accurate confidence intervals for prediction error. We prove that our estimate for the MSE of the CV point estimate is unbiased (Theorem 3). Moreover, we validate our method with extensive numerical experiments, confirming that the coverage is consistently better than that of standard cross-validation (Section 5)."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 16,
+    "text": "Table 1: Performance of cross-validation (CV), nested cross-validation (NCV), and data splitting with refitting (DS) in the low-dimensional logistic regression model from Section 5.1.1. Each row is a setting with a different signal strength, indexed by the Bayes error: the error of the true model. The nominal total error rate is 10%, i.e., 5% above and below. A \"Hi\" miscoverage is one where the confidence interval is too large and the point estimate falls below the interval; conversely for a \"Lo\" miscoverage. The standard error in each coverage estimate reported is about 0.5%. The \"Target\" column indicates the target of coverage-the intervals are always generated identically, but we report the coverage of both Err and ErrXY ."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 14,
+    "text": "Remark 3 (An interpretation of nested CV). A simpler, perhaps more natural approach to this problem would be to borrow ideas from bootstrap calibration (e.g., Efron and Tibshirani, 1993, p. 263). Specifically, one could use a nested CV scheme, and compute the standard normal confidence interval for error from the inner folds. Then one could check how well this interval covers \u00af e(out) , and adjust the interval to achieve the desired coverage. The problem with this approach is that the left-out fold is finite, so that the interval is a prediction interval for \u00af e(out) rather than a confidence interval for the true underling prediction error."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 1,
+    "text": "## 1.1 A simple illustration\n\nAs a motivating example where na\u00efve cross-validation confidence intervals fail, we consider a sparse logistic regression model\n\n$$P ( Y _ { i } = 1 \\, | \\, X _ { i } = x _ { i } ) = \\frac { 1 } { 1 + \\exp \\{ - x _ { i } ^ { \\top } \\theta \\} } \\quad i = 1 , \\dots , n ,$$\n\nFigure 1: A plot of the true error of a model versus the CV estimates for 1000 replicates of the model from Section 1.1. The blue curve shows the average midpoint of the na\u00efve CV confidence intervals. The green bands show the average 90% confidence interval for prediction error given by na\u00efve CV. The red curves show the 5% and 95% quantiles from a quantile regression fit. To achieve nominal coverage, the green curves should approximate the red curves, but they are too narrow in this case."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 19,
+    "text": "We again use sparse linear or logistic regression as our fitting algorithm. The results are reported in Table 4. We find that nested CV generally has coverage that is much closer to the nominal rate than na\u00efve CV. Data splitting has poor coverage in this case due to the small sample size, but is significantly better with = 100 samples than with n = 50 samples."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 42,
+    "text": "Notice this results in (very slightly) smaller confidence intervals than the na\u00efve intervals we consider in this work. Thus, the performance of the so-called na\u00efve estimator in the simulations presented in this work is essentially the coverage of the CIs created using the central limit theorem of Bayle et al. (2020) together with this variance estimator (the coverage of the na\u00efve estimator in this work is slightly larger). Since these CLT intervals are shown to be asymptotically exact for the quantity Errk-fold, the poor coverage that we observe in our simulations is due either to (i) the limiting behavior derived in Bayle et al. (2020) is not a good approximation at the modest sample sizes we consider (ii) there is different precision when estimating ErrXY compared to Errk-fold. Regarding the first point, that work introduced algorithmic stability conditions that may not be satisfied in the high-dimensional or low sample size settings we consider.\n\nand\n\nFigure I.14: MSE of the cross-validation point estimate for estimating four targets of inference."
+   }
+  ],
+  "q11": [
+   {
+    "source": "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+    "page": 18,
+    "text": "## 4.1 The frequentist approach\n\nThere is no direct NHST able to perform such statistical comparison, i.e., one that takes as inputs the m runs of the k-fold cross-validation differences of accuracy for each dataset and returns as output a statistical decision about which classifier is better in all the datasets. The usual NHST procedure that is employed for performing such an analysis has two steps:\n\n1. compute the mean difference of accuracy for each dataset (averaging the differences of accuracies obtained in the m runs of the k-fold cross-validation);\n\n2. perform a NHST to establish if the two classifiers have different performance or not based on these mean differences of accuracy.\n\nFor our case study, nbc vs. aode, the mean differences of accuracy in each dataset computed from Table 1 are shown in Table 7. We denote these measures generically with z = {z1, . . . , zq} (in our case q = 54). The recommended NHST for this task is the signedrank test (Dem\u02c7sar, 2006).\n\nTable 7: Mean difference of accuracy (0-100) for each dataset for nbc minus aode"
+   },
+   {
+    "source": "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+    "page": 4,
+    "text": "Table 2 reports the two-sided p-values for each comparison on each dataset obtained via the correlated t-test. The common practice in NHST is to declare all the comparisons such that p \u2264 0.05 as significant, i.e., the accuracy of the two classifiers is significantly different on that dataset. Conversely, all the comparisons with p &gt; 0.05 are declared not significant.\n\n2. Nadeau and Bengio (2003) considered the case in which random training and test sets are drawn from the original data set. This is slightly different from k-fold cross-validation, in which the folds are designed not to overlap. However the correlation heuristic by Nadeau and Bengio (2003) has since become commonly used to analyse the cross-validation results (Bouckaert, 2003).\n\nNote that these significance tests can, under the NHST paradigm, only be considered in isolation, while combined they require either an omnibus test like ANOVA or corrections for multiple comparisons.\n\nTable 2: Two sided p-values for each dataset. The difference is significant (p &lt; 0.05) in 19 out of 54 comparisons."
+   },
+   {
+    "source": "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+    "page": 2,
+    "text": "## 2. Frequentist analysis of experimental results\n\nWhy do we need to go beyond the frequentist analysis of experimental results? To answer this question, we will focus on a practical case: the comparison of the accuracy of classifiers on different datasets. We initially consider two classifiers: naive Bayes (nbc) and averaged one-dependence estimator (aode). A description of these algorithms with exhaustive references is given in the book by Witten et al. (2011). Assume that our aim is to compare nbc versus aode. These are the steps we must follow:\n\n1. choose a comparison metric;\n2. select a group of datasets to evaluate the algorithms;\n3. perform m runs of k-fold cross-validation for each classifier on each dataset.\n\nWe have performed these steps in WEKA, choosing accuracy as metric, on a collection of 54 data sets downloaded from the the WEKA website1 and with 10 runs of 10-fold cross-validation. Table 1 reports the accuracies obtained on each dataset by each classifier."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 24,
+    "text": "- Wager, S. (2020). Cross-validation, risk estimation, and model selection: Comment on a paper by Rosset and Tibshirani. Journal of the American Statistical Association, 115(529):157-160.\n- Williamson, B. D., Gilbert, P. B., Carone, M., and Simon, N. (2021). Nonparametric variable importance assessment using machine learning techniques. Biometrics, 77(1):9-22.\n- Xu, Q.-S. and Liang, Y.-Z. (2001). Monte carlo cross validation. Chemometrics and Intelligent Laboratory Systems, 56(1):1 - 11.\n- Yang, Y. (2007). Consistency of cross validation for comparing regression procedures. The Annals of Statistics, 35(6):2450 - 2473.\n- Yousef, W. A. (2019). Estimating the standard error of cross-validation-based estimators of classification rules performance. arXiv preprint. arXiv:1908.00325."
+   },
+   {
+    "source": "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+    "page": 3,
+    "text": "Since during cross-validation we have provided both classifiers with the same training and test sets, we can compare the classifiers by considering the difference in accuracies on each test set. This yields the vector of differences of accuracies x = {x1, x2, . . . , xn}, where n = 100 (10 runs of 10-fold cross-validation). We can compute the mean of the vector of differences x, i.e., the mean difference of accuracy between the two classifiers, and statistically evaluate whether the mean difference is significantly different from zero. In frequentist analysis, we would perform a NHST using the t-test. The problem is that the t-test assumes the observations to be independent. However, the differences of accuracies are not independent of each other because of the overlapping training sets used in crossvalidation. Thus the usual t-test is not calibrated when applied to the analysis of crossvalidation results: when sampling the data under the null hypothesis its rate of Type I errors is much larger than \u03b1 (Dietterich, 1998)"
+   },
+   {
+    "source": "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+    "page": 26,
+    "text": "## 4.3.1 Hierarchical models\n\nIn Section 3 we have presented the Bayesian correlated t-test that is used for the analysis of cross-validation results on a single dataset. In particular, it makes inference about the mean difference of accuracy between two classifiers in the i-th dataset (\u00b5i) by exploiting three pieces of information: the sample mean (\u00afxi), the variability of the data (sample standard deviation \u02c6\u03c3i) and the correlation due to the overlapping training set (\u03c1). This test can only be applied to a single dataset. We have already discussed the fact that there is no direct NHST able to extend the above statistical comparison to multiple datasets, i.e., that takes as inputs the m runs of the k-fold cross-validation results for each dataset and returns as output a statistical decision about which classifier is better in all the datasets. The usual NHST procedure that is employed for performing such analysis has two steps: (1) compute the mean difference of accuracy for each dataset \u00afxi; (2) perform a NHST to establish if the two classifiers have different performance or not based on these mean differences of accuracy"
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 22,
+    "text": "- Dua, D. and Gra\ue003, C. (2017). UCI machine learning repository.\n- Dudoit, S. and van der Laan, M. J. (2005). Asymptotics of cross-validated risk estimation in estimator selection and performance assessment. Statistical Methodology, 2(2):131 - 154.\n- Efron, B. (1983). Estimating the error rate of a prediction rule: Improvement on cross-validation. Journal of the American Statistical Association, 78(382):316-331.\n- Efron, B. (1986). How biased is the apparent error rate of a prediction rule? Journal of the American Statistical Association, 81(394):461-470.\n- Efron, B. (2004). The estimation of prediction error. Journal of the American Statistical Association, 99(467):619-632.\n- Efron, B. and Tibshirani, R. (1997). Improvements on cross-validation: The .632+ bootstrap method. Journal of the American Statistical Association, 92(438):548-560."
+   },
+   {
+    "source": "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+    "page": 34,
+    "text": "- Bob Carpenter, Daniel Lee, Marcus A Brubaker, Allen Riddell, Andrew Gelman, Ben Goodrich, Jiqiang Guo, Matt Hoffman, Michael Betancourt, and Peter Li. Stan: A probabilistic programming language. Journal of Statistical Software, in press, 2016.\n- Giorgio Corani and Alessio Benavoli. A Bayesian approach for comparing cross-validated algorithms on multiple data sets. Machine Learning, 100(2):285-304, 2015. doi: 10.1080/ s10994-015-5486-z.\n- Giorgio Corani, Alessio Benavoli, Janez Demsar, Francesca Mangili, and Marco Zaffalon. Statistical comparison of classifiers through Bayesian hierarchical modelling. Machine Learning in press, 2017. doi: 10.1007/s10994-017-5641-9.\n- Janez Dem\u02c7sar. Statistical comparisons of classifiers over multiple data sets. Journal of Machine Learning Research, 7:1-30, 2006.\n- Janez Dem\u02c7sar. On the appropriateness of statistical tests in machine learning. In Workshop on Evaluation Methods for Machine Learning in conjunction with ICML, 2008."
+   },
+   {
+    "source": "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+    "page": 18,
+    "text": "## 4. Comparing two classifiers on multiple data sets\n\nSo far we have discussed how to compare two classifiers on the same data set. In machine learning, another important problem is how to compare two classifiers on a collection of q different data sets, after having performed cross-validation on each data set."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 22,
+    "text": "- Benkeser, D., Petersen, M., and van der Laan, M. J. (2020). Improved small-sample estimation of nonlinear cross-validated prediction metrics. Journal of the American Statistical Association, 115(532):1917-1932.\n- Blum, A., Kalai, A. T., and Langford, J. (1999). Beating the hold-out: bounds for k-fold and progressive cross-validation. In Proceedings of the Twelfth Annual Conference on Learning Theory.\n- Breiman, L. (1996). Out-of-bag estimation. unpublished note. https://www.stat.berkeley.edu/ breiman/OOBestimation.pdf.\n- Celisse, A. and Guedj, B. (2016). Stability revisited: new generalisation bounds for the leave-one-out. arXiv preprint. arXiv:1608.06412.\n- Dietterich, T. G. (1998). Approximate statistical tests for comparing supervised classification learning algorithms. Neural Computation, 10(7):1895-1923."
+   }
+  ],
+  "q12": [
+   {
+    "source": "Bates.pdf",
+    "page": 19,
+    "text": "## 7 Discussion\n\nOur investigation had two main main components. First, we discussed point estimates of prediction error via subsampling techniques. Our primary result is that common estimates of prediction error-cross-validation, bootstrap, data splitting, and covariance penalties-should be viewed as estimates of the average prediction error, averaged across other hypothetical data sets from the same distribution. The formal results here were all for the special case of the linear model using unregularized OLS for model-fitting, although we also saw similar behavior in simulation for logistic regression; see Figure 9. A further important question is how regularization affects this behavior. In an additional experiment, we find that \u0302 Err does track ErrXY , albeit weakly, when there is regularization; see Appendix F.10. We look forward to future work explaining the behavior of cross-validation and other estimates of prediction error in these settings."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 39,
+    "text": "## F.10 The effect of regularization\n\nIn this simulation, we check the results of Section 3 in the presence of regularization. In particular, we return to the linear model simulation setup of Section 5.2.1 and check the correlation between \u0302 Err and ErrXY with the ridge regression estimator using varying regularization strength. Section 3 shows that this correlation is nearly zero with no regularization, so we are interested in how this changes for ridge regression. We report on the results in Figure F.12. We find that for low levels of regularization, the correlation remains small. For larger values of regularization, the correlation can be as large as 15% in this example. Our intuition for this behavior is that with regularization, there is less over\ue004tting, so that the CV estimator has fresher data, so to speak, so it is able to partially track ErrXY . We look forward to future work understanding this behavior.\n\nFigure F.11: The average size of the confidence intervals of the AZ estimator in the linear model.\n\n\u0302"
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 40,
+    "text": "Figure F.12: The correlation of Err and ErrXY with ridge regression. The regularization strength varies from small (left) to large (right). To report on the level of regularization in an interpretable way, the x-axis shows the fraction of reduction in norm of the fitted coefficient vector of the ridge regression fit compared to the unregularized fit.\n\nFigure H.13: The relationship among various notions of prediction error in fixed p, n \u2192 \u221e asymptotic limit. Recall that \u03c32 is the Bayes error: the error rate of the best possible model"
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 20,
+    "text": "A fundamental open question is to understand under what conditions the standard CV intervals will be badly behaved, making the nested CV computations necessary. Roughly speaking, we expect the standard CV intervals to perform better when n/p is larger and when more regularization is used. In our experiments, we saw that even in the mundane linear model with n/p = 10, the miscoverage rate of standard CV was about 50% larger than the nominal rate. As n increases, however, the violation decreases. Moreover, the asymptotic results in Austern and Zhou (2020) and Bayle et al. (2020) show that the coverage is correct in the p fixed, n \u2192 \u221e limiting regime. The stability conditions therein may also be able to shed light on settings with small samples or high-dimensions. We look forward to future work in this direction."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 22,
+    "text": "- Benkeser, D., Petersen, M., and van der Laan, M. J. (2020). Improved small-sample estimation of nonlinear cross-validated prediction metrics. Journal of the American Statistical Association, 115(532):1917-1932.\n- Blum, A., Kalai, A. T., and Langford, J. (1999). Beating the hold-out: bounds for k-fold and progressive cross-validation. In Proceedings of the Twelfth Annual Conference on Learning Theory.\n- Breiman, L. (1996). Out-of-bag estimation. unpublished note. https://www.stat.berkeley.edu/ breiman/OOBestimation.pdf.\n- Celisse, A. and Guedj, B. (2016). Stability revisited: new generalisation bounds for the leave-one-out. arXiv preprint. arXiv:1608.06412.\n- Dietterich, T. G. (1998). Approximate statistical tests for comparing supervised classification learning algorithms. Neural Computation, 10(7):1895-1923."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 22,
+    "text": "## References\n\n- Akaike, H. (1974). A new look at the statistical model identification. IEEE Transactions on Automatic Control, 19(6):716-723.\n- Allen, D. (1974). The relationship between variable selection and data augmentation and a method of prediction. Technometrics, 16:125-7.\n- Arlot, S. and Celisse, A. (2010). A survey of cross-validation procedures for model selection. Statistics Surveys, 4:40-79.\n- Austern, M. and Zhou, W. (2020). Asymptotics of cross-validation. arXiv preprint. arXiv:2001.11111.\n- Bayle, P., Bayle, A., Mackey, L., and Janson, L. (2020). Cross-validation confidence intervals for test error. In Conference on Neural Information Processing Systems.\n- Bengio, Y. and Grandvalet, Y. (2004). No unbiased estimator of the variance of k-fold cross-validation. Journal of Machine Learning Research, 5:1089-1105."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 5,
+    "text": "Lemma 1. When using OLS as the fitting algorithm and squared-error loss, the cross-validation estimate of prediction error, \u0302 Err(CV) , is linearly invariant.\n\nNote that linear invariance is a deterministic property of an estimator and does not rely on any distributional assumptions.\n\nFigure 3: Left: mean squared error of the CV point estimate of prediction error relative to three different estimands: Err, ErrX, and ErrXY . Center: coverage of Err, ErrX, and ErrXY by the na\u00efve cross-validation intervals in a homoskedastic Gaussian linear model. The nominal miscoverage rate is 10%. Each pair of points connected by a line represents 2000 replicates with the same feature matrix X. Right: 2000 replicates with the same feature matrix and the line of best fit (blue)."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 1,
+    "text": "The source of this behavior is the estimation of the variance used to compute the width of the interval: it does not account for the correlation between the error estimates in different folds, which arises because each data point is used for both training and testing. As a result, the estimate of variance is too small and the intervals are too narrow. To address this issue, we develop a modification of cross-validation, nested cross-validation (NCV), that achieves coverage near the nominal level, even in challenging cases where the usual cross-validation intervals have miscoverage rates two to three times larger than the nominal rate."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 1,
+    "text": "## Cross-validation: what does it estimate and how well does it do it?\n\nStephen Bates\u2217, Trevor Hastie\u2020, and Robert Tibshirani\u2021\n\nJuly 19, 2022"
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 5,
+    "text": "## 3.1 ErrX: a different target of inference\n\nThe two most natural estimands of interest to the analyst are ErrXY , the error of the model that was fit on our actual training set, and Err, the average error of the fitting algorithm run on same-sized datasets drawn from the underlying distribution P . The former quantity is of the most interest to a practitioner deploying a specific model, whereas the latter may be of interest to a researcher comparing different fitting algorithms. While it may initially appear that the quantity ErrXY is easier to estimate-since it concerns the model at hand-it has been observed that the cross-validation estimate provides little information about ErrXY (Zhang, 1995; Hastie et al., 2009; Yousef, 2020), a phenomenon sometimes called the weak correlation issue.\n\nWe now prove that CV has lower MSE for estimating Err than it does for ErrXY , for the special case of the linear model. In this sense, CV should be viewed as an estimate of Err rather than of ErrXY . In order to state this formally, for this section only, assume the homoskedastic linear model holds:"
+   }
+  ],
+  "q13": [
+   {
+    "source": "Bates.pdf",
+    "page": 20,
+    "text": "----------------|--------------------|-----------------------|"
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 18,
+    "text": "------------------------|-----------------------|--------------------|"
+   },
+   {
+    "source": "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+    "page": 3,
+    "text": "--|---------------------------------------|"
+   },
+   {
+    "source": "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+    "page": 3,
+    "text": "| cmc           | 52.7                                  | 50.68                                 | 52.7                                  | 55.1                                  | . . .                                 | 52.38                                 | 48.98                                 |\n| . . .         | . . .                                 | . . .                                 | . . .                                 | . . .                                 | . . .                                 | . . .                                 | . . .                                 |\n| . . .         | . . .                                 | . . .                                 | . . .                                 | . . .                                 | . . .                                 | . . .                                 | . . .                                 |\n| wine          | 100.0                                 | 95.71                                 | 97.14                                 | 94.29                                 | . . .                                 | 97.14                                 | 97.1                                  |\n| wine          | 100.0                                 | 95.71                                 | 97.14                                 | 92.86                                 | . . .                                 | 97.14                                 | 97.1                                  |\n| yeast         | 57.72                                 | 55.03                                 | 59.06                                 | 58.39                                 | . . .                                 | 55.4                                  | 55.4                                  |\n| yeast         | 57.05                                 | 55.03                                 | 59.06                                 | 58.39                                 | . . .                                 | 54.05                                 | 55.4                                  |\n| zoo           | 81.82                                 | 100.0                                 | 100.0                                 | 90.0                                  | . . .                                 | 90.0                                  | 100.0                                 |"
+   },
+   {
+    "source": "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+    "page": 19,
+    "text": "| Dataset         |   Mean Dif. | Dataset        |   Mean Dif. | Dataset       |   Mean Dif. |\n|-----------------|-------------|----------------|-------------|---------------|-------------|\n| anneal          |      -1.939 | audiology      |      -0.261 | breast-cancer |       0.467 |\n| cmc             |      -0.719 | contact-lenses |       2.000 | credit        |      -0.464 |\n| german-credit   |      -1.014 | pima-diabetes  |      -0.151 | ecoli         |      -7.269 |\n| eucalyptus      |      -0.790 | glass          |      -2.600 | grub-damage   |       4.362 |"
+   },
+   {
+    "source": "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+    "page": 5,
+    "text": "| Dataset         |   p-value | Dataset        |   p-value | Dataset       |   p-value |\n|-----------------|-----------|----------------|-----------|---------------|-----------|\n| anneal          |     0.001 | audiology      |     0.622 | breast-cancer |     0.598 |\n| cmc             |     0.338 | contact-lenses |     0.643 | credit        |     0.479 |\n| german-credit   |     0.171 | pima-diabetes  |     0.781 | ecoli         |     0.001 |\n| eucalyptus      |     0.258 | glass          |     0.162 | grub-damage   |     0.090 |\n| haberman        |     0.671 | hayes-roth     |     1.000 | cleeland-14   |     0.525 |"
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 10,
+    "text": "$$E r r _ { i n } ( X ) \\colon = \\mathbb { E } \\left [ \\frac { 1 } { n } \\sum _ { i = 1 } ^ { n } ( Y _ { i } ^ { \\prime } - \\hat { f } ( X _ { i } , \\hat { \\theta } ) ) ^ { 2 } \\, | \\, X \\right ] ,$$\n\nwhere the expectation is only over Yi and Y \u2032 i for i = 1, . . . , n, and Yi, Y \u2032 i are independent draws from the distribution of Yi | Xi = xi. See Figure 6 for a visualization of how this relates our other notions of prediction error. To extend this to the setting where the feature vector of future test points is also random (the setting of the present work), Rosset and Tibshirani (2020) introduce RCp, which is a similar but slightly larger estimate of prediction error that accounts for the variability in the features of future test points."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 19,
+    "text": "-------------|------------------------|--------------------|-----------------------|\n\n| 50 \"          | ErrXY Err          | 1.27 \"        | 2.33 \"       | 1 \"                             | 2.37 \"                  | 2.61 \"                 | 2.37 \"                  | 3.08 \"                 | 14% 9%             | 8% 7%              | 9% 5%              | 3% 1%                  | 8% 6%              | 14% 16%               |\n| 100 \"         | ErrXY Err          | 1.89 \"        | 2.20 \"       | 1 \"                             | 1.54 \"                  | 1.61 \"                 | 1.55 \"                  | 1.63 \"                 | 13% 14%            | 14% 16%            | 3% 4%              | 2% 4%                  | 4% 5%              | 11% 12%               |"
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 20,
+    "text": "| CC \"   | 50 \"          | ErrXY Err          | 2.82 \"        | 1.77 \"       | 0.029 \"                 | 0.031 \"                | 0.029 \"                 | .034 \"                 | 4% 2%              | 20% 22%               | 1% 0%              | 13% 12%                | 1% 1%              | 33% 37%               |\n| CC \"   | 100 \"         | ErrXY Err          | 1.46 \"        | 2.05 \"       | 0.023 \"                 | 0.024 \"                | 0.023 \"                 | .025 \"                 | 4% 2%              | 13% 12%               | 2% 1%              | 7% 4%                  | 1% 1%              | 24% 24%               |\n| crp \"  | 50 \"          | ErrXY Err          | 1.21 \"        | 1.89 \"       | 10.6% \"                 | 10.7% \"                | 10.6% \"                 | 10.8% \"                | 6% 7%              | 8% 12%                | 2% 3%              | 6% 8%                  | 4% 2%              | 31% 31%               |"
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 16,
+    "text": "-----------------|-----------------------|--------------------|\n\n| 33.2% \"                 | ErrXY Err          | 1.23 \"        | 2.23 \"       | 39.1% \"                 | 39.6% \"                | 39.0% \"                 | 40.1% \"                | 10% 9%                | 8% 8%              | 3% 3%              | 5% 4%                  | 7% 6%                 | 6% 5%              |\n| 22.5% \"                 | ErrXY Err          | 1.47 \"        | 2.25 \"       | 28.7% \"                 | 30.4% \"                | 28.1% \"                 | 33.3% \"                | 11% 10%               | 3% 2%              | 4% 5%              | 1% 0%                  | 16% 15%               | 4% 3%              |"
+   }
+  ],
+  "q14": [
+   {
+    "source": "Bates.pdf",
+    "page": 33,
+    "text": "p = 20 features that are sampled as i.i.d. standard Gaussians. The number of observations ranges from 50 to 400. We use OLS as the fitting algorithm, so as a result of Lemma 1, the results do not depend on the true coefficients \u03b8. We report on the results in Figure F.5, where we find that the number of folds has minimal impact on the inflation, although more folds gives moderately better coverage for small n. We also find that even when n/p is as large as 20, there is appreciable CV inflation, and na\u00efve cross-validation leads to intervals with poor coverage."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 9,
+    "text": "- The parametric regime. Suppose p is fixed, n \u2192 \u221e, and the model class has fixed dimension. Here, the bias will typically be of order 1/n, which means that it is negligible compared to the variance. (In fact, the dimension of the model class can grow, provided the rate is slow enough; see Wager (2020) for discussion.)\n- The proportional, dense regime. Consider the setting above in (7), fitting a dense model. If the number of folds is fixed, the bias of \u0302 Err will converge to a nonzero constant as n and p grow (e.g., Liu and Dobriban, 2020). What this means is that in Figure 5, the |\u0302 Err - Err| curve will eventually cease to decay at a 1/\u221an rate, bottoming out due to the constant bias. We do not see this behavior in the plot, because the bias is still much smaller than the variance at the sample sizes we consider; Figure F.1 reports the bias and variance in this setting."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 15,
+    "text": "Remark 4 (The sample size difference and the target of inference.). Note that the estimator \u0302 Err(NCV) uses models fit on with n(K - 2)/K data points, whereas the target of inference in Theorem 3, MSEK-1,n\u2032 , is defined with respect to the prediction accuracy of a model fit with n(K - 1)/K points. How can the former be used to estimate the latter? The answer is that the nested CV procedure relies also on fits of size n(K -1)/K, see the definition of \u02c6 \u03b8 in the \"nested crossval\" subroutine of Algorithm 1. Nested CV compares the predicted accuracy on the models from n(K-2)/K data points to the estimated accuracy of the models with n(K-1)/K data points, using the extra holdout data to asses this accuracy."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 1,
+    "text": "## Cross-validation: what does it estimate and how well does it do it?\n\nStephen Bates\u2217, Trevor Hastie\u2020, and Robert Tibshirani\u2021\n\nJuly 19, 2022"
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 42,
+    "text": "Notice this results in (very slightly) smaller confidence intervals than the na\u00efve intervals we consider in this work. Thus, the performance of the so-called na\u00efve estimator in the simulations presented in this work is essentially the coverage of the CIs created using the central limit theorem of Bayle et al. (2020) together with this variance estimator (the coverage of the na\u00efve estimator in this work is slightly larger). Since these CLT intervals are shown to be asymptotically exact for the quantity Errk-fold, the poor coverage that we observe in our simulations is due either to (i) the limiting behavior derived in Bayle et al. (2020) is not a good approximation at the modest sample sizes we consider (ii) there is different precision when estimating ErrXY compared to Errk-fold. Regarding the first point, that work introduced algorithmic stability conditions that may not be satisfied in the high-dimensional or low sample size settings we consider.\n\nand\n\nFigure I.14: MSE of the cross-validation point estimate for estimating four targets of inference."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 9,
+    "text": "- The proportional, sparse regime. The setting is the most delicate. Here, the behavior of sparse regression algorithms may have very different behavior on samples of size n(K - 1)/K versus samples of size n (e.g., Reeves et al., 2019). Thus, the bias here may be appreciable.\n\nIn all cases, the bias can be mitigated by taking a larger number of folds as n grows.\n\nIncorporating bias alongside our results from Section 3.2 leads to an interesting bias-variance-variance decomposition of E[(\u0302 Err - ErrXY )2 ]. Since both \u0302 Err and ErrXY are random quantities, we cannot use the usual bias-variance decomposition. However, by Corollary 2, these two quantities are asymptotically uncorrelated, yielding the following:"
+   },
+   {
+    "source": "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+    "page": 32,
+    "text": "How do we manage the problem of multiple hypothesis testing in Bayesian analysis? Paraphrasing Gelman et al. (2012): \"in Bayesian analysis we usually do not have to worry about multiple comparisons. The reason is that we do not worry about Type I error, because the null hypothesis is hardly believable to be true.\" How does Bayesian Analysis mitigate false alarms? Gelman et al. (2012) suggest using multilevel analysis (in our case a hierarchical Bayesian model on multiple classifiers). Multilevel models perform partial pooling; they shift estimates toward each other. This means that the comparisons of the classifiers are more conservative, in the sense that intervals for comparisons are more likely to include zero. This may be a direction to pursue in future research. In this paper, we instead mitigate false alarms through the rope. The rope mitigates false alarms because it decreases the asymptotic false alarm rate (Kruschke, 2013)."
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 15,
+    "text": "## Algorithm 1 Nested Cross-validation\n\n```\n\nInput: data (X, Y ), fitting algorithm A, loss `, number of folds, K, number of repetitions R procedure nested crossval(X, Y ) fl primary algorithm es \u2190 [] fl initialize empty vectors a list \u2190 [] fl (a) terms b list \u2190 [] fl (b) terms for r \u2208 {1, . . . , R} do Randomly assign points to folds I1, . . . , IK for k \u2208 {1, . . . , K} do fl outer CV loop e(in) \u2190 inner crossval(X, Y, {I1, . . "
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 3,
+    "text": "Accompanying these algorithmic proposals, there is some theoretical understanding of the asymptotic behavior of CV. Dudoit and van der Laan (2005) proves a central limit theorem (CLT) for a cross validation estimator, although it does not come with an estimate of the standard error. LeDell et al. (2015) provides a consistent estimator for the standard error in the special case of estimating the AUC, and Benkeser et al. (2020) conducts a higher-order asymptotic analyses for AUC and other metrics, yielding a more efficient estimator for accuracy with a consistent standard error estimate. Further theoretical results establish the asymptotic normality of the CV estimate in more general cases (Austern and Zhou, 2020; Bayle et al., 2020). The former considers the average prediction error across training sets (similar to our goal herein), and introduces an asymptotically valid estimate of the standard error; see Appendix F.9 for an experiment with this estimator. The latter estimates a different estimand: the average prediction error of the models fit on the subsamples, and introduces a valid estimate of standard error for this quantity"
+   },
+   {
+    "source": "Bates.pdf",
+    "page": 3,
+    "text": "Lastly, we note that CV is often used to compare predictive models, such as when selecting a model or a good value of a learning algorithm's hyperparameters (e.g., Stoica et al., 1986; Shao, 1993; Zhang, 1993; Dietterich, 1998; Xu and Liang, 2001; Yang, 2007; Arlot and Celisse, 2010; Fong and Holmes, 2020; Sivula et al., 2020; Riley et al., 2021). To this end, Varma and Simon (2006) and Tibshirani and Tibshirani (2009) suggest a bias-correction for the model selected by cross-validation, Lei (2019) shows how to return a confidence set for the best model parameters, and Yang (2007); Wager (2020) show that for CV, comparing two models is a statistically easier task than estimating the prediction error, in some sense. While we expect that our proposed estimator would be of use for hyperparameter selection because it yields more accurate confidence intervals for prediction error, we do not pursue this problem further in the present work."
+   }
+  ]
+ },
+ "llm": null,
+ "metrics": {
+  "n_answerable": 10,
+  "hit": {
+   "1": 5,
+   "3": 9,
+   "5": 9,
+   "10": 9
+  },
+  "mrr": 0.65,
+  "precision": {
+   "1": 0.5,
+   "3": 0.5,
+   "5": 0.42000000000000004,
+   "10": 0.27999999999999997
+  },
+  "recall": {
+   "1": 0.33333333333333337,
+   "3": 0.5777777777777777,
+   "5": 0.6722222222222223,
+   "10": 0.7555555555555555
+  },
+  "lenient": {
+   "hit": {
+    "1": 7,
+    "3": 10,
+    "5": 10,
+    "10": 10
+   },
+   "mrr": 0.8333333333333334,
+   "precision": {
+    "1": 0.7,
+    "3": 0.6666666666666666,
+    "5": 0.6,
+    "10": 0.47000000000000003
+   }
+  }
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "answerable": true,
+   "rank": 1,
+   "rank_lenient": 1,
+   "failure": "ok",
+   "pages": [
+    [
+     "Bates.pdf",
+     1
+    ],
+    [
+     "Bates.pdf",
+     11
+    ],
+    [
+     "Bates.pdf",
+     1
+    ],
+    [
+     "Bates.pdf",
+     3
+    ],
+    [
+     "Bates.pdf",
+     2
+    ],
+    [
+     "Bates.pdf",
+     2
+    ],
+    [
+     "Bates.pdf",
+     11
+    ],
+    [
+     "Bates.pdf",
+     8
+    ],
+    [
+     "Bates.pdf",
+     19
+    ],
+    [
+     "Bates.pdf",
+     12
+    ]
+   ]
+  },
+  {
+   "id": "q2",
+   "answerable": true,
+   "rank": 3,
+   "rank_lenient": 3,
+   "failure": "poor_rank",
+   "pages": [
+    [
+     "Bates.pdf",
+     17
+    ],
+    [
+     "Bates.pdf",
+     33
+    ],
+    [
+     "Bates.pdf",
+     2
+    ],
+    [
+     "Bates.pdf",
+     35
+    ],
+    [
+     "Bates.pdf",
+     16
+    ],
+    [
+     "Bates.pdf",
+     1
+    ],
+    [
+     "Bates.pdf",
+     16
+    ],
+    [
+     "Bates.pdf",
+     38
+    ],
+    [
+     "Bates.pdf",
+     19
+    ],
+    [
+     "Bates.pdf",
+     20
+    ]
+   ]
+  },
+  {
+   "id": "q3",
+   "answerable": true,
+   "rank": 3,
+   "rank_lenient": 1,
+   "failure": "poor_rank",
+   "pages": [
+    [
+     "Bates.pdf",
+     1
+    ],
+    [
+     "Bates.pdf",
+     2
+    ],
+    [
+     "Bates.pdf",
+     5
+    ],
+    [
+     "Bates.pdf",
+     5
+    ],
+    [
+     "Bates.pdf",
+     1
+    ],
+    [
+     "Bates.pdf",
+     8
+    ],
+    [
+     "Bates.pdf",
+     3
+    ],
+    [
+     "Bates.pdf",
+     9
+    ],
+    [
+     "Bates.pdf",
+     5
+    ],
+    [
+     "Bates.pdf",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "q4",
+   "answerable": true,
+   "rank": 1,
+   "rank_lenient": 1,
+   "failure": "ok",
+   "pages": [
+    [
+     "Bates.pdf",
+     12
+    ],
+    [
+     "Bates.pdf",
+     11
+    ],
+    [
+     "Bates.pdf",
+     11
+    ],
+    [
+     "Bates.pdf",
+     1
+    ],
+    [
+     "Bates.pdf",
+     42
+    ],
+    [
+     "Bates.pdf",
+     3
+    ],
+    [
+     "Bates.pdf",
+     8
+    ],
+    [
+     "Bates.pdf",
+     5
+    ],
+    [
+     "Bates.pdf",
+     1
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     27
+    ]
+   ]
+  },
+  {
+   "id": "q5",
+   "answerable": true,
+   "rank": 1,
+   "rank_lenient": 1,
+   "failure": "ok",
+   "pages": [
+    [
+     "Bates.pdf",
+     12
+    ],
+    [
+     "Bates.pdf",
+     22
+    ],
+    [
+     "Bates.pdf",
+     12
+    ],
+    [
+     "Bates.pdf",
+     11
+    ],
+    [
+     "Bates.pdf",
+     11
+    ],
+    [
+     "Bates.pdf",
+     1
+    ],
+    [
+     "Bates.pdf",
+     1
+    ],
+    [
+     "Bates.pdf",
+     3
+    ],
+    [
+     "Bates.pdf",
+     12
+    ],
+    [
+     "Bates.pdf",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "q6",
+   "answerable": true,
+   "rank": 1,
+   "rank_lenient": 1,
+   "failure": "ok",
+   "pages": [
+    [
+     "Bates.pdf",
+     13
+    ],
+    [
+     "Bates.pdf",
+     11
+    ],
+    [
+     "Bates.pdf",
+     13
+    ],
+    [
+     "Bates.pdf",
+     14
+    ],
+    [
+     "Bates.pdf",
+     13
+    ],
+    [
+     "Bates.pdf",
+     14
+    ],
+    [
+     "Bates.pdf",
+     15
+    ],
+    [
+     "Bates.pdf",
+     13
+    ],
+    [
+     "Bates.pdf",
+     12
+    ],
+    [
+     "Bates.pdf",
+     11
+    ]
+   ]
+  },
+  {
+   "id": "q7",
+   "answerable": true,
+   "rank": 3,
+   "rank_lenient": 2,
+   "failure": "poor_rank",
+   "pages": [
+    [
+     "Bates.pdf",
+     42
+    ],
+    [
+     "Bates.pdf",
+     15
+    ],
+    [
+     "Bates.pdf",
+     14
+    ],
+    [
+     "Bates.pdf",
+     15
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     26
+    ],
+    [
+     "Bates.pdf",
+     15
+    ],
+    [
+     "Bates.pdf",
+     8
+    ],
+    [
+     "Bates.pdf",
+     19
+    ],
+    [
+     "Bates.pdf",
+     2
+    ],
+    [
+     "Bates.pdf",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "q8",
+   "answerable": true,
+   "rank": null,
+   "rank_lenient": 1,
+   "failure": "retrieval_miss",
+   "pages": [
+    [
+     "Bates.pdf",
+     12
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     3
+    ],
+    [
+     "Bates.pdf",
+     13
+    ],
+    [
+     "Bates.pdf",
+     1
+    ],
+    [
+     "Bates.pdf",
+     2
+    ],
+    [
+     "Bates.pdf",
+     42
+    ],
+    [
+     "Bates.pdf",
+     22
+    ],
+    [
+     "Bates.pdf",
+     12
+    ],
+    [
+     "Bates.pdf",
+     26
+    ],
+    [
+     "Bates.pdf",
+     11
+    ]
+   ]
+  },
+  {
+   "id": "q9",
+   "answerable": true,
+   "rank": 1,
+   "rank_lenient": 1,
+   "failure": "ok",
+   "pages": [
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     4
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     4
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     11
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     19
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     10
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     4
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     3
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     17
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     3
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     8
+    ]
+   ]
+  },
+  {
+   "id": "q10",
+   "answerable": false,
+   "rank": null,
+   "rank_lenient": null,
+   "failure": "n/a",
+   "pages": [
+    [
+     "Bates.pdf",
+     1
+    ],
+    [
+     "Bates.pdf",
+     19
+    ],
+    [
+     "Bates.pdf",
+     11
+    ],
+    [
+     "Bates.pdf",
+     1
+    ],
+    [
+     "Bates.pdf",
+     3
+    ],
+    [
+     "Bates.pdf",
+     16
+    ],
+    [
+     "Bates.pdf",
+     14
+    ],
+    [
+     "Bates.pdf",
+     1
+    ],
+    [
+     "Bates.pdf",
+     19
+    ],
+    [
+     "Bates.pdf",
+     42
+    ]
+   ]
+  },
+  {
+   "id": "q11",
+   "answerable": true,
+   "rank": 2,
+   "rank_lenient": 2,
+   "failure": "poor_rank",
+   "pages": [
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     18
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     4
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     2
+    ],
+    [
+     "Bates.pdf",
+     24
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     3
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     26
+    ],
+    [
+     "Bates.pdf",
+     22
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     34
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     18
+    ],
+    [
+     "Bates.pdf",
+     22
+    ]
+   ]
+  },
+  {
+   "id": "q12",
+   "answerable": false,
+   "rank": null,
+   "rank_lenient": null,
+   "failure": "n/a",
+   "pages": [
+    [
+     "Bates.pdf",
+     19
+    ],
+    [
+     "Bates.pdf",
+     39
+    ],
+    [
+     "Bates.pdf",
+     40
+    ],
+    [
+     "Bates.pdf",
+     20
+    ],
+    [
+     "Bates.pdf",
+     22
+    ],
+    [
+     "Bates.pdf",
+     22
+    ],
+    [
+     "Bates.pdf",
+     5
+    ],
+    [
+     "Bates.pdf",
+     1
+    ],
+    [
+     "Bates.pdf",
+     1
+    ],
+    [
+     "Bates.pdf",
+     5
+    ]
+   ]
+  },
+  {
+   "id": "q13",
+   "answerable": false,
+   "rank": null,
+   "rank_lenient": null,
+   "failure": "n/a",
+   "pages": [
+    [
+     "Bates.pdf",
+     20
+    ],
+    [
+     "Bates.pdf",
+     18
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     3
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     3
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     19
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     5
+    ],
+    [
+     "Bates.pdf",
+     10
+    ],
+    [
+     "Bates.pdf",
+     19
+    ],
+    [
+     "Bates.pdf",
+     20
+    ],
+    [
+     "Bates.pdf",
+     16
+    ]
+   ]
+  },
+  {
+   "id": "q14",
+   "answerable": false,
+   "rank": null,
+   "rank_lenient": null,
+   "failure": "n/a",
+   "pages": [
+    [
+     "Bates.pdf",
+     33
+    ],
+    [
+     "Bates.pdf",
+     9
+    ],
+    [
+     "Bates.pdf",
+     15
+    ],
+    [
+     "Bates.pdf",
+     1
+    ],
+    [
+     "Bates.pdf",
+     42
+    ],
+    [
+     "Bates.pdf",
+     9
+    ],
+    [
+     "2017_Benavoli_Time_for_a_Change-a_Tutorial_for_Comparing_Multiple_Classifiers.pdf",
+     32
+    ],
+    [
+     "Bates.pdf",
+     15
+    ],
+    [
+     "Bates.pdf",
+     3
+    ],
+    [
+     "Bates.pdf",
+     3
+    ]
+   ]
+  }
+ ]
+}
