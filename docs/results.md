@@ -193,6 +193,60 @@ What the baseline showed:
 - **Label correction:** the answered run was first saved as `tokens-hybrid-v5`, but its settings show vector retrieval (its metrics are identical to the retrieval-only `tokens-v5` run), because `RETRIEVAL=hybrid` was not set in the terminal that ran it. It was renamed `tokens-v5`. Answers for `tokens-hybrid-v5` do not exist yet.
 - **q6 finding: the Lemma 3 equation is in its own chunk.** With 256-token chunks and no overlap, the equation (214 tokens of LaTeX) cannot sit beside the paragraph "Lemma 3 (Holdout MSE identity). In the setting above" (81 tokens, the previous chunk), so it became a chunk containing only LaTeX (`Bates-p13-c66`). That chunk shares almost no words with the question, so neither vector nor hybrid retrieval puts it in the top 8, while the chunks that name Lemma 3 and the holdout identity do rank (1st, 3rd and 8th with hybrid). The answer model therefore saw the identity's label but not its formula. The character-based chunks of `section-v3` could keep the label and equation together.
 
+## leadin-v6: keep a display equation with its lead-in
+
+**Problem:** with 256-token chunks and no overlap, a display equation can land in a chunk of its own, away from the sentence that names it (the q6 finding above).
+
+**Change:** `_join_lead_ins` in `chunking.py`. A `$$` paragraph is merged with the paragraph before it and the pair is packed as one unit. A pair over 256 tokens is kept whole and accepted as a small cut-off of the equation tail at embedding time (the LLM still sees the whole chunk). A heading, another equation, or a lead-in already over 256 tokens is not merged.
+
+**Index:** 335 chunks (342 before). Chunks that start with an equation fell from 45 to 7. 18 chunks are over 256 tokens, the accepted cut-offs, mostly proofs on Bates pages 27-32.
+
+**Result (vector retrieval, against `tokens-v5`):** no gain. Evidence hit@1 3/10 (was 4), evidence MRR 0.42 (was 0.51), coverage@5 0.55 (unchanged). Page rank improved for q3 (5 to 1) and got worse for q9 (1 to 3); the rest are unchanged. The q6 identity chunk was still not in the top 5. I would not claim the rule helps retrieval; it removes orphan equation chunks and costs 18 over-limit chunks.
+
+## Gold labels and automated scoring
+
+**Why:** hand-marking "faithful y/n" on every answer of every run does not scale, and the marks changed standard between runs (looser for `baseline-v0` to `hybrid-v4`, strict from `tokens-v5`), so they cannot be compared across versions.
+
+**Method:** gold labels written once per question in `eval/gold.jsonl`: claims the answer must make (`must_include`), claims it must not make (`must_not_include`), and `refuse_if_missing` for out-of-corpus questions. Entries are tied to the paper by exact phrases (`gold_phrases`), checked verbatim against the extracted text by `check_gold.py`; the page is only a hint (`page_hint`). 21 phrases were checked and 20 matched exactly; one math fraction was shortened to its prose part. `score_answers.py` checks rule-based claims and refusals in code and sends the rest to a judge model (gpt-6-luna) in one call per answer, cached on a hash of the prompt. Failures plus a random 20% of passes go to a human review queue (`runs/score_review.md`).
+
+**Versions:** v1 (first), v2 (bundled claims split, contradictions fixed), v3 (after reading the q1, q3 and q10 failures next to their answers). v1 and v2 are frozen copies; every change and its reason is in `eval/gold_changelog.md`. The rule: change an entry only for a logical defect, never because an answer fails it.
+
+**First scoring (gold v2, all seven saved runs):** answers passing were 4 or 5 of 14 in every run, so per-run scores did not separate the versions. Reading `leadin-v6` q1, q3 and q10 next to their answers: the answers for q1 and q3 did overstate, and the judge was right or defensible in all three; the problem was in the gold (a required claim that duplicated a forbidden claim in q1 and q3, a bundled claim in q3, and a detail the question did not ask for in q10). That led to v3. The seven runs were not rescored under v3.
+
+## Generator experiments: prompt, model and retrieval
+
+**Question:** with retrieval held at `leadin-v6`, does a stricter generator prompt or a stronger generator model reduce overreach, and does hybrid retrieval change that?
+
+**Setup:** `compare_generators.py` runs a 2x2 of prompt (current, strict; `PROMPT_STRICT` in `query.py`) by generator (gpt-5.4-mini, gpt-6.1-terra) on the same retrieved chunks, scored against gold v3 by the same judge. Predictions and decision rules were written to `eval/predictions/generator_experiments.md` before each run, with a registry of every configuration tried (12 runs over 8 distinct cells) and a freeze on adding more. gpt-6.1-terra rejects `temperature=0`, so it runs at its default temperature and varies between runs.
+
+**Single run per cell (answers passing /14, claim recall, answers with a forbidden claim):**
+
+| Generator | Prompt | Vector | Hybrid |
+|---|---|---|---|
+| gpt-5.4-mini | current | 5, 60%, 5 | 5, 67%, 6 |
+| gpt-5.4-mini | strict | 8, 71%, 1 | 7, 68%, 3 |
+| gpt-6.1-terra | current | 7, 77%, 1 | 6, 75%, 3 |
+| gpt-6.1-terra | strict | 7, 74%, 0 | 10, 83%, 1 |
+
+**Three repeats of terra + strict (the only cell repeated):**
+
+| | Vector | Hybrid |
+|---|---|---|
+| answers passing | 7, 8, 8 | 10, 7, 10 |
+| claim recall | 74%, 77%, 73% | 83%, 73%, 82% |
+| answers with a forbidden claim | 0, 0, 0 | 1, 0, 0 |
+
+**Findings:**
+
+- **Overreach falls with a stricter prompt or a stronger model.** gpt-5.4-mini with the current prompt gives 5 (vector) and 6 (hybrid) answers with a forbidden claim; every other cell gives 3 or fewer, and terra + strict gives 0 in all three vector repeats. This is the best-supported result: it appears under both retrievals.
+- **Hybrid retrieval changes which questions pass, not how many.** By the rule fixed beforehand, the difference is "suggestive only" (medians 8 against 10 passing, ranges 7-8 against 7-10 overlap), so hybrid is not reported as changing the cell. Per question over the three repeats: q6 passes 0/3 in vector and 3/3 in hybrid, q7 passes 2/3 and 0/3 (hybrid pushes the page-14 chunk out of the top 5), q11 0/3 and 2/3, q8 0/3 and 1/3.
+- **The first single hybrid run (10/14) was the favourable end of a wide spread.** One cell varied by 3 answers across repeats, so single-run differences of 1 to 3 answers in the table above are noise.
+- **q8 is a vocabulary problem, not a size problem.** The Benavoli p3 chunk with the Nadeau-Bengio heuristic is 154 tokens and not truncated, but the question's words ("derived", "variance estimator", "ratio of sizes") sit closer to Bates sample-size sections: vector rank 24, BM25 rank 1, hybrid rank 3. Spelling (en-dash against "and") made no difference; shortening the question made it worse (rank 84). The BM25 tokenizer splits the dash correctly and RRF lets a rank-1 keyword hit reach the top 5. Retrieving the chunk did not reliably produce a passing answer (1 of 3 hybrid repeats).
+- **q9 is still unsolved.** It fails in all six repeats. The formula chunk ranks 6th under hybrid and 12th under vector, and the chunk with the assumptions (`v ∼ MVN(0, Σ)`) is beyond rank 30 in both.
+- **Page ranks hid a hybrid success.** An earlier reading of the comparison table took `tokens-hybrid-v5` as a q8 miss; its top 5 did contain the chunk (evidence coverage 1.0). q8's expected page is Benavoli p4 and the text sits on extracted p3. Phrase evidence is the better measure.
+
+**Method notes:** a refusal is detected from "the sources do not contain the answer" wording in the opening sentence; the first rule counted answers beginning "No." as refusals and Markdown bold hid two real ones, both fixed after reading the 56 opening sentences (logged in the prediction file). The show-8-chunks test was not run, because it depended on hybrid showing a clear change.
+
 ## Limitations
 
 - 10 answerable questions, so one rank change moves MRR by about 0.05. Differences between versions are suggestive, not conclusive.
@@ -200,3 +254,5 @@ What the baseline showed:
 - Only two papers, so results may not transfer to other documents.
 - Faithfulness judgements are by one reviewer plus one LLM judge. The strict re-review covered only the 15 answers where they disagreed, so answers that both marked faithful may still contain overreach. The baseline review was done on truncated chunk displays.
 - Latency is measured on one CPU machine, with a warm-up call excluded.
+- The generator experiments use 14 questions, one judge model, and gold labels whose wording I drafted from the papers and then corrected after reading failures (v1 to v3); the gold was checked by exact phrase but not independently reviewed. Eight cells were compared, so a best cell appears by chance fairly often; only terra + strict was repeated. gpt-6.1-terra runs at its default temperature, so its runs vary.
+- q9's assumptions claim is out of reach for both retrievers, so no cell can fully pass q9.

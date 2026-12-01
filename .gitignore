@@ -1,6 +1,10 @@
 .venv/
 chroma_db/
 out/
-data/
+data/*
+!data/docs/
+data/docs/*
+!data/docs/Research Paper/
 .env
 __pycache__/
+docs/pilot_review.md

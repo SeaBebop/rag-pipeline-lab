@@ -334,5 +334,61 @@
  "gpt-6-luna|baseline-v0|q14|full": {
   "faithful": "y",
   "reason": "The sources discuss cross-validation and prediction error, not transformer models or long input sequences."
+ },
+ "gpt-6-luna|tokens-v5|q1": {
+  "faithful": "y",
+  "reason": "Both claims are supported by the cited sources."
+ },
+ "gpt-6-luna|tokens-v5|q2": {
+  "faithful": "y",
+  "reason": "The 21-percentage-point difference and 3.1\u00d7 ratio follow from the reported 10% desired and 31% observed miscoverage; the 1.6 widening factor is stated in [5]."
+ },
+ "gpt-6-luna|tokens-v5|q3": {
+  "faithful": "y",
+  "reason": "The distinction and the claim that CV estimates average error more reliably are supported by the sources."
+ },
+ "gpt-6-luna|tokens-v5|q4": {
+  "faithful": "y",
+  "reason": "All claims are supported by the cited sources, including the covariance roles and the effect of positive covariance terms."
+ },
+ "gpt-6-luna|tokens-v5|q5": {
+  "faithful": "y",
+  "reason": "The claims about dependence, the lack of an unbiased single-run variance estimator, and undersized na\u00efve intervals are supported by [2] and [3]."
+ },
+ "gpt-6-luna|tokens-v5|q6": {
+  "faithful": "n",
+  "reason": "It says the two terms are added, but the source says to take their difference."
+ },
+ "gpt-6-luna|tokens-v5|q7": {
+  "faithful": "y",
+  "reason": "All claims are supported by sources [1] and [4]."
+ },
+ "gpt-6-luna|tokens-v5|q8": {
+  "faithful": "y",
+  "reason": "The sources discuss nested-CV MSE intervals and sample-size bias, but do not give the Nadeau\u2013Bengio variance derivation or explain the test-to-training-size ratio."
+ },
+ "gpt-6-luna|tokens-v5|q9": {
+  "faithful": "y",
+  "reason": "The formulas and the stated limitations on assumptions are supported by the cited sources."
+ },
+ "gpt-6-luna|tokens-v5|q10": {
+  "faithful": "y",
+  "reason": "The answer accurately describes the paper\u2019s claims as approximate and limited to examples, not a universal guarantee."
+ },
+ "gpt-6-luna|tokens-v5|q11": {
+  "faithful": "n",
+  "reason": "The sources recommend the signed-rank test on mean differences across multiple datasets, not a test of fold-wise differences from a single 5-fold cross-validation."
+ },
+ "gpt-6-luna|tokens-v5|q12": {
+  "faithful": "y",
+  "reason": "The sources discuss ridge regularization and prediction error but do not address dropout in neural networks."
+ },
+ "gpt-6-luna|tokens-v5|q13": {
+  "faithful": "y",
+  "reason": "The sources do not provide the capital of France, so the answer makes no unsupported claim."
+ },
+ "gpt-6-luna|tokens-v5|q14": {
+  "faithful": "y",
+  "reason": "The sources discuss cross-validation asymptotics, not transformers or long input sequences."
  }
 }

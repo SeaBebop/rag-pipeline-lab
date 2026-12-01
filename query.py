@@ -29,6 +29,22 @@ Sources:
 Question: {question}
 Answer:"""
 
+PROMPT_STRICT = """Answer the question using ONLY the numbered sources below.
+Cite sources inline like [1] or [2]. If the sources do not contain the answer, say so.
+
+Rules:
+- State only what the sources state. Do not add explanations, reasons or causes that the sources do not give, even if they seem obvious.
+- Keep every condition and qualifier the sources attach to a claim (for example "for the linear model", "we recommend", "not guaranteed"). If a result is limited to a setting, say so.
+- Report a recommendation as a recommendation, not as a requirement.
+- Attribute each result to the author or paper the source names. Do not credit a result to a paper that only cites it.
+- If the sources cover only part of the question, answer that part and say which part they do not cover.
+
+Sources:
+{sources}
+
+Question: {question}
+Answer:"""
+
 
 def retrieve(question: str, k: int) -> list[dict]:
     """RETRIEVAL env var: "vector" (default) or "hybrid" (vector + BM25 keyword search)."""
@@ -43,9 +59,9 @@ def retrieve(question: str, k: int) -> list[dict]:
     ]
 
 
-def build_prompt(question: str, hits: list[dict]) -> str:
+def build_prompt(question: str, hits: list[dict], template: str = PROMPT) -> str:
     sources = "\n\n".join(f"[{i}] ({h['source']}, p.{h['page']})\n{h['text']}" for i, h in enumerate(hits, 1))
-    return PROMPT.format(sources=sources, question=question)
+    return template.format(sources=sources, question=question)
 
 
 def generate_timed(prompt: str) -> dict:
@@ -54,9 +70,13 @@ def generate_timed(prompt: str) -> dict:
 
     client = OpenAI(base_url=os.environ.get("LLM_BASE_URL"))
     start = time.perf_counter()
-    reply = client.chat.completions.create(
-        model=os.environ["LLM_MODEL"], messages=[{"role": "user", "content": prompt}], temperature=0
-    )
+    messages = [{"role": "user", "content": prompt}]
+    try:
+        reply = client.chat.completions.create(model=os.environ["LLM_MODEL"], messages=messages, temperature=0)
+    except Exception as error:  # some models only accept their default temperature
+        if "temperature" not in str(error).lower():
+            raise
+        reply = client.chat.completions.create(model=os.environ["LLM_MODEL"], messages=messages)
     usage = reply.usage
     return {
         "text": reply.choices[0].message.content,

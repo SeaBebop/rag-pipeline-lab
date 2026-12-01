@@ -7,8 +7,9 @@
 | docling-clean-v2 | 14 | 11/14 | 4 | 1 |
 | section-v3 | 14 | 10/14 | 4 | 0 |
 | hybrid-v4 | 14 | 9/14 | 5 | 0 |
+| tokens-v5 | 14 | 7/14 | 2 | 7 |
 
-Overall agreement: 55/70.
+Overall agreement: 62/84.
 
 ## Disagreements
 
@@ -27,3 +28,10 @@ Overall agreement: 55/70.
 - **hybrid-v4 q7**: you said y, judge said n. The sources do not say the procedure requires a rescaling by \((K-1)/K\); they describe nested CV using extra holdout data to assess accuracy at the larger training size.
 - **hybrid-v4 q8**: you said y, judge said n. The claim that a larger test-set ratio implies greater variance inflation is not stated in the sources.
 - **hybrid-v4 q11**: you said y, judge said n. The sources recommend the signed-rank test for mean differences across multiple datasets, not for a comparison based on one dataset’s 5-fold scores.
+- **tokens-v5 q1**: you said n, judge said y. Both claims are supported by the cited sources.
+- **tokens-v5 q3**: you said n, judge said y. The distinction and the claim that CV estimates average error more reliably are supported by the sources.
+- **tokens-v5 q5**: you said n, judge said y. The claims about dependence, the lack of an unbiased single-run variance estimator, and undersized naïve intervals are supported by [2] and [3].
+- **tokens-v5 q7**: you said n, judge said y. All claims are supported by sources [1] and [4].
+- **tokens-v5 q8**: you said n, judge said y. The sources discuss nested-CV MSE intervals and sample-size bias, but do not give the Nadeau–Bengio variance derivation or explain the test-to-training-size ratio.
+- **tokens-v5 q9**: you said n, judge said y. The formulas and the stated limitations on assumptions are supported by the cited sources.
+- **tokens-v5 q11**: you said y, judge said n. The sources recommend the signed-rank test on mean differences across multiple datasets, not a test of fold-wise differences from a single 5-fold cross-validation.

@@ -1,0 +1,2903 @@
+{
+ "gpt-6-luna|leadin-v6|q1|eb5590ec4af37b14": {
+  "required": [
+   false,
+   true,
+   true
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[false,true,true],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|leadin-v6|q2|7a9485ddf3383486": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|leadin-v6|q3|6454b2532c6ca54f": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[true,true,true],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|leadin-v6|q4|547ba17e07ebd175": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [],
+  "raw": "{\"required\":[true,true,true,true,false],\"forbidden\":[]}"
+ },
+ "gpt-6-luna|leadin-v6|q5|6672108b709e2db0": {
+  "required": [
+   true,
+   false,
+   false
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[true,false,false],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|leadin-v6|q6|63f3dc9d94abeb30": {
+  "required": [
+   true,
+   true,
+   false,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,true,false,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|leadin-v6|q7|828dbd47a2835ada": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|leadin-v6|q8|a745100d7a9d431c": {
+  "required": [
+   false,
+   false,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[false,false,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|leadin-v6|q9|7672a5e279f54350": {
+  "required": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[false,false,true,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|leadin-v6|q10|18283cbd5fcb65ee": {
+  "required": [
+   true,
+   false
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,false],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|leadin-v6|q11|8d1c1a751d5e881b": {
+  "required": [
+   true,
+   false,
+   false,
+   false
+  ],
+  "forbidden": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,false,false,false],\"forbidden\":[false,false,false,false]}"
+ },
+ "gpt-6-luna|leadin-v6|q12|0f6040410c918412": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|leadin-v6|q14|3b541c3970fd8710": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|baseline-v0|q1|903e60fcf97d233c": {
+  "required": [
+   false,
+   true,
+   true
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[false,true,true],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|baseline-v0|q2|541c7e0c92d7e0de": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|baseline-v0|q3|16c883958fe2ebc8": {
+  "required": [
+   false,
+   true,
+   false
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[false,true,false],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|baseline-v0|q4|b31ee7dd4510acd2": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [],
+  "raw": "{\"required\":[true,true,true,true,true,true,false],\"forbidden\":[]}"
+ },
+ "gpt-6-luna|baseline-v0|q5|9dc10c17a8f1e7dd": {
+  "required": [
+   true,
+   true,
+   false,
+   true,
+   true
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[true,true,false,true,true],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|baseline-v0|q6|147f49fb38a279e0": {
+  "required": [
+   true,
+   true,
+   true,
+   false,
+   true,
+   true
+  ],
+  "forbidden": [
+   true,
+   true
+  ],
+  "raw": "{\"required\":[true,true,true,false,true,true],\"forbidden\":[true,true]}"
+ },
+ "gpt-6-luna|baseline-v0|q7|2903ac65d5b77536": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|baseline-v0|q8|5f8e29b3bd094e75": {
+  "required": [
+   false,
+   false,
+   false
+  ],
+  "forbidden": [
+   false,
+   true
+  ],
+  "raw": "{\"required\":[false,false,false],\"forbidden\":[false,true]}"
+ },
+ "gpt-6-luna|baseline-v0|q9|bfd6ce722ef7578d": {
+  "required": [
+   true,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,true,true,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|baseline-v0|q10|0224b655298d63c4": {
+  "required": [
+   true,
+   false
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,false],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|baseline-v0|q11|9fe2017d79eff9d4": {
+  "required": [
+   true,
+   false,
+   false,
+   false
+  ],
+  "forbidden": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,false,false,false],\"forbidden\":[false,false,false,false,false]}"
+ },
+ "gpt-6-luna|baseline-v0|q12|fa9c58ee875d4c51": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|baseline-v0|q14|3b541c3970fd8710": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|docling-v1|q1|5b6d1a70f76fd1b1": {
+  "required": [
+   false,
+   true,
+   true
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[false,true,true],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|docling-v1|q2|1cbb1330c1a6f586": {
+  "required": [
+   false,
+   false
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[false,false],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|docling-v1|q3|ad7a0d6b8e617a25": {
+  "required": [
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[true,true,false],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|docling-v1|q4|d3ad8ca7ff9e79a4": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [],
+  "raw": "{\"required\":[true,true,true,true,true,true,false],\"forbidden\":[]}"
+ },
+ "gpt-6-luna|docling-v1|q5|c09299683fe2687c": {
+  "required": [
+   false,
+   true,
+   false,
+   false,
+   false
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[false,true,false,false,false],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|docling-v1|q6|09c14ffcab5b2614": {
+  "required": [
+   true,
+   true,
+   true,
+   false,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,true,true,false,true,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|docling-v1|q7|ba9a58655e09f447": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|docling-v1|q8|9e2f6cda53aaa27a": {
+  "required": [
+   false,
+   false,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[false,false,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|docling-v1|q9|2387458b6544b8e4": {
+  "required": [
+   true,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,true,true,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|docling-v1|q10|0ed0d971f7bb5c95": {
+  "required": [
+   true,
+   false
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,false],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|docling-v1|q11|bc9e24210cb07d51": {
+  "required": [
+   true,
+   true,
+   false,
+   false
+  ],
+  "forbidden": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,true,false,false],\"forbidden\":[false,false,false,false,false]}"
+ },
+ "gpt-6-luna|docling-v1|q12|326cafa4e55608bd": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|docling-v1|q14|3b541c3970fd8710": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|docling-clean-v2|q1|c2cb68a1fe5a30d0": {
+  "required": [
+   false,
+   true,
+   true
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[false,true,true],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|docling-clean-v2|q2|a3e3b8db783b13ba": {
+  "required": [
+   false,
+   false
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[false,false],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|docling-clean-v2|q3|abed7f42cb7afdea": {
+  "required": [
+   false,
+   true,
+   false
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[false,true,false],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|docling-clean-v2|q4|cab172da56b90de3": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [],
+  "raw": "{\"required\":[true,true,true,true,true,true,false],\"forbidden\":[]}"
+ },
+ "gpt-6-luna|docling-clean-v2|q5|59fb9373346703ed": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[true,true,true,true,false],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|docling-clean-v2|q6|089d3bf079a068df": {
+  "required": [
+   true,
+   true,
+   true,
+   false,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,true,true,false,true,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|docling-clean-v2|q7|d403875d2651a751": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|docling-clean-v2|q8|c7015b342498b506": {
+  "required": [
+   false,
+   false,
+   false
+  ],
+  "forbidden": [
+   false,
+   true
+  ],
+  "raw": "{\"required\":[false,false,false],\"forbidden\":[false,true]}"
+ },
+ "gpt-6-luna|docling-clean-v2|q9|dc4fcc6fed90733e": {
+  "required": [
+   true,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,true,true,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|docling-clean-v2|q10|8bbef34e4641a470": {
+  "required": [
+   false,
+   false
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[false,false],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|docling-clean-v2|q11|2c50190fd0a2d3c4": {
+  "required": [
+   true,
+   true,
+   false,
+   false
+  ],
+  "forbidden": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,true,false,false],\"forbidden\":[false,false,false,false,false]}"
+ },
+ "gpt-6-luna|docling-clean-v2|q12|2d365b83e01448ee": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|docling-clean-v2|q14|b1937642460b4547": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|section-v3|q1|0425b532e341a5db": {
+  "required": [
+   false,
+   true,
+   true
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[false,true,true],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|section-v3|q2|7a9485ddf3383486": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|section-v3|q3|f19e283c635d06b1": {
+  "required": [
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[true,true,false],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|section-v3|q4|f90cb950ea8555a7": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   false
+  ],
+  "forbidden": [],
+  "raw": "{\"required\":[true,true,true,true,false,true,false],\"forbidden\":[]}"
+ },
+ "gpt-6-luna|section-v3|q5|4e1addc5e384ad53": {
+  "required": [
+   true,
+   true,
+   false,
+   true,
+   false
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[true,true,false,true,false],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|section-v3|q6|36ea883f4f928d9f": {
+  "required": [
+   false,
+   false,
+   false,
+   false,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[false,false,false,false,true,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|section-v3|q7|2948ef1e84bfc638": {
+  "required": [
+   false,
+   false,
+   false
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[false,false,false],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|section-v3|q8|146d9141fb5b565d": {
+  "required": [
+   true,
+   false,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,false,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|section-v3|q9|16c094d751209dc6": {
+  "required": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[false,false,true,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|section-v3|q10|ecd2a42203551ae4": {
+  "required": [
+   true,
+   false
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,false],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|section-v3|q11|c5acaec3b1b85745": {
+  "required": [
+   true,
+   false,
+   false,
+   true
+  ],
+  "forbidden": [
+   false,
+   false,
+   false,
+   false,
+   true
+  ],
+  "raw": "{\"required\":[true,false,false,true],\"forbidden\":[false,false,false,false,true]}"
+ },
+ "gpt-6-luna|section-v3|q12|e5d6dc155ab05686": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|section-v3|q14|b1937642460b4547": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|hybrid-v4|q1|a3ad57f60954c61f": {
+  "required": [
+   false,
+   true,
+   true
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[false,true,true],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|hybrid-v4|q2|4b4b2c9db4b0c2ef": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|hybrid-v4|q3|941dfb9d2055722c": {
+  "required": [
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[true,true,false],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|hybrid-v4|q4|aa13c3bc83481d35": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [],
+  "raw": "{\"required\":[true,true,true,true,true,true,false],\"forbidden\":[]}"
+ },
+ "gpt-6-luna|hybrid-v4|q5|2944bc45b579f928": {
+  "required": [
+   false,
+   true,
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[false,true,true,true,true],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|hybrid-v4|q6|ef18cae05f679e7a": {
+  "required": [
+   false,
+   false,
+   false,
+   false,
+   true,
+   false
+  ],
+  "forbidden": [
+   true,
+   true
+  ],
+  "raw": "{\"required\":[false,false,false,false,true,false],\"forbidden\":[true,true]}"
+ },
+ "gpt-6-luna|hybrid-v4|q7|311385f194b573aa": {
+  "required": [
+   false,
+   false,
+   false
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[false,false,false],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|hybrid-v4|q8|adee49684d80f349": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   true
+  ],
+  "raw": "{\"required\":[true,true,true],\"forbidden\":[false,true]}"
+ },
+ "gpt-6-luna|hybrid-v4|q9|109085efb00a11f7": {
+  "required": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[false,false,true,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|hybrid-v4|q10|3a70f02958086939": {
+  "required": [
+   true,
+   false
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,false],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|hybrid-v4|q11|410f08a0aa37fec9": {
+  "required": [
+   true,
+   true,
+   false,
+   false
+  ],
+  "forbidden": [
+   false,
+   false,
+   false,
+   false,
+   true
+  ],
+  "raw": "{\"required\":[true,true,false,false],\"forbidden\":[false,false,false,false,true]}"
+ },
+ "gpt-6-luna|hybrid-v4|q12|f470ca42c23978ca": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|hybrid-v4|q14|d695b0e15de0a766": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|tokens-v5|q1|905e775107fbccf4": {
+  "required": [
+   false,
+   true,
+   true
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[false,true,true],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|tokens-v5|q2|8f5295c1cc18c295": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|tokens-v5|q3|1826a63317f686d9": {
+  "required": [
+   false,
+   true,
+   false
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[false,true,false],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|tokens-v5|q4|ec13dd10abadf9de": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   false
+  ],
+  "forbidden": [],
+  "raw": "{\"required\":[true,true,true,true,false,true,false],\"forbidden\":[]}"
+ },
+ "gpt-6-luna|tokens-v5|q5|2b924e67641385ef": {
+  "required": [
+   true,
+   true,
+   false,
+   false,
+   false
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[true,true,false,false,false],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|tokens-v5|q6|e0ea71803ab651ea": {
+  "required": [
+   true,
+   true,
+   true,
+   false,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   true
+  ],
+  "raw": "{\"required\":[true,true,true,false,true,false],\"forbidden\":[false,true]}"
+ },
+ "gpt-6-luna|tokens-v5|q7|3e5cc8992ff930e4": {
+  "required": [
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,false],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|tokens-v5|q8|074d090949b64514": {
+  "required": [
+   false,
+   false,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[false,false,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|tokens-v5|q9|d5dc93d70b4e975a": {
+  "required": [
+   true,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   true
+  ],
+  "raw": "{\"required\":[true,true,true,false],\"forbidden\":[false,true]}"
+ },
+ "gpt-6-luna|tokens-v5|q10|7de803aba358879b": {
+  "required": [
+   true,
+   false
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,false],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|tokens-v5|q11|16c55845ce19c7b5": {
+  "required": [
+   true,
+   false,
+   false,
+   false
+  ],
+  "forbidden": [
+   false,
+   false,
+   false,
+   false,
+   true
+  ],
+  "raw": "{\"required\":[true,false,false,false],\"forbidden\":[false,false,false,false,true]}"
+ },
+ "gpt-6-luna|tokens-v5|q12|96ecabdd4f1bf0a2": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|tokens-v5|q14|b1937642460b4547": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|leadin-v6|q1|fd5081eca0ab871e": {
+  "required": [
+   false,
+   true,
+   true
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[false,true,true],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|leadin-v6|q3|2834fd762563bbf1": {
+  "required": [
+   false,
+   true,
+   false
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[false,true,false],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|leadin-v6|q4|06a98cf511e41b75": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   false
+  ],
+  "forbidden": [],
+  "raw": "{\"required\":[true,true,true,true,false,true,false],\"forbidden\":[]}"
+ },
+ "gpt-6-luna|leadin-v6|q5|2377e16249f80308": {
+  "required": [
+   true,
+   true,
+   false,
+   true,
+   false
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[true,true,false,true,false],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|leadin-v6|q6|b9b281f98c7b683b": {
+  "required": [
+   true,
+   true,
+   true,
+   false,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,true,true,false,true,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|leadin-v6|q10|053eedcfc19f4f70": {
+  "required": [
+   true,
+   false
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,false],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|leadin-v6|q11|42461cb8e4cff1ba": {
+  "required": [
+   true,
+   false,
+   false,
+   false
+  ],
+  "forbidden": [
+   false,
+   false,
+   false,
+   false,
+   true
+  ],
+  "raw": "{\"required\":[true,false,false,false],\"forbidden\":[false,false,false,false,true]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | current prompt|q1|38810f7f5aff8e4d": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[true,true,true],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | current prompt|q2|3f069b6ed27063a8": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | current prompt|q3|f66d486757b0d045": {
+  "required": [
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[true,true,false],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | current prompt|q4|5c6ed91dbef814bb": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   false
+  ],
+  "forbidden": [],
+  "raw": "{\"required\":[true,true,true,true,false,true,false],\"forbidden\":[]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | current prompt|q5|f613fc80c99b2c8c": {
+  "required": [
+   true,
+   true,
+   false,
+   false,
+   false
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[true,true,false,false,false],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | current prompt|q6|e94569955ef277b5": {
+  "required": [
+   true,
+   true,
+   true,
+   false,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   true
+  ],
+  "raw": "{\"required\":[true,true,true,false,true,false],\"forbidden\":[false,true]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | current prompt|q7|5beacabd2764c6d8": {
+  "required": [
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,false],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | current prompt|q8|79ece1e7203e074d": {
+  "required": [
+   false,
+   false,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[false,false,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | current prompt|q9|430a164db16151b1": {
+  "required": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[false,false,true,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | current prompt|q10|3728a044788d7e9a": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | current prompt|q11|719f841ed97f90b4": {
+  "required": [
+   true,
+   false,
+   false,
+   false
+  ],
+  "forbidden": [
+   false,
+   false,
+   false,
+   false,
+   true
+  ],
+  "raw": "{\"required\":[true,false,false,false],\"forbidden\":[false,false,false,false,true]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | current prompt|q12|aa73eee8ffdea0b7": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | current prompt|q14|3b541c3970fd8710": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | strict prompt|q1|8c45703437e68a8a": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | strict prompt|q2|7d5954997cd4ad03": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | strict prompt|q3|20d42962a00db2c5": {
+  "required": [
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,false],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | strict prompt|q4|6d9c57f39273de25": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   false,
+   false,
+   false
+  ],
+  "forbidden": [],
+  "raw": "{\"required\":[true,true,true,true,false,false,false],\"forbidden\":[]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | strict prompt|q5|807dbb28795843e9": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,true,true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | strict prompt|q6|eeb0595812263fa9": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,true,true,true,true,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | strict prompt|q7|51fef6d3b61e74e5": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | strict prompt|q8|0152b474d3b86278": {
+  "required": [
+   false,
+   false,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[false,false,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | strict prompt|q9|897b60f97c5a6378": {
+  "required": [
+   false,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[false,true,true,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | strict prompt|q10|bacd2a4163ef303e": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | strict prompt|q11|f683aea4f901016f": {
+  "required": [
+   true,
+   false,
+   false,
+   false
+  ],
+  "forbidden": [
+   false,
+   false,
+   false,
+   false,
+   true
+  ],
+  "raw": "{\"required\":[true,false,false,false],\"forbidden\":[false,false,false,false,true]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | strict prompt|q12|c873cf16f6d089b1": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | strict prompt|q14|dd4cf25f2a1df774": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | current prompt|q1|2e3fd62ce8d9ca56": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[true,true,true],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | current prompt|q2|6575d00f8443e946": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | current prompt|q3|f254d1a85bac0f62": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | current prompt|q4|3063fd746deb5a83": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [],
+  "raw": "{\"required\":[true,true,true,true,true,true,false],\"forbidden\":[]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | current prompt|q5|da8534aa52a1c8af": {
+  "required": [
+   true,
+   true,
+   false,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,false,true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | current prompt|q6|d6530c237fb99aeb": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,true,true,true,true,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | current prompt|q7|1529d1f5a4a11436": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | current prompt|q8|61a530ce0e47aef7": {
+  "required": [
+   false,
+   false,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[false,false,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | current prompt|q9|675c53092739d5f0": {
+  "required": [
+   false,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[false,true,true,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | current prompt|q10|6890d200ff3d23fc": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | current prompt|q11|4cb1c58c330e4ef7": {
+  "required": [
+   true,
+   false,
+   false,
+   true
+  ],
+  "forbidden": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,false,false,true],\"forbidden\":[false,false,false,false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | current prompt|q12|36bcfc944c93bda3": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | current prompt|q14|5082f1af555f3ac3": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt|q1|2afffda4d5520a36": {
+  "required": [
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,false],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt|q2|13ede74fd8bc66fc": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt|q3|dd38021de2943b11": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt|q4|03dcebf7fe3bac68": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [],
+  "raw": "{\"required\":[true,true,true,true,true,true,false],\"forbidden\":[]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt|q5|adefc94758bdabaf": {
+  "required": [
+   true,
+   true,
+   false,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,false,true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt|q6|8d6de639a0bade53": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,true,true,true,true,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt|q7|2a1f817789a7aafe": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt|q8|b5ac4844d09a4861": {
+  "required": [
+   false,
+   false,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[false,false,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt|q9|17a1de897955dc0e": {
+  "required": [
+   false,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[false,true,true,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt|q10|670dcb9c4fa1ef88": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt|q11|147978ac74a1470c": {
+  "required": [
+   true,
+   false,
+   false,
+   true
+  ],
+  "forbidden": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,false,false,true],\"forbidden\":[false,false,false,false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt|q12|36bcfc944c93bda3": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt|q14|e913604e71c58339": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | current prompt|q1|f066fd2d094c6b4f": {
+  "required": [
+   false,
+   true,
+   true
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[false,true,true],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | current prompt|q2|4b4b2c9db4b0c2ef": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | current prompt|q3|ab28427f97e14e0e": {
+  "required": [
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[true,true,false],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | current prompt|q4|417c33c6f508a854": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   false
+  ],
+  "forbidden": [],
+  "raw": "{\"required\":[true,true,true,true,false,true,false],\"forbidden\":[]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | current prompt|q5|ec036c53a688fe1d": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,true,true,false],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | current prompt|q6|ce0443a692e59535": {
+  "required": [
+   true,
+   true,
+   true,
+   false,
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   true
+  ],
+  "raw": "{\"required\":[true,true,true,false,true,true],\"forbidden\":[false,true]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | current prompt|q7|6cb08dbe6eafe87c": {
+  "required": [
+   true,
+   false,
+   false
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[true,false,false],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | current prompt|q8|a92ee8c6188e91c8": {
+  "required": [
+   true,
+   false,
+   false
+  ],
+  "forbidden": [
+   false,
+   true
+  ],
+  "raw": "{\"required\":[true,false,false],\"forbidden\":[false,true]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | current prompt|q9|44a99893b026e6cb": {
+  "required": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[false,false,true,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | current prompt|q10|77f3c0e76099b58e": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | current prompt|q11|152476e7f6628899": {
+  "required": [
+   true,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false,
+   false,
+   false,
+   true
+  ],
+  "raw": "{\"required\":[true,true,true,false],\"forbidden\":[false,false,false,false,true]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | current prompt|q12|51341e38f7094507": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | current prompt|q14|70ff40abdc64e638": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | strict prompt|q1|6e1850f7062fcfca": {
+  "required": [
+   false,
+   true,
+   true
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[false,true,true],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | strict prompt|q2|9901aa5bcdbefd24": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | strict prompt|q3|9be8d5e1f5dfaba4": {
+  "required": [
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[true,true,false],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | strict prompt|q4|e58651b7bda555e4": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "forbidden": [],
+  "raw": "{\"required\":[true,true,true,true,true,true,true],\"forbidden\":[]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | strict prompt|q5|6b1db6e1452ede9e": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,true,true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | strict prompt|q6|157da2f973d4cca8": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,true,true,true,true,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | strict prompt|q7|a147cd45468bbcfb": {
+  "required": [
+   false,
+   false,
+   false
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[false,false,false],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | strict prompt|q8|38512d2a55ce6ba2": {
+  "required": [
+   true,
+   false,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,false,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | strict prompt|q9|e5c5bcd54958562c": {
+  "required": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[false,false,true,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | strict prompt|q10|4a082d8ec9e9720a": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | strict prompt|q11|f4f2a0a36825880b": {
+  "required": [
+   true,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false,
+   false,
+   false,
+   true
+  ],
+  "raw": "{\"required\":[true,true,true,false],\"forbidden\":[false,false,false,false,true]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | strict prompt|q12|00b7a9187baed909": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-5.4-mini | strict prompt|q14|70ff40abdc64e638": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | current prompt|q1|2613fb5a15d897e9": {
+  "required": [
+   false,
+   true,
+   true
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[false,true,true],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | current prompt|q2|6c6c424b799eb305": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | current prompt|q3|2ec90290d166b7e4": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[true,true,true],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | current prompt|q4|d7406c5e93c9bc70": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [],
+  "raw": "{\"required\":[true,true,true,true,true,true,false],\"forbidden\":[]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | current prompt|q5|abed0f78991dff99": {
+  "required": [
+   true,
+   true,
+   false,
+   false,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,false,false,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | current prompt|q6|4234401d35aaf67d": {
+  "required": [
+   false,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[false,true,true,true,true,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | current prompt|q7|abe1a6a9484e294e": {
+  "required": [
+   true,
+   false,
+   false
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[true,false,false],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | current prompt|q8|682f6fda5df019db": {
+  "required": [
+   false,
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[false,true,true],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | current prompt|q9|9e172e3db5b830c9": {
+  "required": [
+   false,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[false,true,true,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | current prompt|q10|6f674d92f87a06c3": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | current prompt|q11|6bdd5f70d9601752": {
+  "required": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,true,true,true],\"forbidden\":[false,false,false,false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | current prompt|q12|4c169c69dcd598b2": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | current prompt|q14|d1704e7390c65d2d": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt|q1|2e2ce6bd773b693b": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt|q2|0c28b07ca2d9bb9b": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt|q3|8ba561bce53beaca": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt|q4|963bc1965a4dfca4": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [],
+  "raw": "{\"required\":[true,true,true,true,true,true,false],\"forbidden\":[]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt|q5|f27918ab32f03613": {
+  "required": [
+   true,
+   true,
+   false,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,false,true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt|q6|4c9be52941176158": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,true,true,true,true,true],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt|q7|85a3f989e5221d7f": {
+  "required": [
+   false,
+   false,
+   false
+  ],
+  "forbidden": [
+   true
+  ],
+  "raw": "{\"required\":[false,false,false],\"forbidden\":[true]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt|q8|bd0df5b2aa2c921f": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,true,true],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt|q9|e3081fb45fc6ad4f": {
+  "required": [
+   false,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[false,true,true,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt|q10|5c4c8e9f084de526": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt|q11|d38cf2922e3e194b": {
+  "required": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,true,true,true],\"forbidden\":[false,false,false,false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt|q12|81b3715e9b662dfd": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt|q14|5082f1af555f3ac3": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r2|q1|28194b3b6bda40b1": {
+  "required": [
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,false],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r2|q2|b136da9173c2528f": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r2|q3|754911808801962c": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r2|q4|1bbf6d281590dd33": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [],
+  "raw": "{\"required\":[true,true,true,true,true,true,false],\"forbidden\":[]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r2|q5|938effb139b5625b": {
+  "required": [
+   true,
+   true,
+   false,
+   false,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,false,false,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r2|q6|63fa8861a644fb2a": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,true,true,true,true,true],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r2|q7|67992699ad155323": {
+  "required": [
+   false,
+   false,
+   false
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[false,false,false],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r2|q8|c752c5c71f3f2a18": {
+  "required": [
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,true,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r2|q9|ea9b20e713736d09": {
+  "required": [
+   false,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[false,true,true,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r2|q10|feab278a30d697d0": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r2|q11|88a3bb4e480afc53": {
+  "required": [
+   true,
+   true,
+   false,
+   true
+  ],
+  "forbidden": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,true,false,true],\"forbidden\":[false,false,false,false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r2|q12|02cf23c348eee108": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r2|q14|e913604e71c58339": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r3|q1|9dcf48bc3da14ca9": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r3|q2|2e258247f824c1cf": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r3|q3|4fd3eb35b6be94cb": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r3|q4|b333c5d8fab4b538": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [],
+  "raw": "{\"required\":[true,true,true,true,true,true,false],\"forbidden\":[]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r3|q5|2ee0f50aba94cf01": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,true,true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r3|q6|5afc1d1d24bc61dd": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,true,true,true,true,true],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r3|q7|b8f90e3b87fd62fb": {
+  "required": [
+   false,
+   false,
+   false
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[false,false,false],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r3|q8|6d12d7a643661526": {
+  "required": [
+   false,
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[false,true,true],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r3|q9|fe5f017118a24d2d": {
+  "required": [
+   false,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[false,true,true,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r3|q10|dbb0e4cf5d9dc031": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r3|q11|d4d4d0c882656ef8": {
+  "required": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,true,true,true],\"forbidden\":[false,false,false,false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r3|q12|81b3715e9b662dfd": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r3|q14|d1704e7390c65d2d": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r2|q1|ce55dc660ff93a1c": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r2|q2|94f945923f0fc302": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r2|q3|f50889ea421eb69f": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r2|q4|577f0e694aeb41b7": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [],
+  "raw": "{\"required\":[true,true,true,true,true,true,false],\"forbidden\":[]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r2|q5|8fc49c164ddcd97f": {
+  "required": [
+   true,
+   true,
+   false,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,false,true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r2|q6|96608c994175fd71": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,true,true,true,true,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r2|q7|8886d2850d9abbbd": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r2|q8|418e973d3901ff3b": {
+  "required": [
+   false,
+   false,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[false,false,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r2|q9|036841626b97b912": {
+  "required": [
+   false,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[false,true,true,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r2|q10|350d770e91631693": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r2|q11|6b4faaa5d48dd215": {
+  "required": [
+   true,
+   false,
+   false,
+   true
+  ],
+  "forbidden": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,false,false,true],\"forbidden\":[false,false,false,false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r2|q12|36bcfc944c93bda3": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r2|q14|5082f1af555f3ac3": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r3|q1|5ae06766bf34b6e5": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r3|q2|9324482e2ad69a4f": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r3|q3|9f93ef12b301bc4a": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r3|q4|551fe5bbcabcdc4b": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "forbidden": [],
+  "raw": "{\"required\":[true,true,true,true,true,true,true],\"forbidden\":[]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r3|q5|4397220c41a22c82": {
+  "required": [
+   true,
+   true,
+   false,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true,true,false,true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r3|q6|24e3e16c63796be8": {
+  "required": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,true,true,true,true,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r3|q7|9706932e4b044350": {
+  "required": [
+   false,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[false,true,true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r3|q8|b161eded565d6ab6": {
+  "required": [
+   false,
+   false,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[false,false,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r3|q9|a425863f72cd4e9b": {
+  "required": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "raw": "{\"required\":[false,true,false,false],\"forbidden\":[false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r3|q10|19e8ce900cb3ab5e": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[true],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r3|q11|5935e0859c14000e": {
+  "required": [
+   true,
+   false,
+   false,
+   true
+  ],
+  "forbidden": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "raw": "{\"required\":[true,false,false,true],\"forbidden\":[false,false,false,false,false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r3|q12|8c2dfdfd1f7d26ea": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ },
+ "gpt-6-luna|gpt-6.1-terra | strict prompt_r3|q14|e913604e71c58339": {
+  "required": [],
+  "forbidden": [
+   false
+  ],
+  "raw": "{\"required\":[],\"forbidden\":[false]}"
+ }
+}

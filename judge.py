@@ -11,6 +11,7 @@ import argparse
 import json
 import os
 import re
+import sys
 from pathlib import Path
 
 RUNS_DIR = Path("runs")
@@ -23,6 +24,7 @@ REPORTS = [
     ("section-v3", "eval_2026-11-29_191008.md"),
     ("hybrid-v4", "eval_2026-11-29_194722.md"),
     ("tokens-v5", "eval_2026-11-30_174842.md"),
+    ("leadin-v6", "eval_2026-11-30_185717.md"),
 ]
 REVIEW = re.compile(r"My review: faithful \(y/n\):\s*([yn])?", re.IGNORECASE)
 CHUNK = re.compile(r"\*\*\[(\d+)\] (.+?) p\.(\d+) \(distance [\d.]+\)\*\*\n\n````text\n(.*?)\n````", re.DOTALL)
@@ -113,6 +115,7 @@ def parse_verdict(raw: str) -> dict:
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")  # chunks contain math symbols the Windows console codepage rejects
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
@@ -149,15 +152,16 @@ def main():
                 CACHE.write_text(json.dumps(cache, indent=1), encoding="utf-8")
 
     lines = [f"# LLM judge vs hand review (judge: {model})", ""]
-    lines += ["| run | answers | agree | judge says unfaithful | hand says unfaithful |", "|---|---|---|---|---|"]
+    lines += ["| run | answers judged | judge says unfaithful | hand-reviewed | agree | hand says unfaithful |", "|---|---|---|---|---|---|"]
     disagreements, agree_all, n_all = [], 0, 0
     for name, items in parsed.items():
-        verdicts = [(i, cache[cache_key(model, name, i)]) for i in items if i["hand"]]
+        judged = [(i, cache[cache_key(model, name, i)]) for i in items]
+        verdicts = [(i, v) for i, v in judged if i["hand"]]
         agree = sum(i["hand"] == v["faithful"] for i, v in verdicts)
         agree_all, n_all = agree_all + agree, n_all + len(verdicts)
         lines.append(
-            f"| {name} | {len(verdicts)} | {agree}/{len(verdicts)} | {sum(v['faithful'] == 'n' for _, v in verdicts)} "
-            f"| {sum(i['hand'] == 'n' for i, _ in verdicts)} |"
+            f"| {name} | {len(judged)} | {sum(v['faithful'] == 'n' for _, v in judged)} | {len(verdicts)} "
+            f"| {agree}/{len(verdicts)} | {sum(i['hand'] == 'n' for i, _ in verdicts)} |"
         )
         disagreements += [(name, i, v) for i, v in verdicts if i["hand"] != v["faithful"]]
     lines += ["", f"Overall agreement: {agree_all}/{n_all}.", "", "## Disagreements", ""]

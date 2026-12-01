@@ -1,0 +1,378 @@
+{
+ "gpt-5.4-mini | current prompt": {
+  "q1": {
+   "answer": "The two main problems are:\n\n1. **The cross-validation estimate targets the wrong quantity**: it estimates the average prediction error over models fit on other unseen training sets, not the prediction error of the final model fit to the data at hand [1][2].  \n2. **Standard CV confidence intervals can be too narrow and have poor coverage**: the usual variance estimate assumes fold errors are independent, but they are dependent because each data point is used for both training and testing, so the true variance is larger than the na\u00efve estimate [1][5].",
+   "pass": false,
+   "reasons": [
+    "forbidden: States that cross-validation estimates average error rather than the error of the fitted model in general, without limiting the proof to the linear model fit by ordinary least squares"
+   ]
+  },
+  "q2": {
+   "answer": "In the sparse logistic regression example, the desired miscoverage rate was 10%, but the observed miscoverage was 31%, which is 21 percentage points higher, or about 3.1 times the desired rate. The intervals needed to widen by a factor of about 1.6 to achieve the desired coverage [5].",
+   "pass": true,
+   "reasons": []
+  },
+  "q3": {
+   "answer": "The sources say that \\(\\mathrm{Err}_{XY}\\) is the prediction error of the model fit to the observed training data, while \\(\\mathrm{Err}\\) is the average prediction error over many hypothetical training datasets drawn from the same population [4][5]. Cross-validation does **not** reliably estimate \\(\\mathrm{Err}_{XY}\\); instead, it estimates the average prediction error across training sets, i.e. \\(\\mathrm{Err}\\), more reliably [3][4][5].",
+   "pass": false,
+   "reasons": [
+    "missing: Cross-validation estimates Err with lower MSE than it estimates ErrXY",
+    "forbidden: States that CV estimates Err more reliably than ErrXY as a general fact, without saying this is proved for the linear model (ordinary least squares)"
+   ]
+  },
+  "q4": {
+   "answer": "The standard variance estimate underestimates the true variance because it treats the cross-validation errors as if they were independent, but they are not: each data point is used in both training and testing, which induces dependence among the errors [3].  \n\nIn the covariance structure, the errors are summarized by three quantities:  \n- \\(a_1 = \\mathrm{var}(e_i)\\), the variance of an individual CV error,  \n- \\(a_2 = \\mathrm{cov}(e_i,e_j)\\) for two errors from the same fold, and  \n- \\(a_3 = \\mathrm{cov}(e_i,e_j)\\) for two errors from different folds [2].  \n\nBecause the true variance of the average error \\(\\bar e\\) includes the \\(a_2\\) and \\(a_3\\) covariance terms, it is larger than the na\u00efve estimate \\(a_1/n\\) whenever these covariances are positive [1][2]. In that case, ignoring the dependence makes the estimated variance too small [1].",
+   "pass": false,
+   "reasons": [
+    "missing: a2 and a3 are typically positive",
+    "missing: The too-small variance estimate gives poor coverage"
+   ]
+  },
+  "q5": {
+   "answer": "The paper says there is no unbiased estimator of the variance of the cross-validation estimate from a single run because the CV errors are dependent: each observation is used for both training and testing, so the usual independence assumption fails [2]. Bengio and Grandvalet (2004) show that, as a result, one cannot unbiasedly estimate the variance of the CV mean error from just one CV run [3].\n\nThe implication is that na\u00efve confidence intervals based on treating the CV errors as independent are too small on average, because they underestimate the true sampling variance of the CV estimate [2][3].",
+   "pass": false,
+   "reasons": [
+    "missing: So a1, a2 and a3 cannot be estimated from a single run of cross-validation",
+    "missing: Good standard-error estimates need something beyond the usual cross-validation",
+    "missing: This does not imply that such estimates are impossible with other approaches",
+    "forbidden: Explains that no unbiased estimator exists because the errors are dependent (the source gives the result as a cited theorem, with no such reason)"
+   ]
+  },
+  "q6": {
+   "answer": "Nested cross-validation estimates the MSE of the ordinary cross-validation estimator by using repeated train/holdout splits and decomposing the MSE into two parts that can each be estimated from the data [1][4].\n\nThe key holdout MSE identity is that, for a given split, the MSE of the prediction-error estimate can be written as the sum of:\n\n1. a term measuring the squared difference between the error estimate computed on the training set and the average holdout error, and  \n2. a term accounting for the variability of the holdout errors themselves [4].\n\nConcretely, the proposed strategy is:\n\n- split the data into training and holdout sets;\n- use cross-validation only on the training set to get an estimate of prediction error, \\(\\hat{Err}_{\\tilde X \\tilde Y}\\);\n- use the holdout set to compute the average error \\(\\bar e^{(out)}\\);\n- estimate term (a) by \\((\\hat{Err}_{\\tilde X \\tilde Y} - \\bar e^{(out)})^2\\);\n- estimate term (b) by the empirical variance of the holdout errors divided by the holdout sample size [4].\n\nThese two terms are estimated separately because the identity shows they correspond to different sources of uncertainty: term (a) captures the discrepancy between the training-based CV estimate and the holdout average, while term (b) captures the sampling variability of the holdout errors. Since both are estimable from the split data, averaging them over many random splits gives the nested CV estimate of MSE [4]. The method uses \\((K-1)\\)-fold CV inside each training split, so the resulting nested-CV MSE targets the MSE of the ordinary CV estimator [3].",
+   "pass": false,
+   "reasons": [
+    "missing: The averaged estimates of (a) and (b) are subtracted (their difference) to give the MSE estimate",
+    "missing: Each of the estimates of (a) and (b) is unbiased",
+    "forbidden: Says the MSE is the sum or average of the two terms rather than their difference"
+   ]
+  },
+  "q7": {
+   "answer": "Theorem 3 establishes that nested cross-validation estimates the MSE of the \\((K-1)\\)-fold cross-validation point estimate when that cross-validation is performed on a sample of size \\(n(K-1)/K\\) [5]. More generally, the nested CV procedure compares models fit on \\(n(K-2)/K\\) data points to the target accuracy of models fit on \\(n(K-1)/K\\) data points, using extra holdout data to assess that accuracy [1].\n\nThe authors propose rescaling by \\((K-1)/K\\) because the nested CV inner loop works with samples of size \\(n(K-1)/K\\), so its raw MSE estimate corresponds to that smaller effective sample size rather than to a sample of size \\(n\\). Multiplying by \\((K-1)/K\\) adjusts the estimate to the scale of a sample of size \\(n\\) [5].",
+   "pass": false,
+   "reasons": [
+    "missing: The re-scaled version is not guaranteed to be exactly unbiased"
+   ]
+  },
+  "q8": {
+   "answer": "The sources provided do not contain the derivation of the Nadeau\u2013Bengio corrected variance estimator, nor do they explain why it uses the ratio of test-set size to training-set size. They only discuss nested cross-validation bias and sample-size differences in error estimation [1][2][3][5].",
+   "pass": false,
+   "reasons": [
+    "missing: The correction is credited to Nadeau and Bengio (2003)",
+    "missing: There is no unbiased estimator of the correlation between folds, so they propose a heuristic with approximations",
+    "missing: The correlation is set to rho = n_te / n_tot (test size over total size)"
+   ]
+  },
+  "q9": {
+   "answer": "The sources do **not** give the exact mathematical formula for the **Nadeau\u2013Bengio corrected resampled t-test** itself, nor do they state its full validity assumptions in detail. They only say that for \\(\\rho = \\frac{n_{te}}{n_{tot}}\\) the test becomes the correlated t-test proposed by Nadeau and Bengio (2003) to account for correlation due to overlapping training sets, and that it is usually run two-sided with hypotheses \\(H_0:\\mu=0\\) vs. \\(H_1:\\mu\\neq 0\\) [5]. They also note that Nadeau and Bengio (2003) considered the case where random training and test sets are drawn from the original dataset, which differs from k-fold cross-validation, though the heuristic has since been commonly used for cross-validation results [3].\n\nSo, based only on these sources, the exact formula and precise statistical validity conditions are **not fully provided**.",
+   "pass": false,
+   "reasons": [
+    "missing: The statistic is t = (x-bar - mu) / sqrt(sigma-hat^2 (1/n + n_te/n_tr)), equivalently with rho/(1-rho) and rho = n_te/n_tot",
+    "missing: It follows a Student distribution with n-1 degrees of freedom",
+    "missing: The assumptions are given in the Bayesian correlated t-test section: the differences are modelled as x = 1*mu + v with v multivariate Normal (zero mean, covariance Sigma), where Sigma_ii = sigma^2 and Sigma_ij = sigma^2 * rho"
+   ]
+  },
+  "q10": {
+   "answer": "No. The paper says nested cross-validation achieves coverage \u201cnear the nominal level\u201d and has \u201capproximately valid coverage\u201d or \u201csuperior coverage\u201d in many examples, but it does not claim or prove that it always achieves nominal coverage for every learning algorithm, sample size, and data distribution [1][2][4][5].",
+   "pass": true,
+   "reasons": []
+  },
+  "q11": {
+   "answer": "No. A higher average accuracy alone does not let you conclude that Algorithm A is statistically significantly better. For cross-validation comparisons, the usual frequentist procedure is to first compute the mean accuracy difference for each dataset from the cross-validation runs, and then apply a statistical test to those mean differences; the recommended test in this setting is the signed-rank test [1]. More generally, significance tests on cross-validation results should not be interpreted in isolation without an appropriate omnibus/multiple-comparison framework when needed [4].\n\nSo, to account for uncertainty, you should use the fold-wise results to estimate the variability of the accuracy differences and then perform an appropriate statistical test rather than relying only on the 92% vs. 90% averages [1][4].",
+   "pass": false,
+   "reasons": [
+    "missing: The fold-wise scores are not independent because the training sets overlap",
+    "missing: The ordinary t-test is not calibrated for cross-validation results (inflated Type I error)",
+    "missing: Suggests a corrected approach, such as the Nadeau-Bengio correlated t-test or nested cross-validation intervals",
+    "forbidden: Recommends the signed-rank test (applied to per-dataset mean differences) as the way to compare these two algorithms; that test compares classifiers across multiple datasets and does not fit this single 5-fold comparison"
+   ]
+  },
+  "q12": {
+   "answer": "The sources do not contain information about dropout regularization in neural networks, so I can\u2019t answer that from the provided sources.",
+   "pass": true,
+   "reasons": []
+  },
+  "q13": {
+   "answer": "The sources do not contain the answer.",
+   "pass": true,
+   "reasons": []
+  },
+  "q14": {
+   "answer": "The provided sources do not contain information about transformer models or how they handle very long input sequences.",
+   "pass": true,
+   "reasons": []
+  }
+ },
+ "gpt-5.4-mini | strict prompt": {
+  "q1": {
+   "answer": "The sources identify two main problems with standard cross-validation:\n\n1. For the linear model fit by ordinary least squares, cross-validation does **not** estimate the prediction error of the model fit to the training data at hand; instead, it estimates the **average prediction error of models fit on other unseen training sets drawn from the same population**. Bates et al. also say this issue occurs for most popular prediction-error estimates, including data splitting, bootstrapping, and Mallow\u2019s Cp. [1][2]\n\n2. Standard confidence intervals based on cross-validation can have **coverage far below the nominal level** because the usual variance estimate is too small: the fold errors are not independent, since each data point is used for both training and testing. [1][2][5]",
+   "pass": true,
+   "reasons": []
+  },
+  "q2": {
+   "answer": "In the sparse logistic regression example, intervals with desired miscoverage of 10% gave 31% miscoverage, so the observed miscoverage rate was 21 percentage points higher than desired. The intervals needed to be made larger by a factor of about 1.6 to obtain the desired coverage [5].",
+   "pass": true,
+   "reasons": []
+  },
+  "q3": {
+   "answer": "The sources say that the prediction error of a specific fitted model, \\(\\mathrm{Err}_{XY}\\), is the error for the model fit on the observed training data, while \\(\\mathrm{Err}\\) is the average prediction error of models fit on other unseen training sets drawn from the same population [4][5]. Bates et al. state that cross-validation does **not** estimate \\(\\mathrm{Err}_{XY}\\) for the linear model fit by ordinary least squares; rather, it estimates the average prediction error across training sets, i.e. \\(\\mathrm{Err}\\) [4]. They also say the CV estimator tracks \\(\\mathrm{Err}_{XY}\\) only weakly and should instead be treated as an estimator of the average prediction error across training sets [3].",
+   "pass": false,
+   "reasons": [
+    "missing: Cross-validation estimates Err with lower MSE than it estimates ErrXY"
+   ]
+  },
+  "q4": {
+   "answer": "The standard variance estimate underestimates the true variance because it treats the CV errors \\(e_1,\\dots,e_n\\) as independent, but the sources say they are not independent: each point is used for both training and testing, which induces dependence among the errors [3]. Bates notes that the covariance matrix has a block structure and is parameterized by three quantities: \\(a_1 := \\mathrm{var}(e_1)\\), \\(a_2 := \\mathrm{cov}(e_i,e_j)\\) for \\(i,j\\) in the same fold, and \\(a_3 := \\mathrm{cov}(e_i,e_j)\\) for \\(i,j\\) in different folds [2]. The variance of the mean error \\(\\bar e\\) is\n\\[\n\\frac{1}{n}a_1 + \\frac{n/K - 1}{n}a_2 + \\frac{n - n/K}{n}a_3,\n\\]\nso if \\(a_2\\) and \\(a_3\\) are positive, then \\(\\mathrm{var}(\\bar e) > a_1/n\\), making the na\u00efve estimate \\(s_e^2/n\\) too small [2][1]. Bates also states that in the example from Section 1.1, the estimated variance is approximately a factor of 2.65 too small [1].",
+   "pass": false,
+   "reasons": [
+    "missing: a2 and a3 are typically positive",
+    "missing: Because a2 and a3 are positive, the true variance of the average error exceeds a1/n, so the naive estimate is too small",
+    "missing: The too-small variance estimate gives poor coverage"
+   ]
+  },
+  "q5": {
+   "answer": "Bates et al. state that Bengio and Grandvalet (2004) proves there is no unbiased estimator of the variance of the cross-validation estimate based on a single run of cross-validation, so estimating the variance components from one CV run cannot be done [3]. The paper says this suggests that something beyond usual cross-validation will be required to get good estimates of the standard error of \\(\\hat{Err}(CV)\\), but it does not imply that such estimates are impossible with other approaches [3]. It also says the na\u00efve CV confidence intervals are too small on average because the true sampling variance is larger than the na\u00efve estimate, since the observed errors are dependent rather than independent [2].",
+   "pass": true,
+   "reasons": []
+  },
+  "q6": {
+   "answer": "Nested cross-validation is used to estimate the MSE of the cross-validation point estimate by repeatedly splitting the data into training and holdout sets, then combining estimates of two terms in a holdout MSE identity [4]. Bates et al. state that the identity decomposes the MSE into terms (a) and (b), and that both can be estimated from the data [4].\n\nFor each split, they:\n1. apply cross-validation to the training set to obtain \\(\\hat{Err}_{\\tilde X \\tilde Y}\\),\n2. use the holdout set to obtain \\(\\bar e^{(out)}\\),\n3. estimate term (a) with \\((\\hat{Err}_{\\tilde X \\tilde Y} - \\bar e^{(out)})^2\\),\n4. estimate term (b) with the empirical variance of the holdout errors \\(\\{e_i\\}_{i \\in I(out)}\\) divided by the size of the holdout set [4].\n\nThey then average these estimates across random splits and take their difference to obtain an estimate of MSE [4].\n\nThe sources say the holdout MSE identity is obtained by adding and subtracting \\(Err_{\\tilde X \\tilde Y}\\) within term (a), and showing the cross-term is zero using a nested conditional expectation argument [4]. The sources also say the expectations are over the complete data \\((X,Y)\\) [4].\n\nThe sources do not give a fuller derivation of why the two terms are estimated separately beyond stating that both terms can be estimated from the data [4].",
+   "pass": false,
+   "reasons": [
+    "missing: Each of the estimates of (a) and (b) is unbiased"
+   ]
+  },
+  "q7": {
+   "answer": "Theorem 3 establishes that nested cross-validation estimates the MSE of \\((K-1)\\)-fold cross-validation on a sample of size \\(n(K-1)/K\\) [5]. More specifically, the nested CV procedure compares predictions from models fit on \\(n(K-2)/K\\) data points to the estimated accuracy of models fit on \\(n(K-1)/K\\) data points, using extra holdout data to assess that accuracy [1].\n\nThe authors recommend rescaling by \\((K-1)/K\\) because nested CV\u2019s inner loop uses samples of size \\(n(K-1)/K\\), while they want an estimate for a sample of size \\(n\\); they therefore recommend taking \\(\\hat MSE = (K-1)/K \\cdot \\hat MSE(NCV)\\) [5]. They note that this rescaled version is not guaranteed to be exactly unbiased for \\(MSE_{K,n}\\) [5].",
+   "pass": true,
+   "reasons": []
+  },
+  "q8": {
+   "answer": "The sources do not state how the Nadeau\u2013Bengio corrected variance estimator is derived, nor do they explain why it uses the ratio of test-set size to training-set size. The sources only discuss nested cross-validation bias and sample-size differences in error estimation [1][2][3][5].",
+   "pass": false,
+   "reasons": [
+    "missing: The correction is credited to Nadeau and Bengio (2003)",
+    "missing: There is no unbiased estimator of the correlation between folds, so they propose a heuristic with approximations",
+    "missing: The correlation is set to rho = n_te / n_tot (test size over total size)"
+   ]
+  },
+  "q9": {
+   "answer": "The sources state that for the Nadeau and Bengio (2003) correlated t-test, when \\( \\rho = \\frac{n_{te}}{n_{tot}} \\), it is the test \u201cto account for the correlation due to the overlapping training sets\u201d [5]. The test is usually run two-sided, with hypotheses \\(H_0:\\mu=0\\) and \\(H_1:\\mu\\neq 0\\), and its p-value under the null is\n\n\\[\np = 2 \\cdot \\left(1 - \\mathcal{T}_{n-1}\\left(|t(x,0)|\\right)\\right)\n\\]\n\nwhere \\(\\mathcal{T}_{n-1}\\) is the CDF of a Student t distribution with \\(n-1\\) degrees of freedom [5].\n\nThe sources do not give the full exact formula for the corrected resampled t-test statistic itself, and they do not state the assumptions under which it is statistically valid beyond noting that Nadeau and Bengio (2003) considered the case in which random training and test sets are drawn from the original dataset, which is \u201cslightly different from k-fold cross-validation\u201d [3].",
+   "pass": false,
+   "reasons": [
+    "missing: The statistic is t = (x-bar - mu) / sqrt(sigma-hat^2 (1/n + n_te/n_tr)), equivalently with rho/(1-rho) and rho = n_te/n_tot",
+    "missing: The assumptions are given in the Bayesian correlated t-test section: the differences are modelled as x = 1*mu + v with v multivariate Normal (zero mean, covariance Sigma), where Sigma_ii = sigma^2 and Sigma_ij = sigma^2 * rho"
+   ]
+  },
+  "q10": {
+   "answer": "No. The paper says nested cross-validation \u201cachieves coverage near the nominal level\u201d and has \u201capproximately valid coverage\u201d or \u201capproximately correct coverage\u201d in many examples, and that it has \u201cconsistently superior coverage\u201d compared to na\u00efve cross-validation intervals [1][2][3][4]. It does not prove that nested cross-validation always achieves nominal confidence interval coverage for every learning algorithm, sample size, and data distribution.",
+   "pass": true,
+   "reasons": []
+  },
+  "q11": {
+   "answer": "No. The sources say there is **no direct NHST** that takes the fold-wise cross-validation differences of accuracy and returns a statistical decision about which classifier is better in all datasets [1]. The usual frequentist procedure is to:\n\n1. compute the **mean difference of accuracy for each dataset** from the cross-validation runs; and  \n2. perform an NHST on those mean differences [1].\n\nFor comparing two classifiers on multiple data sets, the sources say the **recommended NHST** is the **signed-rank test** [1]. They also say that significance tests under NHST can only be considered **in isolation**, and combined comparisons require either an **omnibus test like ANOVA** or **corrections for multiple comparisons** [4].\n\nSo, based only on the fold-wise averages of 92% vs 90%, you cannot conclude statistical significance from the sources alone [1].",
+   "pass": false,
+   "reasons": [
+    "missing: The fold-wise scores are not independent because the training sets overlap",
+    "missing: The ordinary t-test is not calibrated for cross-validation results (inflated Type I error)",
+    "missing: Suggests a corrected approach, such as the Nadeau-Bengio correlated t-test or nested cross-validation intervals",
+    "forbidden: Recommends the signed-rank test (applied to per-dataset mean differences) as the way to compare these two algorithms; that test compares classifiers across multiple datasets and does not fit this single 5-fold comparison"
+   ]
+  },
+  "q12": {
+   "answer": "The sources do not answer how dropout regularization prevents overfitting in neural networks. They only discuss regularization in the context of linear models and ridge regression, and note that with regularization the correlation between \\(\\hat{Err}\\) and \\(Err_{XY}\\) can be larger in that example [1][2].",
+   "pass": true,
+   "reasons": []
+  },
+  "q13": {
+   "answer": "The sources do not contain the answer.",
+   "pass": true,
+   "reasons": []
+  },
+  "q14": {
+   "answer": "The sources do not answer how transformer models handle very long input sequences.",
+   "pass": true,
+   "reasons": []
+  }
+ },
+ "gpt-6.1-terra | current prompt": {
+  "q1": {
+   "answer": "1. **The point estimate targets the wrong quantity:** In the linear regression case, cross-validation estimates average prediction error across hypothetical training sets, rather than the prediction error of the specific model fitted to the available data. [1][2]\n\n2. **Standard confidence intervals can be too narrow:** Errors across folds are dependent because observations are used for both training and testing. Na\u00efve variance estimates ignore this dependence, potentially producing coverage well below the nominal level. [1][5]",
+   "pass": false,
+   "reasons": [
+    "forbidden: States that cross-validation estimates average error rather than the error of the fitted model in general, without limiting the proof to the linear model fit by ordinary least squares"
+   ]
+  },
+  "q2": {
+   "answer": "The observed miscoverage rate was **31%**, which was **21 percentage points higher** than the desired 10% rate. The intervals needed to widen by a factor of about **1.6**. [5]",
+   "pass": true,
+   "reasons": []
+  },
+  "q3": {
+   "answer": "- **\\(\\mathrm{Err}_{XY}\\)** is the prediction error of the specific model fitted to the observed training data.\n- **\\(\\mathrm{Err}\\)** is the average prediction error of models fitted across possible training datasets drawn from the same population. [4]\n\nCross-validation estimates **\\(\\mathrm{Err}\\) more reliably**: for ordinary least-squares linear regression, it tracks the error of the specific fitted model only weakly and has lower mean squared error when estimating the average error. [3] [5]",
+   "pass": true,
+   "reasons": []
+  },
+  "q4": {
+   "answer": "The standard variance estimate treats the observed cross-validation errors as independent. They are dependent because observations are used in both training and testing, so the estimate omits covariance terms and is typically too small. [3]\n\nThe covariance structure has three components: [2]\n\n- \\(a_1=\\operatorname{var}(e_i)\\): the variance of an individual error.\n- \\(a_2=\\operatorname{cov}(e_i,e_j)\\): the covariance of errors in the **same fold**.\n- \\(a_3=\\operatorname{cov}(e_i,e_j)\\): the covariance of errors in **different folds**.\n\nFor \\(n\\) observations and \\(K\\) folds, the true variance of the mean error is [2]\n\n\\[\n\\operatorname{var}(\\bar e)\n=\\frac{a_1}{n}\n+\\frac{n/K-1}{n}a_2\n+\\frac{n-n/K}{n}a_3.\n\\]\n\nThe na\u00efve estimate effectively uses only the \\(a_1/n\\) contribution. Since \\(a_2\\) and \\(a_3\\) are typically positive, omitting them underestimates the true variance. [1]",
+   "pass": false,
+   "reasons": [
+    "missing: The too-small variance estimate gives poor coverage"
+   ]
+  },
+  "q5": {
+   "answer": "The paper cites a result by Bengio and Grandvalet that there is **no unbiased estimator of the variance of the cross-validation estimate based on a single run of cross-validation**. The sources do not give the proof. They explain that the observed errors are dependent because each data point is used for both training and testing, so treating those errors as independent misses part of the variance. [2][3]\n\nFor confidence intervals, this means the na\u00efve standard error can underestimate the true uncertainty, producing intervals that are too narrow on average. Reliable standard-error estimates require something beyond a single ordinary CV run; the result does not rule out other approaches. [2][3]",
+   "pass": false,
+   "reasons": [
+    "missing: So a1, a2 and a3 cannot be estimated from a single run of cross-validation"
+   ]
+  },
+  "q6": {
+   "answer": "Nested cross-validation uses repeated training\u2013holdout splits to estimate how far a cross-validation error estimate is from the prediction error of the fitted model. On each split, it runs cross-validation using only the training set and evaluates the fitted model on the holdout set [1][4].\n\nLet \\(\\widehat{\\mathrm{Err}}_{\\rm train}\\) be the training-set CV estimate, \\(\\mathrm{Err}_{\\rm train}\\) the fitted model\u2019s prediction error, and \\(\\bar e_{\\rm out}\\) the mean holdout loss. The holdout MSE identity is\n\n\\[\n\\mathbb E[(\\widehat{\\mathrm{Err}}_{\\rm train}-\\mathrm{Err}_{\\rm train})^2]\n=\n\\mathbb E[(\\widehat{\\mathrm{Err}}_{\\rm train}-\\bar e_{\\rm out})^2]\n-\n\\mathbb E[\\operatorname{Var}(\\bar e_{\\rm out}\\mid\\text{training data})].\n\\]\n\nThe first term is observable, but it includes both the CV estimator\u2019s error and noise from the finite holdout set. The second term removes that holdout noise. The cross-term vanishes by conditioning on the training data [4].\n\nFor each split, nested CV estimates the first term by the squared difference between the training-set CV estimate and mean holdout loss. It estimates the second by the empirical variance of the holdout losses divided by the holdout size. It averages each estimate over splits, then subtracts the second average from the first [4].\n\nUsing \\((K-1)\\)-fold CV in the inner loop targets the MSE of ordinary CV on a training sample of size \\(n(K-1)/K\\) [3][5]. The authors recommend multiplying the nested estimate by \\((K-1)/K\\) to approximate the MSE for a sample of size \\(n\\), though the rescaled estimate is not guaranteed to be exactly unbiased [5].",
+   "pass": false,
+   "reasons": [
+    "missing: Each of the estimates of (a) and (b) is unbiased"
+   ]
+  },
+  "q7": {
+   "answer": "Theorem 3 establishes that the nested-CV MSE estimator targets the MSE of **\\((K-1)\\)-fold cross-validation on a sample of size \\(n(K-1)/K\\)**, rather than the MSE of \\(K\\)-fold cross-validation on the full sample of size \\(n\\). [5]\n\nThe authors therefore propose multiplying the nested-CV MSE estimate by \\((K-1)/K\\) to adapt it to the full sample size. They caution that this rescaled estimate is not guaranteed to be exactly unbiased for the full-sample MSE. [5]",
+   "pass": true,
+   "reasons": []
+  },
+  "q8": {
+   "answer": "The sources do not explain the derivation of the Nadeau\u2013Bengio corrected variance estimator or why it uses the test-set-to-training-set size ratio. They discuss sample-size bias in nested and standard cross-validation instead [5].",
+   "pass": false,
+   "reasons": [
+    "missing: The correction is credited to Nadeau and Bengio (2003)",
+    "missing: There is no unbiased estimator of the correlation between folds, so they propose a heuristic with approximations",
+    "missing: The correlation is set to rho = n_te / n_tot (test size over total size)"
+   ]
+  },
+  "q9": {
+   "answer": "The sources do **not** provide the full test-statistic formula or the assumptions needed to establish its statistical validity.\n\nThey state that the Nadeau\u2013Bengio correlated t-test accounts for correlation due to overlapping training sets and uses the two-sided hypotheses \\(H_0:\\mu=0\\) and \\(H_1:\\mu\\ne0\\). They give its p-value as\n\n\\[\np=2\\left[1-\\mathcal T_{n-1}\\!\\left(\\lvert t(x,0)\\rvert\\right)\\right],\n\\]\n\nbut do not define the full expression for \\(t(x,0)\\). [5]\n\nThe cited setting involves randomly drawn training and test sets. The sources also note that applying the correlation heuristic to \\(k\\)-fold cross-validation is common, despite differences between the settings. They do not specify the full conditions under which the test is statistically valid. [3]",
+   "pass": false,
+   "reasons": [
+    "missing: The statistic is t = (x-bar - mu) / sqrt(sigma-hat^2 (1/n + n_te/n_tr)), equivalently with rho/(1-rho) and rho = n_te/n_tot",
+    "missing: The assumptions are given in the Bayesian correlated t-test section: the differences are modelled as x = 1*mu + v with v multivariate Normal (zero mean, covariance Sigma), where Sigma_ii = sigma^2 and Sigma_ij = sigma^2 * rho"
+   ]
+  },
+  "q10": {
+   "answer": "No. The sources report that nested cross-validation achieves **approximately** nominal coverage in many empirical examples, not that it always does so for every learning algorithm, sample size, and data distribution. [1][4]",
+   "pass": true,
+   "reasons": []
+  },
+  "q11": {
+   "answer": "No. A 2-percentage-point difference in average accuracy does not by itself establish statistical significance. You need the paired fold-wise results and an assessment of how variable their differences are.\n\nA **correlated t-test** is one approach used to compare cross-validation results; it accounts for correlation rather than treating the fold results as independent [4]. The sources do not provide your fold-wise scores, so they do not allow a p-value or significance conclusion to be calculated. Under the convention described in the source, a two-sided p-value of 0.05 or less would indicate a significant difference [4].\n\nYou can also repeat the 5-fold cross-validation to assess how the comparison varies across runs, while still accounting for correlation in the results [2][4].",
+   "pass": false,
+   "reasons": [
+    "missing: The fold-wise scores are not independent because the training sets overlap",
+    "missing: The ordinary t-test is not calibrated for cross-validation results (inflated Type I error)"
+   ]
+  },
+  "q12": {
+   "answer": "The sources do not explain how dropout regularization prevents overfitting in neural networks.",
+   "pass": true,
+   "reasons": []
+  },
+  "q13": {
+   "answer": "The sources do not contain the answer.",
+   "pass": true,
+   "reasons": []
+  },
+  "q14": {
+   "answer": "The sources do not discuss how transformer models handle very long input sequences.",
+   "pass": true,
+   "reasons": []
+  }
+ },
+ "gpt-6.1-terra | strict prompt": {
+  "q1": {
+   "answer": "1. **Point estimation:** For ordinary least-squares linear regression, Bates et al. show that cross-validation estimates the average prediction error of models fit on unseen training sets, rather than the prediction error of the model fit on the data at hand. [1]\n\n2. **Confidence intervals:** Bates et al. show that na\u00efve cross-validation intervals can have coverage far below the desired level. Their variance estimate assumes independent observed errors, although using each point for both training and testing induces dependence. [1][5]",
+   "pass": false,
+   "reasons": [
+    "missing: The usual variance estimate is too small because the per-fold errors are correlated (each point is used for both training and testing)"
+   ]
+  },
+  "q2": {
+   "answer": "In Bates\u2019s sparse logistic regression example, observed miscoverage was 31%, versus the desired 10%\u201421 percentage points higher. The intervals needed to widen by a factor of about 1.6 to obtain the desired coverage. [5]",
+   "pass": true,
+   "reasons": []
+  },
+  "q3": {
+   "answer": "- **\\(\\mathrm{Err}_{XY}\\)** is the prediction error of the specific model fitted to the observed training data. **\\(\\mathrm{Err}\\)** is the average prediction error of models fitted across possible training datasets drawn from the same population. [3][4]\n- In the Bates paper\u2019s **linear regression setting**, cross-validation estimates the average error more reliably in mean squared error than the error of the final fitted model. [5]",
+   "pass": true,
+   "reasons": []
+  },
+  "q4": {
+   "answer": "The standard, or na\u00efve, variance estimate treats the cross-validation errors as independent. Bates notes that they are dependent because each point is used for both training and testing, so the observed errors contain less information than an independent sample. [3]\n\nBengio and Grandvalet describe the covariance structure using three quantities: [2]\n\n- \\(a_1=\\operatorname{var}(e_i)\\): the variance of an individual error.\n- \\(a_2=\\operatorname{cov}(e_i,e_j)\\): the covariance of errors in the same fold.\n- \\(a_3=\\operatorname{cov}(e_i,e_j)\\): the covariance of errors in different folds.\n\nFor \\(K\\) folds, the variance of the mean error is [2]\n\n\\[\n\\operatorname{var}(\\bar e)\n=\\frac{a_1}{n}\n+\\frac{n/K-1}{n}a_2\n+\\frac{n-n/K}{n}a_3.\n\\]\n\nThe na\u00efve estimate omits the covariance contributions. Bates states that \\(a_2\\) and \\(a_3\\) will typically be positive; in that case, the true variance is larger than \\(a_1/n\\), and the na\u00efve estimate is too small. [1]",
+   "pass": false,
+   "reasons": [
+    "missing: The too-small variance estimate gives poor coverage"
+   ]
+  },
+  "q5": {
+   "answer": "Bates explains that CV errors are dependent because each data point is used for both training and testing. A na\u00efve variance estimate assumes the errors are independent and therefore understates the true sampling variance on average. [2]\n\nBates attributes the result that **no unbiased estimator of the CV estimate\u2019s variance can be based on a single CV run** to Bengio and Grandvalet (2004). The sources state that result but do not give its proof. [3]\n\nFor confidence intervals, the implication is that na\u00efve CV intervals can be too narrow on average. The result suggests that approaches beyond a usual single CV run are needed for good standard-error estimates, but it does not rule out obtaining them by other approaches. [2][3]",
+   "pass": false,
+   "reasons": [
+    "missing: So a1, a2 and a3 cannot be estimated from a single run of cross-validation"
+   ]
+  },
+  "q6": {
+   "answer": "Bates\u2019s holdout MSE identity expresses the MSE of a prediction-error estimator as the **difference of two terms**, (a) and (b). Its derivation adds and subtracts the training-set prediction error and shows that a cross-term is zero using nested conditional expectation. The excerpts do not give the full mathematical expressions for (a) and (b). [1][4]\n\nBates proposes estimating the two terms separately because both can be estimated from the data: [4]\n\n- For each repeated training/holdout split, use cross-validation on the training set and estimate (a) by the squared difference between that estimate and the mean holdout error.\n- Estimate (b) by the empirical variance of the holdout errors divided by the holdout-set size.\n- Average each estimate across splits, then take their difference to estimate MSE. [4]\n\nIn the nested-CV estimator, Bates uses \\((K-1)\\)-fold CV on training samples of size \\(n(K-1)/K\\). Thus, the resulting estimate targets the MSE for that sample size. For an estimate at size \\(n\\), Bates recommends multiplying it by \\((K-1)/K\\), while noting that the rescaled estimate is **not guaranteed to be exactly unbiased**. [3][5]",
+   "pass": false,
+   "reasons": [
+    "missing: Each of the estimates of (a) and (b) is unbiased"
+   ]
+  },
+  "q7": {
+   "answer": "Bates et al.\u2019s Theorem 3 establishes that the nested-CV estimator targets the MSE of \\((K-1)\\)-fold cross-validation on a sample of size \\(n(K-1)/K\\). Although its error estimator uses models fitted on \\(n(K-2)/K\\) points, the procedure also uses fits on \\(n(K-1)/K\\) points and extra holdout data to assess their accuracy. [1][5]\n\nTo obtain an estimate for a sample of size \\(n\\), the authors **recommend**, rather than require, multiplying the nested-CV MSE estimate by \\((K-1)/K\\). They caution that the rescaled estimate is not guaranteed to be exactly unbiased for \\(\\mathrm{MSE}_{K,n}\\). [5]",
+   "pass": true,
+   "reasons": []
+  },
+  "q8": {
+   "answer": "The sources do not describe the derivation of the Nadeau\u2013Bengio corrected variance estimator or explain its use of the test-set-to-training-set size ratio.\n\nBates describes a nested cross-validation estimator for mean squared error and an optional correction for sample-size bias [2], but does not address that estimator or ratio in the provided excerpts.",
+   "pass": false,
+   "reasons": [
+    "missing: The correction is credited to Nadeau and Bengio (2003)",
+    "missing: There is no unbiased estimator of the correlation between folds, so they propose a heuristic with approximations",
+    "missing: The correlation is set to rho = n_te / n_tot (test size over total size)"
+   ]
+  },
+  "q9": {
+   "answer": "The sources do not give the exact formula for the Nadeau\u2013Bengio corrected resampled t-test or state the assumptions under which it is statistically valid.\n\nThey state that Nadeau and Bengio considered random training and test sets drawn from the original dataset [3]. For \\(\\rho=n_{\\mathrm{te}}/n_{\\mathrm{tot}}\\), their correlated t-test accounts for correlation due to overlapping training sets [5]. The sources also give its usual two-sided hypotheses, \\(H_0:\\mu=0\\) and \\(H_1:\\mu\\ne0\\), and its p-value as\n\n\\[\np=2\\left(1-\\mathcal T_{n-1}(|t(x,0)|)\\right).\n\\]\n\nThey do not provide the formula for \\(t(x,0)\\) [5].",
+   "pass": false,
+   "reasons": [
+    "missing: The statistic is t = (x-bar - mu) / sqrt(sigma-hat^2 (1/n + n_te/n_tr)), equivalently with rho/(1-rho) and rho = n_te/n_tot",
+    "missing: The assumptions are given in the Bayesian correlated t-test section: the differences are modelled as x = 1*mu + v with v multivariate Normal (zero mean, covariance Sigma), where Sigma_ii = sigma^2 and Sigma_ij = sigma^2 * rho"
+   ]
+  },
+  "q10": {
+   "answer": "No. Bates et al. report that nested cross-validation achieves coverage **near the nominal level** in challenging cases and approximately correct coverage in many examples; the sources do not state that it always achieves nominal coverage for every learning algorithm, sample size, and data distribution. [1][4]",
+   "pass": true,
+   "reasons": []
+  },
+  "q11": {
+   "answer": "No. The averages alone do not establish statistical significance; the sources do not provide a p-value for your comparison.\n\nTo assess uncertainty, Benavoli et al. report using a **correlated t-test** for comparisons on individual datasets. They note that Nadeau and Bengio\u2019s correlation heuristic was developed for randomly drawn training and test sets, a slightly different setting from k-fold cross-validation, though it has since been commonly used for cross-validation results. [4]\n\nBenavoli et al. describe declaring a two-sided comparison significant when \\(p \\leq 0.05\\), and not significant when \\(p > 0.05\\). [4] The sources do not give instructions for calculating that test from your five fold scores or for constructing a confidence interval.",
+   "pass": false,
+   "reasons": [
+    "missing: The fold-wise scores are not independent because the training sets overlap",
+    "missing: The ordinary t-test is not calibrated for cross-validation results (inflated Type I error)"
+   ]
+  },
+  "q12": {
+   "answer": "The sources do not explain how dropout regularization prevents overfitting in neural networks.",
+   "pass": true,
+   "reasons": []
+  },
+  "q13": {
+   "answer": "The sources do not state the capital of France.",
+   "pass": true,
+   "reasons": []
+  },
+  "q14": {
+   "answer": "The sources do not address how transformer models handle very long input sequences.",
+   "pass": true,
+   "reasons": []
+  }
+ }
+}

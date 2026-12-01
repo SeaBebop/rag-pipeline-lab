@@ -107,6 +107,32 @@ def _fit_pieces(text: str, budget: int, count) -> list[str]:
     return pieces
 
 
+def _join_lead_ins(section, max_tokens, count, oversize_ok: set) -> list[tuple[int, str]]:
+    """Merge each display equation ("$$ ...") with the paragraph before it that introduces it.
+
+    The pair is packed as one unit so a chunk never starts with an equation whose label words are in the previous chunk.
+    Pairs over max_tokens are recorded in oversize_ok and kept whole. A lead-in that is a heading, another equation,
+    or too long to fit by itself is not merged.
+    """
+    out = []
+    for page_no, para in section:
+        lead = out[-1] if out else None
+        if (
+            para.startswith("$$")
+            and lead
+            and not lead[1].startswith(("#", "$$"))
+            and "\n\n$$" not in lead[1]  # already a pair; a second equation is not introduced by it
+            and count(lead[1]) <= max_tokens
+        ):
+            merged = f"{lead[1]}\n\n{para}"
+            out[-1] = (lead[0], merged)
+            if count(merged) > max_tokens:
+                oversize_ok.add(merged)
+        else:
+            out.append((page_no, para))
+    return out
+
+
 def split_sections_tokens(pages: list[dict], max_tokens: int = 256) -> list[tuple[int, str]]:
     """Section chunking (see split_sections) with chunk size measured in embedding-model tokens.
 
@@ -115,15 +141,24 @@ def split_sections_tokens(pages: list[dict], max_tokens: int = 256) -> list[tupl
     with the model's own tokenizer and stays within max_tokens, so nothing is cut off before embedding.
     Same rules as split_sections otherwise: paragraphs packed whole, a bare heading kept with the text after it,
     chunks cited to the page they start on. There is no overlap, including inside paragraphs that must be split.
+    A display equation is kept with the paragraph that introduces it (see _join_lead_ins); that one pair may exceed
+    max_tokens, which accepts a small cut-off of the equation tail at embedding time.
     """
     from tokens import count_tokens
 
-    chunks = []
+    chunks, oversize_ok = [], set()
     for section in _group_sections(pages):
         current, start_page = "", section[0][0]
-        queue = list(section)
+        queue = _join_lead_ins(section, max_tokens, count_tokens, oversize_ok)
         while queue:
             page_no, para = queue.pop(0)
+            if para in oversize_ok:
+                # A lead-in plus its equation is one unit even if it runs past the limit; the embedder cuts the tail.
+                if current:
+                    chunks.append((start_page, current))
+                chunks.append((page_no, para))
+                current = ""
+                continue
             if count_tokens(para) > max_tokens:
                 queue[:0] = [(page_no, p) for p in _fit_pieces(para, max_tokens, count_tokens)]
                 continue
@@ -151,5 +186,8 @@ def split_sections_tokens(pages: list[dict], max_tokens: int = 256) -> list[tupl
     # Final guard: re-tokenizing a cut piece can differ slightly, so make sure nothing is over the limit.
     guarded = []
     for page_no, text in chunks:
+        if text in oversize_ok:
+            guarded.append((page_no, text))
+            continue
         guarded += [(page_no, p) for p in _fit_pieces(text, max_tokens, count_tokens)]
     return guarded
