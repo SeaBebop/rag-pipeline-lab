@@ -14,6 +14,50 @@ One entry per experiment. Each change is evaluated on the same hand-labeled ques
 
 "Faithful (original)" is the first hand review of each report. "Faithful (strict re-review)" applies a stricter support-per-claim rule after an LLM judge disagreed on 15 answers; see [Faithfulness re-review](#faithfulness-re-review). The original-column figures in the experiment sections below are the first reviews.
 
+## Retrieval results by version
+
+Questions: 10 answerable, 4 not answerable from the sources. Metrics: hit@k, MRR and precision/recall@k at page level, evidence-based hit@k and MRR (is the answer text inside a retrieved chunk), and hand-reviewed answer faithfulness.
+
+**Page-level scoring** (the original labels):
+
+| Version | Change | hit@1 | hit@3 | hit@5 | MRR | Faithful (first review) | Faithful (strict re-review) |
+|---|---|---|---|---|---|---|---|
+| `baseline-v0` | PyMuPDF, 1000-char chunks, vector search | 6/10 | 9/10 | 9/10 | 0.73 | 13/14 | 11/14 |
+| `docling-v1` | Docling extractor (equations as LaTeX) | 4/10 | 9/10 | 9/10 | 0.63 | 13/14 | 12/14 |
+| `docling-clean-v2` | + text cleaning (footnotes, ligatures) | 5/10 | 9/10 | 9/10 | 0.68 | 13/14 | 10/14 |
+| `section-v3` | + section-based chunking | 5/10 | 6/10 | 9/10 | 0.61 | 14/14 | 10/14 |
+| `hybrid-v4` | + hybrid retrieval (vector + BM25) | 5/10 | 10/10 | 10/10 | 0.70 | 14/14 | 9/14 |
+| `tokens-v5` | section chunks sized in tokens (256 max), vector search | 4/10 | 5/10 | 9/10 | 0.54 | 7/14 (strict from the start) | 7/14 |
+| `tokens-hybrid-v5` | same chunks with hybrid retrieval | 5/10 | 9/10 | 9/10 | 0.65 | not reviewed | not reviewed |
+| `leadin-v6` | + display equation kept with its lead-in paragraph, vector search | 4/10 | 6/10 | 9/10 | 0.55 | scored against gold labels instead (see below) | |
+
+**Evidence-based scoring** (same runs, re-scored by whether verbatim answer fragments from the paper appear in the retrieved chunks, independent of page numbers and chunk size):
+
+| Version | hit@1 | hit@3 | hit@5 | MRR | Fragment coverage@5 |
+|---|---|---|---|---|---|
+| `baseline-v0` | 3/10 | 6/10 | 8/10 | 0.48 | 0.57 |
+| `docling-v1` | 2/10 | 5/10 | 6/10 | 0.39 | 0.34 |
+| `docling-clean-v2` | 3/10 | 5/10 | 7/10 | 0.44 | 0.47 |
+| `section-v3` | 4/10 | 4/10 | 7/10 | 0.48 | 0.48 |
+| `hybrid-v4` | 4/10 | 9/10 | 9/10 | 0.60 | 0.64 |
+| `tokens-hybrid-v5` | 5/10 | 8/10 | 10/10 | 0.66 | 0.78 |
+| `leadin-v6` (vector) | 3/10 | 5/10 | 7/10 | 0.42 | 0.55 |
+
+Page labels were the first scoring method. They break down for section chunks, which can span pages and are credited to one page, so every version was re-scored by text. The two methods disagree on the ranking: the baseline leads on page-level MRR, and hybrid leads on evidence-based MRR.
+
+What the experiments showed:
+
+- **Equation handling is mixed.** Docling's LaTeX output gave a correct q6 answer in `docling-v1`, but under the strict re-review the later versions again described the identity in the wrong form. Math questions remain the weakest area.
+- **A chunk boundary broke q2.** The answer paragraph was split across a page break. Section-based chunking fixed it.
+- **Hybrid search is the best retrieval setup under evidence scoring** (MRR 0.60 against 0.48 for the baseline, hit@3 9/10 against 6/10), with no meaningful latency cost (about 128 ms retrieval). Under page scoring the gain is smaller: it recovers to about the baseline.
+- **Raw Docling hurt retrieval under both scoring methods,** and cleaning recovered only part of it.
+- **A quarter of the chunks ran over the embedding model's 256-token limit** and were silently cut before embedding (equation-heavy text is the main cause). Sizing chunks in tokens removed the cut-off and improved evidence-based retrieval (hybrid MRR 0.60 to 0.66, coverage 0.64 to 0.78), while page-based scores dropped slightly. See [the 256-token section](#the-256-token-cut-off-audit-and-token-sized-chunks-tokens-v5).
+- **Keeping an equation with its lead-in paragraph did not improve retrieval** (`leadin-v6`: evidence MRR 0.42 against 0.51 for `tokens-v5`). It removed most chunks that start with a bare equation (45 to 7) at the cost of 18 chunks over the token limit by design.
+- **Better retrieval did not make answers more faithful.** An LLM judge disagreed with 15 of my 70 faithfulness marks, always on the strict side. After re-reading those 15 against the chunks, faithfulness is 11/14 for the baseline and 9/14 for `hybrid-v4`. The answer model often adds causal reasoning or the wrong procedure that no retrieved chunk states.
+- **Generator side: a stricter answer prompt or a stronger model reduces that overreach.** On the 14 questions, scored against gold labels, `gpt-5.4-mini` with the original prompt gave 5 to 6 answers containing a forbidden claim; every other prompt, model and retrieval combination gave 3 or fewer, and `gpt-6.1-terra` with the strict prompt gave 0 in three vector repeats. Hybrid retrieval changed which questions pass (it fixed q6 and broke q7) but not how many, and the difference was within the run-to-run spread, so it is not reported as an improvement. One cell varied by 3 of 14 answers across repeats, so single runs here are noisy. Method, predictions fixed in advance and the full list of configurations tried: [the generator experiments section](#generator-experiments-prompt-model-and-retrieval) and `../eval/predictions/generator_experiments.md`.
+
+Side-by-side table with precision, recall and latency: [../runs/comparison.md](../runs/comparison.md). Raw reports: [../runs/](../runs). Caveats: [limitations.md](limitations.md).
+
 ## baseline-v0
 
 What the baseline showed:
