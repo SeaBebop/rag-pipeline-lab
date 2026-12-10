@@ -1,0 +1,10 @@
+title: rag-pipeline-lab
+description: An evaluation-driven RAG lab over two research papers
+theme: jekyll-theme-minimal
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+exclude:
+  - pilot_review.md

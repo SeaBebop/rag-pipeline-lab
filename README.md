@@ -24,9 +24,11 @@ Each stage is a small, swappable module: PyMuPDF or Docling for extraction, per-
 | `tokens-hybrid-v5` | + chunks sized in tokens | 5/10 | 9/10 | 0.65 | 0.66 | not reviewed |
 | `leadin-v6` | + equation kept with its lead-in (vector) | 4/10 | 9/10 | 0.55 | 0.42 | scored against gold labels |
 
+Rows are not a straight line: `hybrid-v4` and `tokens-hybrid-v5` use hybrid retrieval, `leadin-v6` uses vector search, so compare it with `tokens-v5` (vector, evidence MRR 0.51) in [docs/results.md](docs/results.md).
+
 **Takeaways**
 - **A silent failure:** about a quarter of chunks exceeded the embedding model's 256-token window and were cut without warning. Sizing chunks in tokens fixed it.
-- **Hybrid search is the best retrieval setup by evidence scoring** (MRR 0.60 against 0.48 for the baseline) at no meaningful latency cost (about 130 ms). By page scoring it only recovers to about the baseline.
+- **Hybrid search is the best retrieval setup by evidence scoring** (MRR 0.60 against 0.48 for the baseline) at no meaningful latency cost (about 130 to 150 ms). By page scoring it only recovers to about the baseline.
 - **Better retrieval did not make answers more faithful.** Under the strict re-review, faithfulness fell from 11/14 to 9/14 as retrieval improved; the answer model adds causal reasoning or wrong procedures no chunk states.
 - **Generator side (14 questions, one judge):** a stricter prompt or a stronger model cut answers containing a forbidden claim from 5 to 6 down to 3 or fewer. A hybrid-retrieval gain did not reproduce across repeats.
 

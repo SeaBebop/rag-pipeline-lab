@@ -1,16 +1,16 @@
 # Results log
 
-One entry per experiment. Each change is evaluated on the same hand-labeled question set (`eval/questions.jsonl`). Raw reports are in [`runs/`](../runs).
+One entry per experiment. Each change is evaluated on the same hand-labeled question set (`eval/questions.jsonl`). Raw reports are in [`runs/`](https://github.com/SeaBebop/rag-pipeline-lab/tree/main/runs).
 
 ## Summary
 
 | Version | Change | hit@1 | hit@5 | MRR | Faithful (original) | Faithful (strict re-review) | Report |
 |---|---|---|---|---|---|---|---|
-| `baseline-v0` | Starting pipeline: PyMuPDF, recursive chunking (1000/150), MiniLM embeddings | 6/10 | 9/10 | 0.73 | 13/14 | 11/14 | [eval_2026-11-27_195808](../runs/eval_2026-11-27_195808.md) |
-| `docling-v1` | Extractor: Docling with formula-to-LaTeX | 4/10 | 9/10 | 0.63 | 13/14 | 12/14 | [eval_2026-11-28_213641](../runs/eval_2026-11-28_213641.md) |
-| `docling-clean-v2` | Docling + cleaning (footnotes, image markers, ligatures, naïve) | 5/10 | 9/10 | 0.68 | 13/14 | 10/14 | [eval_2026-11-29_142205](../runs/eval_2026-11-29_142205.md) |
-| `section-v3` | Section-based chunking on cleaned Docling text | 5/10 | 9/10 | 0.61 | 14/14 | 10/14 | [eval_2026-11-29_191008](../runs/eval_2026-11-29_191008.md) |
-| `hybrid-v4` | Hybrid retrieval (vector + BM25, RRF) on section chunks | 5/10 | 10/10 | 0.70 | 14/14 | 9/14 | [eval_2026-11-29_194722](../runs/eval_2026-11-29_194722.md) |
+| `baseline-v0` | Starting pipeline: PyMuPDF, recursive chunking (1000/150), MiniLM embeddings | 6/10 | 9/10 | 0.73 | 13/14 | 11/14 | [eval_2026-11-27_195808](https://github.com/SeaBebop/rag-pipeline-lab/blob/main/runs/eval_2026-11-27_195808.md) |
+| `docling-v1` | Extractor: Docling with formula-to-LaTeX | 4/10 | 9/10 | 0.63 | 13/14 | 12/14 | [eval_2026-11-28_213641](https://github.com/SeaBebop/rag-pipeline-lab/blob/main/runs/eval_2026-11-28_213641.md) |
+| `docling-clean-v2` | Docling + cleaning (footnotes, image markers, ligatures, naïve) | 5/10 | 9/10 | 0.68 | 13/14 | 10/14 | [eval_2026-11-29_142205](https://github.com/SeaBebop/rag-pipeline-lab/blob/main/runs/eval_2026-11-29_142205.md) |
+| `section-v3` | Section-based chunking on cleaned Docling text | 5/10 | 9/10 | 0.61 | 14/14 | 10/14 | [eval_2026-11-29_191008](https://github.com/SeaBebop/rag-pipeline-lab/blob/main/runs/eval_2026-11-29_191008.md) |
+| `hybrid-v4` | Hybrid retrieval (vector + BM25, RRF) on section chunks | 5/10 | 10/10 | 0.70 | 14/14 | 9/14 | [eval_2026-11-29_194722](https://github.com/SeaBebop/rag-pipeline-lab/blob/main/runs/eval_2026-11-29_194722.md) |
 
 "Faithful (original)" is the first hand review of each report. "Faithful (strict re-review)" applies a stricter support-per-claim rule after an LLM judge disagreed on 15 answers; see [Faithfulness re-review](#faithfulness-re-review). The original-column figures in the experiment sections below are the first reviews.
 
@@ -56,7 +56,7 @@ What the experiments showed:
 - **Better retrieval did not make answers more faithful.** An LLM judge disagreed with 15 of my 70 faithfulness marks, always on the strict side. After re-reading those 15 against the chunks, faithfulness is 11/14 for the baseline and 9/14 for `hybrid-v4`. The answer model often adds causal reasoning or the wrong procedure that no retrieved chunk states.
 - **Generator side: a stricter answer prompt or a stronger model reduces that overreach.** On the 14 questions, scored against gold labels, `gpt-5.4-mini` with the original prompt gave 5 to 6 answers containing a forbidden claim; every other prompt, model and retrieval combination gave 3 or fewer, and `gpt-6.1-terra` with the strict prompt gave 0 in three vector repeats. Hybrid retrieval changed which questions pass (it fixed q6 and broke q7) but not how many, and the difference was within the run-to-run spread, so it is not reported as an improvement. One cell varied by 3 of 14 answers across repeats, so single runs here are noisy. Method, predictions fixed in advance and the full list of configurations tried: [the generator experiments section](#generator-experiments-prompt-model-and-retrieval) and `../eval/predictions/generator_experiments.md`.
 
-Side-by-side table with precision, recall and latency: [../runs/comparison.md](../runs/comparison.md). Raw reports: [../runs/](../runs). Caveats: [limitations.md](limitations.md).
+Side-by-side table with precision, recall and latency: [runs/comparison.md](https://github.com/SeaBebop/rag-pipeline-lab/blob/main/runs/comparison.md). Raw reports: [runs/](https://github.com/SeaBebop/rag-pipeline-lab/tree/main/runs). Caveats: [limitations.md](limitations.md).
 
 ## baseline-v0
 
