@@ -1,6 +1,6 @@
 "use strict";
 
-const TABS = ["story", "scoreboard", "explorer", "grid", "repeats"];
+const TABS = ["decisions", "scoreboard", "explorer", "grid", "repeats"];
 let DATA = null;
 const state = { qid: "q8", mode: "vector", cell: null };
 
@@ -30,16 +30,16 @@ const short = (name) => (name.startsWith("2017_Benavoli") ? "Benavoli 2017" : na
 const cellParts = (cell) => cell.split(" | ");
 
 function setTab(name) {
-  if (!TABS.includes(name)) name = "story";
+  if (!TABS.includes(name)) name = "decisions";
   for (const b of document.querySelectorAll("#tabs button")) b.setAttribute("aria-selected", String(b.dataset.tab === name));
   for (const t of TABS) document.getElementById(`panel-${t}`).hidden = t !== name;
   if (location.hash.slice(1) !== name) history.replaceState(null, "", `#${name}`);
 }
 
-/* ---------- the story ---------- */
+/* ---------- the decisions ---------- */
 
 function histSvg(title, hist, maxCount) {
-  const w = 440, ht = 190, pad = { l: 30, r: 8, t: 26, b: 40 };
+  const w = 440, ht = 200, pad = { l: 30, r: 8, t: 40, b: 40 };
   const n = hist.counts.length, bw = (w - pad.l - pad.r) / n, plotH = ht - pad.t - pad.b;
   let s = `<svg viewBox="0 0 ${w} ${ht}" role="img" aria-label="${escapeHtml(title)}"><text x="${pad.l}" y="14" class="svg-title">${escapeHtml(title)}</text>`;
   hist.counts.forEach((c, i) => {
@@ -49,12 +49,12 @@ function histSvg(title, hist, maxCount) {
     if (i % 2 === 0) s += `<text x="${x}" y="${ht - pad.b + 14}">${i * 32}</text>`;
   });
   const lx = pad.l + hist.limit_bin * bw;
-  s += `<line x1="${lx}" x2="${lx}" y1="${pad.t - 4}" y2="${ht - pad.b}" class="limit"/><text x="${lx + 4}" y="${pad.t + 8}" style="fill:#cf222e">256-token limit</text>`;
-  s += `<text x="${pad.l}" y="${ht - 6}">chunk length in tokens (red = over the limit; the part past it is left out of the embedding)</text></svg>`;
+  s += `<line x1="${lx}" x2="${lx}" y1="${pad.t - 4}" y2="${ht - pad.b}" class="limit"/><text x="${lx + 4}" y="${pad.t + 8}" class="limit-label">256-token limit</text>`;
+  s += `<text x="${pad.l}" y="${ht - 6}">chunk length in tokens (red = past the limit)</text></svg>`;
   return s;
 }
 
-function renderStory(root) {
+function renderDecisions(root) {
   const d = DATA.decisions, ch = d.chars, tk = d.tokens, cur = d.current;
   const maxCount = Math.max(...ch.histogram.counts, ...tk.histogram.counts, 1);
   const cutPct = ((ch.chars_cut / ch.chars_total) * 100).toFixed(1);
@@ -110,7 +110,7 @@ function scoreSvg(rows) {
   let s = `<svg viewBox="0 0 ${w} ${ht}" role="img" aria-label="Page MRR and evidence MRR by version">`;
   for (const t of [0, 0.25, 0.5, 0.75, 1]) {
     const y = ht - pad.b - plotH * t;
-    s += `<line x1="${pad.l}" x2="${w - pad.r}" y1="${y}" y2="${y}" stroke="#d8dee4"/><text x="4" y="${y + 4}">${t}</text>`;
+    s += `<line x1="${pad.l}" x2="${w - pad.r}" y1="${y}" y2="${y}" class="grid-line"/><text x="4" y="${y + 4}">${t}</text>`;
   }
   rows.forEach((r, i) => {
     const cx = pad.l + i * gw + gw / 2;
@@ -195,7 +195,7 @@ function renderGrid() {
   root.append(
     h("h2", {}, "Generator grid: prompt × model × retrieval"),
     h("p", { class: "muted" }, "Same retrieved chunks, 14 questions per cell, one run per cell. Differences of one or two answers are noise (see Repeat spread). gpt-6.1-terra runs at its default temperature, so its answers vary between runs."),
-    h("div", {}, "Retrieval: ", ["vector", "hybrid"].map((m) => h("button", { class: "btn", style: m === state.mode ? "font-weight:700;background:#eef4ff" : "", onclick: () => { state.mode = m; renderGrid(); } }, m)), " "),
+    h("div", {}, "Retrieval: ", ["vector", "hybrid"].map((m) => h("button", { class: m === state.mode ? "btn active" : "btn", onclick: () => { state.mode = m; renderGrid(); } }, m)), " "),
     h("div", { class: "tablewrap" }, h("table", {},
       h("thead", {}, h("tr", {}, ["Generator", "Prompt", "Answers passing /14", "Claim recall", "Answers with a forbidden claim", "Full refusals on questions expecting an answer /11"].map((t, i) => h("th", { class: i >= 2 ? "num" : "" }, t)))),
       h("tbody", {}, cells.map((c) => { const s = g.summary[c], [model, prompt] = cellParts(c);
@@ -252,12 +252,12 @@ async function start() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     DATA = await res.json();
   } catch (err) {
-    document.getElementById("panel-story").replaceChildren(h("p", { class: "bad" }, `Could not load data.json (${err.message}). If you opened this file directly, serve the folder over HTTP, for example: python -m http.server`));
+    document.getElementById("panel-decisions").replaceChildren(h("p", { class: "bad" }, `Could not load data.json (${err.message}). If you opened this file directly, serve the folder over HTTP, for example: python -m http.server`));
     return;
   }
-  const story = document.getElementById("panel-story");
-  story.replaceChildren();
-  renderStory(story);
+  const decisions = document.getElementById("panel-decisions");
+  decisions.replaceChildren();
+  renderDecisions(decisions);
   renderScoreboard(document.getElementById("panel-scoreboard"));
   renderExplorer();
   renderGrid();

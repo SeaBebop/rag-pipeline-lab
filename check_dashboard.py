@@ -20,7 +20,7 @@ DASH = Path("docs/dashboard")
 DATA = DASH / "data.json"
 GOLDEN = Path("eval/dashboard_golden.json")
 MAX_KB = 600
-TABS = ["story", "scoreboard", "explorer", "grid", "repeats"]
+TABS = ["decisions", "scoreboard", "explorer", "grid", "repeats"]
 problems: list[str] = []
 warnings: list[str] = []
 
