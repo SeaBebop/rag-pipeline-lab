@@ -1,0 +1,40 @@
+{
+  "_note": "Pinned values copied from the README table and docs/results.md, which were verified against the saved run files earlier. The builder must reproduce them; they are not computed by the builder.",
+  "scoreboard": {
+    "baseline-v0":      {"hit1": 6, "hit5": 9,  "page_mrr": 0.73, "evidence_mrr": 0.48},
+    "docling-v1":       {"hit1": 4, "hit5": 9,  "page_mrr": 0.63, "evidence_mrr": 0.39},
+    "docling-clean-v2": {"hit1": 5, "hit5": 9,  "page_mrr": 0.68, "evidence_mrr": 0.44},
+    "section-v3":       {"hit1": 5, "hit5": 9,  "page_mrr": 0.61, "evidence_mrr": 0.48},
+    "hybrid-v4":        {"hit1": 5, "hit5": 10, "page_mrr": 0.70, "evidence_mrr": 0.60},
+    "tokens-v5":        {"hit1": 4, "hit5": 9,  "page_mrr": 0.54, "evidence_mrr": 0.51},
+    "tokens-hybrid-v5": {"hit1": 5, "hit5": 9,  "page_mrr": 0.65, "evidence_mrr": 0.66},
+    "leadin-v6":        {"hit1": 4, "hit5": 9,  "page_mrr": 0.55, "evidence_mrr": 0.42}
+  },
+  "grid": {
+    "vector": {
+      "gpt-5.4-mini | current prompt": {"passing": 5,  "recall_pct": 60, "forbidden": 5, "full_refusals": 2},
+      "gpt-5.4-mini | strict prompt":  {"passing": 8,  "recall_pct": 71, "forbidden": 1, "full_refusals": 1},
+      "gpt-6.1-terra | current prompt": {"passing": 7, "recall_pct": 77, "forbidden": 1, "full_refusals": 2},
+      "gpt-6.1-terra | strict prompt":  {"passing": 7, "recall_pct": 74, "forbidden": 0, "full_refusals": 2}
+    },
+    "hybrid": {
+      "gpt-5.4-mini | current prompt": {"passing": 5,  "recall_pct": 67, "forbidden": 6, "full_refusals": 1},
+      "gpt-5.4-mini | strict prompt":  {"passing": 7,  "recall_pct": 68, "forbidden": 3, "full_refusals": 1},
+      "gpt-6.1-terra | current prompt": {"passing": 6, "recall_pct": 75, "forbidden": 3, "full_refusals": 1},
+      "gpt-6.1-terra | strict prompt":  {"passing": 10, "recall_pct": 83, "forbidden": 1, "full_refusals": 1}
+    }
+  },
+  "repeats": {
+    "vector": {"passing": [7, 8, 8],   "recall_pct": [74, 77, 73], "forbidden": [0, 0, 0]},
+    "hybrid": {"passing": [10, 7, 10], "recall_pct": [83, 73, 82], "forbidden": [1, 0, 0]},
+    "matrix_pins": {"q6": {"vector": "---", "hybrid": "PPP"}, "q7": {"vector": "PP-", "hybrid": "---"}, "q8": {"vector": "---", "hybrid": "P--"}},
+    "verdicts": {"answers passing": "suggestive only", "claim recall": "suggestive only"}
+  },
+  "decisions": {
+    "chars": {"chunks": 324, "over_limit": 81},
+    "tokens": {"chunks": 342, "over_limit": 0},
+    "current": {"chunks": 335, "over_limit": 18},
+    "q8_target_rank": {"vector": 24, "hybrid": 3}
+  },
+  "counts": {"questions": 14, "chunks_per_mode": 5, "prompt_hash_matches": 112, "answer_matches": 112}
+}

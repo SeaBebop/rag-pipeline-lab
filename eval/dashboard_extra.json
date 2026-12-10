@@ -1,0 +1,11 @@
+{
+  "baseline-v0":      {"first": "13/14", "strict": "11/14"},
+  "docling-v1":       {"first": "13/14", "strict": "12/14"},
+  "docling-clean-v2": {"first": "13/14", "strict": "10/14"},
+  "section-v3":       {"first": "14/14", "strict": "10/14"},
+  "hybrid-v4":        {"first": "14/14", "strict": "9/14"},
+  "tokens-v5":        {"first": "7/14",  "strict": "7/14", "note": "reviewed under the strict rule from the start"},
+  "tokens-hybrid-v5": {"first": null,    "strict": null,   "note": "answers not reviewed"},
+  "leadin-v6":        {"first": null,    "strict": null,   "note": "scored against gold labels instead"},
+  "_footnote": "Marks are one reviewer's. The strict re-review covered only the 15 answers where an LLM judge disagreed, so the two columns are not comparable across versions."
+}

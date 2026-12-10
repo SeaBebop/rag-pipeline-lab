@@ -133,7 +133,7 @@ def _join_lead_ins(section, max_tokens, count, oversize_ok: set) -> list[tuple[i
     return out
 
 
-def split_sections_tokens(pages: list[dict], max_tokens: int = 256) -> list[tuple[int, str]]:
+def split_sections_tokens(pages: list[dict], max_tokens: int = 256, join_lead_ins: bool = True) -> list[tuple[int, str]]:
     """Section chunking (see split_sections) with chunk size measured in embedding-model tokens.
 
     The embedding model reads at most 256 tokens and silently drops the rest, and equations in LaTeX use many
@@ -142,14 +142,15 @@ def split_sections_tokens(pages: list[dict], max_tokens: int = 256) -> list[tupl
     Same rules as split_sections otherwise: paragraphs packed whole, a bare heading kept with the text after it,
     chunks cited to the page they start on. There is no overlap, including inside paragraphs that must be split.
     A display equation is kept with the paragraph that introduces it (see _join_lead_ins); that one pair may exceed
-    max_tokens, which accepts a small cut-off of the equation tail at embedding time.
+    max_tokens, which accepts a small cut-off of the equation tail at embedding time. join_lead_ins=False gives the
+    behaviour before that rule (every chunk within max_tokens), used to show the before and after.
     """
     from tokens import count_tokens
 
     chunks, oversize_ok = [], set()
     for section in _group_sections(pages):
         current, start_page = "", section[0][0]
-        queue = _join_lead_ins(section, max_tokens, count_tokens, oversize_ok)
+        queue = _join_lead_ins(section, max_tokens, count_tokens, oversize_ok) if join_lead_ins else list(section)
         while queue:
             page_no, para = queue.pop(0)
             if para in oversize_ok:

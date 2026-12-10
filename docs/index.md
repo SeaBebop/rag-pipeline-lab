@@ -2,7 +2,7 @@
 
 An evaluation-driven RAG (retrieval-augmented generation) lab over two research papers. Built from small modules, not a framework, so every pipeline change is measured before it is kept.
 
-[Source code on GitHub](https://github.com/SeaBebop/rag-pipeline-lab)
+[Source code on GitHub](https://github.com/SeaBebop/rag-pipeline-lab) · **[Interactive dashboard](dashboard/)**: the results, the retrieved chunks and the answers, explorable in the browser (saved results, nothing recomputed)
 
 ## Highlights
 

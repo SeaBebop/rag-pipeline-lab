@@ -4,6 +4,8 @@ An evaluation-driven RAG (retrieval-augmented generation) lab over two research 
 
 The goal is to learn what actually moves retrieval quality, with numbers to show it.
 
+**[Interactive dashboard](https://seabebop.github.io/rag-pipeline-lab/dashboard/)**: the story of the main decisions, the retrieved chunks for every question, and every answer, explorable in the browser. It shows saved results; nothing runs live.
+
 ## How it works
 
 Extract → Chunk → Embed/Index → Retrieve → Answer → Evaluate

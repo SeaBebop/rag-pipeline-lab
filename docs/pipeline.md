@@ -22,6 +22,7 @@
 | Judge | `judge.py` | LLM-as-judge faithfulness check against the hand reviews (`JUDGE_MODEL`); strict re-review record in `eval/faithfulness_review.json` |
 | Gold scoring | `eval/gold.jsonl`, `check_gold.py`, `score_answers.py` | Fixed must-include / must-not-include claims per question (current version v3; v1, v2 and `eval/gold_changelog.md` kept). `check_gold.py` confirms each entry by exact phrase; `score_answers.py` scores saved runs and writes a small human review queue |
 | Generator comparison | `compare_generators.py`, `eval/predictions/` | Prompt x model x retrieval grid on the current index, repeats and vector-vs-hybrid comparison; predictions and decision rules are written before each run |
+| Dashboard | `build_dashboard.py`, `check_dashboard.py`, `docs/dashboard/` | Static page built from the saved results (no backend, no API key). The builder recomputes the top-5 chunks for vector and hybrid retrieval and verifies against the generation cache that they are the chunks the models saw; the checker pins known numbers and fails on any mismatch |
 
 ## Run it
 
@@ -38,6 +39,9 @@ python compare.py                        # comparison table in runs/comparison.m
 python check_gold.py                     # confirm the gold labels against the extracted text
 python score_answers.py --run my-run     # score a saved run's answers against the gold labels (needs JUDGE_MODEL)
 python compare_generators.py             # prompt x model grid on the current index (needs LLM_MODEL, JUDGE_MODEL)
+python build_dashboard.py                # rebuild docs/dashboard/data.json (needs the local 335-chunk index; no API key)
+python check_dashboard.py                # checks on the dashboard data and page (run after every rebuild)
+python -m http.server 8765 --directory docs\dashboard   # view it at http://127.0.0.1:8765/
 ```
 
 To reproduce the best retrieval configuration of the early experiments (requires Docling, which is large):
