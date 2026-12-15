@@ -37,9 +37,9 @@ def load(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
-def repeat_stats(suffix: str, only: str, gold: dict) -> dict:
+def repeat_stats(suffix: str, only: str, gold: dict, runs_dir: Path = Path("runs")) -> dict:
     """Per-repeat values of one cell for the repeat files saved under this retrieval suffix."""
-    files = sorted(Path("runs").glob(f"gen_compare_answers{suffix}_r*.json"))
+    files = sorted(runs_dir.glob(f"gen_compare_answers{suffix}_r*.json"))
     runs = [load(f)[only] for f in files if only in load(f)]
     if not runs:
         raise SystemExit(f"No repeat files for {only!r} (retrieval {suffix.strip('_') or 'vector'}); run with --only and --repeat first.")

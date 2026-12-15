@@ -7,7 +7,7 @@ Rules for changing gold: change an entry only for a logical defect (a contradict
 
 ## v4 (2026-12-14)
 
-Found by a hand review of the 19 non-passing claims of gpt-6.1-terra + strict prompt (`runs/missing_review.md`). Of 19: 11 retrieval (R), 5 gold wording (L), 1 generator (G, borderline), 1 judge (J, borderline), 1 undecided. v4 changes the L items only. The judge was applying the claims as written; the claims were the defect. This is a measurement fix: it raises pass counts without changing any answer.
+Found by a hand review of the 19 non-passing claims of gpt-6.1-terra + strict prompt (`runs/missing_review.md`, a local file that is not in the repo; rebuild the blank sheet with `build_missing_review.py`). Of 19: 11 retrieval (R), 5 gold wording (L), 1 generator (G, borderline), 1 judge (J, borderline), 1 undecided. v4 changes the L items only. The judge was applying the claims as written; the claims were the defect. This is a measurement fix: it raises pass counts without changing any answer.
 
 - **q4** removed the required claim "The too-small variance estimate gives poor coverage". Defect: the question asks why the estimate is too small and what a1 to a3 are, not about coverage, and the gold passage never mentions coverage, so the claim was not backed by the reference the judge sees.
 - **q5** removed the required claim "So a1, a2 and a3 cannot be estimated from a single run of cross-validation". Defect: the question does not use a1 to a3, and the claim is a notation-level consequence of the kept claims; two answers were failed for not using symbols the question never mentioned. The reviewer marked this one borderline on the hybrid copy.

@@ -30,7 +30,10 @@ Priority is by how much each item would have saved or prevented. Each item says 
 
 **Not automation, but open**
 
-- [ ] q9's assumptions chunk is beyond rank 30 in both retrievals; test a retrieval or chunking change on a new question set, not this one.
+- [ ] q9's assumptions chunk is beyond rank 30 in both retrievals (rank 132 hybrid, 254 vector); test a retrieval or chunking change on a new question set, not this one.
+- [ ] **Chunker: keep an equation with its trailing "where ..." definitions.** q9's model equation (p10-c40) and its definitions (`v ~ MVN`, p10-c41) are separate chunks, and the definitions chunk is symbol-heavy and ranks far down. The lead-in rule only joins an equation with the paragraph before it. Token counts may block the join (the two chunks are about 240 words with LaTeX), so check that first.
+- [ ] **Reranker over a wider pool (top 30 to 50, return 5).** Targets for q7 (hybrid rank 14) and q8 (vector rank 24) are inside that pool; q9's assumptions chunk is not. Pre-register it before running.
+- [ ] **Judge noise estimate.** Re-asking changed prompts moved a cell by one answer without any claim being edited (gold v4 rescoring). Repeat the judge call on a fixed set of answers to measure that spread directly.
 
 ## Part 2: how to study what was done here
 

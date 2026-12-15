@@ -291,6 +291,27 @@ What the baseline showed:
 
 **Method notes:** a refusal is detected from "the sources do not contain the answer" wording in the opening sentence; the first rule counted answers beginning "No." as refusals and Markdown bold hid two real ones, both fixed after reading the 56 opening sentences (logged in the prediction file). The show-8-chunks test was not run, because it depended on hybrid showing a clear change.
 
+## Reviewing the missing claims, gold v4, and a retrieval-depth check
+
+**Review.** For terra + strict (both retrievals), the 19 claims the judge marked missing or forbidden were labelled by hand against the answer, the gold passage and the retrieved chunks (`runs/missing_review.md`, a local file that is not in the repo; `build_missing_review.py` rebuilds the blank sheet): 11 retrieval misses (the gold phrases were not in the top 5; the answers correctly said so), 5 claims the gold should not have asked for, 1 generator omission (borderline), 1 judge error (borderline) and 1 undecided. One labeller, one cell, 8 questions: a direction, not a calibrated judge precision.
+
+**Gold v4** (`eval/gold_changelog.md`) removes three required claims that the question did not ask for (q4 coverage, q5 the a1 to a3 consequence, q6 unbiasedness) and adds the missing reference text to q9's passage. It is a scoring correction, not a pipeline improvement: the answers did not change, and the generation cache was untouched. The earlier tables above are gold v3; do not compare them with the v4 numbers as if the system got better.
+
+**Rescored on v4 (answers passing /14, claim recall, forbidden-claim answers):**
+
+| Generator | Prompt | Vector | Hybrid |
+|---|---|---|---|
+| gpt-5.4-mini | current | 5, 63%, 5 | 6, 69%, 6 |
+| gpt-5.4-mini | strict | 9, 75%, 1 | 8, 70%, 3 |
+| gpt-6.1-terra | current | 9, 82%, 2 | 8, 79%, 3 |
+| gpt-6.1-terra | strict | 10, 79%, 0 | 12, 86%, 1 |
+
+Three repeats of terra + strict: vector 10, 11, 10 passing; hybrid 12, 9, 11. By the same pre-registered rule hybrid is "no change beyond the spread" for passing answers and claim recall (it was "suggestive only" on v3). The judge re-asked the changed prompts, and three cells moved by one answer from claims that were not edited, so about one answer per cell is judge noise. q4, q5 and q6 now pass in all repeats; what still fails is the retrieval set (q8, q9, q11 in vector, q7, q8, q9 in hybrid).
+
+**Is q9 a chunk-boundary problem, and would overlap help?** `check_adjacent.py`: no gold phrase of any answerable question is split across two chunks, so overlap was not run. q9's formula chunk is intact but ranks 12th (vector) and 6th (hybrid); its assumptions are in the chunk after the model equation (rank 254 and 132), a split by meaning, which overlap would not fix.
+
+**Retrieval depth and neighbours** (`retrieval_options.py`, retrieval only): questions whose gold phrases are all in the retrieved text, of 11. Vector: k=5 6, k=8 7, k=10 7, top 5 plus neighbours 6. Hybrid: 7, 7, 7, 8. The rule fixed beforehand required a gain of 2 questions to justify a generation run; the best gain was 1, so none was made. The missing targets rank 14, 24, 132 and 254, far beyond any reasonable k. The same 14 questions were used to choose and to judge, so this is a hint for a new question set. Next candidates, each needing its own pre-registration: a reranker over a wider pool, a chunker change that keeps an equation with its definitions.
+
 ## Limitations
 
 - 10 answerable questions, so one rank change moves MRR by about 0.05. Differences between versions are suggestive, not conclusive.

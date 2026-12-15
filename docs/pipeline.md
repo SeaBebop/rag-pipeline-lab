@@ -39,6 +39,9 @@ python compare.py                        # comparison table in runs/comparison.m
 python check_gold.py                     # confirm the gold labels against the extracted text
 python score_answers.py --run my-run     # score a saved run's answers against the gold labels (needs JUDGE_MODEL)
 python compare_generators.py             # prompt x model grid on the current index (needs LLM_MODEL, JUDGE_MODEL)
+python build_missing_review.py           # hand-review sheet of the claims the judge marked missing (runs/missing_review.md)
+python check_adjacent.py q9              # where each gold phrase lives, its rank, and whether a neighbour or overlap would help
+python retrieval_options.py              # retrieval-only: gold-phrase coverage at k=5/8/10 and with neighbours (no API key)
 python build_dashboard.py                # rebuild docs/dashboard/data.json (needs the local 335-chunk index; no API key)
 python check_dashboard.py                # checks on the dashboard data and page (run after every rebuild)
 python -m http.server 8765 --directory docs\dashboard   # view it at http://127.0.0.1:8765/

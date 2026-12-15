@@ -168,3 +168,72 @@ Per-question pass over the three repeats (descriptive, after the fact): q6 vecto
 - **Known limit:** the opening sentence is cut at the first ". " , so an answer starting "Bates et al. ..." is cut after "et al.". It does not affect any refusal in these 56 answers, but the rule could miss one.
 - **No cache involved:** refusal detection runs on stored answers each time, and judge verdicts are cached on the prompt hash, not on the refusal rule, so rerunning `compare_generators.py` rescores without new calls.
 
+## Gold v4 and follow-ups (2026-12-14)
+
+### Gold v4 rescoring (written 2026-12-14, before rescoring)
+
+Why: a hand review of the 19 non-passing claims of terra + strict (`runs/missing_review.md`, labels by the reviewer) found 11 retrieval misses (R), 5 gold-wording problems (L), 1 generator omission (G, borderline), 1 judge error (J, borderline) and 1 undecided (B). v4 fixes only the L items; see `eval/gold_changelog.md`. This is a measurement fix. It is not an improvement and is reported apart from any pipeline change.
+
+Prediction, from the saved v3 verdicts: removing one required claim each from q4, q5 and q6 flips an answer to passing only when that claim was its only failure. Predicted passing counts (v3 -> v4), vector then hybrid, in the order mini+current, mini+strict, terra+current, terra+strict:
+- vector: 5->5, 8->9, 7->10, 7->10
+- hybrid: 5->5, 7->8, 6->7, 10->12
+- q9 stays a fail everywhere (its failures are retrieval, and the passage change does not fix retrieval).
+- Prompts for q4, q5, q6, q9 change, so the judge is called again for them; other questions are served from the cache, so their verdicts cannot change. Judge noise on the re-asked claims can move a count by 1.
+
+Counts as a gap, not a gain: the repeats (3 vector, 3 hybrid of terra + strict) are rescored too, and the "suggestive only" verdicts are recomputed with the same rule as before.
+
+Read-out: if a prediction misses by more than 1 in any cell, I report it as missed and check the verdicts for the reason.
+
+### Gold v4 rescoring result (2026-12-14)
+
+Passing /14, v3 -> v4, with the prediction in brackets. Vector: mini+current 5->5 [5], mini+strict 8->9 [9], terra+current 7->9 [10], terra+strict 7->10 [10]. Hybrid: 5->6 [5], 7->8 [8], 6->8 [7], 10->12 [12]. Every cell is within 1 of the prediction, so the rule above reports no misses, but three cells moved differently from the deterministic flips: vector terra+current (one fewer, forbidden-claim answers 1->2), hybrid mini+current and hybrid terra+current (one more each). The cause is the judge re-asking the changed q4/q5/q6/q9 prompts and giving a different verdict on a claim that was not edited; judge noise of about one answer per cell is now measured, not assumed. The generation cache was not touched (same answers in every cell).
+
+Claim recall, v4: vector 63%, 75%, 82%, 79%; hybrid 69%, 70%, 79%, 86%. Forbidden-claim answers: vector 5, 1, 2, 0; hybrid 6, 3, 3, 1.
+
+Repeats of terra + strict under v4: vector passing 10, 11, 10 (recall 79%, 82%, 74%); hybrid 12, 9, 11 (recall 86%, 78%, 83%). The pre-registered rule gives "no change beyond the spread" for both metrics (under v3 it was "suggestive only" for both: medians now differ by 1 answer, not 2). Hybrid vs vector is therefore not established on v4.
+
+Per question, passes over 3 repeats (v4): vector q8 0/3, q9 0/3, q11 0/3, q1 2/3, q7 2/3, the rest 3/3; hybrid q7 0/3, q9 0/3, q8 1/3, q11 2/3, q1 2/3, the rest 3/3. q4, q5 and q6 are now 3/3 in both modes. What remains failing is the retrieval set from the review (q7 under hybrid, q8, q9, q11), as expected.
+
+What this does not show: the move from 7 to 10 is a scoring correction, not a better pipeline. Do not compare v4 numbers with v3 numbers as if the system improved.
+
+### q9 adjacent-chunk check (2026-12-14, `check_adjacent.py`, no API calls)
+
+Question asked: is q9's retrieval failure a chunk-boundary split that overlap would fix, or something else? Written before choosing a retrieval experiment, so that the experiment choice follows from it.
+
+Result on the `leadin-v6` index (335 chunks, overlap 0): none of the gold phrases of any answerable question is split across two chunks; every phrase sits whole inside one chunk (0 splits over all 11 answerable questions). So the check does not support overlap, and the overlap experiment is not run.
+
+What the check shows for q9 instead (Benavoli):
+- The formula chunk (p4-c15: heading, "modified Student's t-statistic", the equation) is intact: vector rank 12, hybrid rank 6. The sentence naming Nadeau and Bengio (p4-c17) is in the top 5 in both modes (vector 5, hybrid 2). The formula is retrieved late, not cut.
+- The assumptions are split by meaning, not mid-phrase: p10-c40 holds the heading and the model equation `x = 1 mu + v` (vector rank 6, hybrid rank 5), and the next chunk p10-c41 holds "where ... v ~ MVN(0, Sigma) ... Sigma_ii = sigma^2, Sigma_ij = sigma^2 rho" (vector rank 254, hybrid rank 132). c41 is symbol-heavy and shares few words with the question. Overlap would copy a few trailing equation tokens into c41 and would not add words the question matches.
+- Neighbour expansion (add the chunks directly before and after each top-5 hit) would reach c41 under hybrid (c40 is rank 5) but not under vector (c40 is rank 6), and would not reach the formula chunk c15 (two chunks away from c17).
+- Other retrieval-limited targets: q7 (p14-c72: vector 5, hybrid 14), q8 (p3-c14: vector 24, hybrid 3), q11 (p3-c13: vector 6, hybrid 5).
+
+Chunk-quality note: the same pattern (an equation chunk followed by its "where ..." definition chunk) is a chunker issue, separate from retrieval. It is listed in the study guide, not tried here.
+
+### Retrieval experiment selection (written 2026-12-14, before computing the diagnostic)
+
+Candidates that need no new model: larger `k` (8, 10) and neighbour expansion (top 5 plus the chunks directly before and after each hit). Overlap is excluded by the check above. A reranker and query rewriting are excluded for now (new model or extra calls; one change at a time).
+
+Retrieval-only diagnostic (`retrieval_options.py`, no API calls): for each mode and option, count the answerable questions whose gold phrases all appear in the retrieved text, the mean share of phrases present, and the mean number of chunks passed to the generator (the cost).
+
+Rule fixed now: run the generator comparison for the single option and mode with the largest gain in fully covered questions over k = 5 in the same mode, provided the gain is at least 2 questions. Ties go to fewer chunks, then to vector (the default pipeline). If no option gains 2, report that retrieval depth and neighbours do not help on this set and run nothing. The diagnostic uses the same 14 questions that the gold phrases were written against, so the selection is tuned on the evaluation set; whatever is found is a hint for the next held-out set, not a general result.
+
+The generation run, if made, is scored on gold v4 with terra + strict, 3 repeats, and read with the same pre-registered rule as before (ranges of repeats, no change unless they do not overlap), against the k = 5 repeats in the same mode.
+
+### Retrieval options diagnostic: result (2026-12-14, `retrieval_options.py`, no API calls)
+
+Questions fully covered by their gold phrases in the retrieved text (11 questions with phrases):
+
+| mode | k = 5 | k = 8 | k = 10 | top 5 + neighbours (13 chunks) |
+|---|---|---|---|---|
+| vector | 6/11 | 7/11 (+q11) | 7/11 (+q11) | 6/11 |
+| hybrid | 7/11 | 7/11 | 7/11 | 8/11 (+q9) |
+
+Phrase share present: vector 64%, 73%, 73%, 68%; hybrid 73%, 77%, 77%, 82%.
+
+Outcome by the rule fixed above: the largest gain over k = 5 is 1 question (q11 for vector at k = 8, q9 for hybrid with neighbours), below the required 2. No generation run is made, and the overlap, k and neighbour options are reported as not worth a generation run on this set. The q9 gain with neighbours is real but needs 13 chunks (2.6 times the context) and leaves the formula chunk out.
+
+Why depth does not help: the missing targets are far down the ranking, not just past rank 5 (q7 hybrid 14, q8 vector 24, q9 assumptions chunk 132 hybrid and 254 vector). Even k = 10 leaves 4 of 11 questions uncovered in vector and 4 in hybrid. A larger k would have to reach 24 and beyond.
+
+Not tried and not excluded: a reranker over a wider candidate pool (it would address q7 and q8, whose targets rank 14 and 24, not q9's assumptions chunk at 132 or more), query rewriting, and a chunker change that keeps an equation with its trailing "where ..." definitions. Each needs its own pre-registration.
+
