@@ -1,9 +1,26 @@
 # Gold label changelog
 
 `gold_v1.jsonl` and `gold_v2.jsonl` are frozen: v1 is the gold used for the first scoring of `leadin-v6`, v2 for the first all-runs scoring. Do not edit them.
-`gold.jsonl` is the current version (v3). Score an older version with `python score_answers.py --gold eval/gold_v1.jsonl`.
+`gold.jsonl` is the current version (v4). `gold_v1.jsonl`, `gold_v2.jsonl` and `gold_v3.jsonl` are frozen. Score an older version with `python score_answers.py --gold eval/gold_v3.jsonl`.
 
 Rules for changing gold: change an entry only for a logical defect (a contradiction, a bundled claim, a claim more general than the paper states, or a forbidden claim for a mistake that is wrong by the paper). Never change one because an answer fails it. Each line below says which defect it fixes and what in the paper or an earlier review backs it.
+
+## v4 (2026-12-14)
+
+Found by a hand review of the 19 non-passing claims of gpt-6.1-terra + strict prompt (`runs/missing_review.md`). Of 19: 11 retrieval (R), 5 gold wording (L), 1 generator (G, borderline), 1 judge (J, borderline), 1 undecided. v4 changes the L items only. The judge was applying the claims as written; the claims were the defect. This is a measurement fix: it raises pass counts without changing any answer.
+
+- **q4** removed the required claim "The too-small variance estimate gives poor coverage". Defect: the question asks why the estimate is too small and what a1 to a3 are, not about coverage, and the gold passage never mentions coverage, so the claim was not backed by the reference the judge sees.
+- **q5** removed the required claim "So a1, a2 and a3 cannot be estimated from a single run of cross-validation". Defect: the question does not use a1 to a3, and the claim is a notation-level consequence of the kept claims; two answers were failed for not using symbols the question never mentioned. The reviewer marked this one borderline on the hybrid copy.
+- **q6** removed the required claim "Each of the estimates of (a) and (b) is unbiased". Defect: a side note in the paper's passage; the question asks how the MSE is estimated and why the terms are separate.
+- **q9** the gold passage now also includes the Bayesian correlated t-test text (the MVN model and the covariance structure) and the sentence that the statistic follows a Student distribution with n - 1 degrees of freedom, both quoted from the paper. Defect: required claims 2 and 4 point at text the judge was never shown. No claim changed. `check_gold.py` passes.
+
+Not changed, though discussed: the hybrid q7 forbidden-claim verdict (reviewer: judge error, borderline). It is a judge error, not a gold defect, so it stays and counts against the judge. q1's missing claim (reviewer G, borderline; spot-check leaned judge-strict) is also unchanged.
+
+Not audited: the other questions' claims were not checked against their passages for the same defects.
+
+The original (v3) run outputs are kept in `runs/gold_v3/` so both scorings can be shown side by side; the dashboard builds both from those files and verifies that every answer is identical in the two.
+
+Not changed: q1 to q3, q7, q8, q10 to q14.
 
 ## v3 (2026-11-30)
 

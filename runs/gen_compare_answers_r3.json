@@ -26,19 +26,15 @@
   },
   "q5": {
    "answer": "Bates explains that cross-validation errors are dependent because each point is used for both training and testing. A na\u00efve variance estimate assumes the errors are independent and therefore can underestimate the true sampling variance. [2]\n\nBates attributes the stronger result\u2014that there is **no unbiased estimator of the variance based on a single cross-validation run**\u2014to Bengio and Grandvalet (2004). The sources state that result but do not give its proof. [3]\n\nFor confidence intervals, Bates reports that na\u00efve CV intervals are too small on average. The impossibility result suggests that good standard-error estimates may require something beyond usual cross-validation, but it does not rule out obtaining them with other approaches. [2][3]",
-   "pass": false,
-   "recall": 0.8,
-   "reasons": [
-    "missing: So a1, a2 and a3 cannot be estimated from a single run of cross-validation"
-   ]
+   "pass": true,
+   "recall": 1.0,
+   "reasons": []
   },
   "q6": {
    "answer": "Bates\u2019s paper uses a holdout MSE identity that expresses the MSE as the difference between two terms, (a) and (b). The paper says the identity follows by adding and subtracting the training-set prediction error within term (a); the resulting cross-term is zero by a nested conditional expectation argument. The excerpts do not give the identity\u2019s full mathematical formula. [4]\n\nTo estimate it, Bates\u2019s paper proposes repeatedly splitting the data into training and holdout sets. For each split, it: [4]\n\n- Estimates **(a)** by the squared difference between a cross-validation estimate computed on the training set and the mean holdout error.\n- Estimates **(b)** by the empirical variance of the holdout errors divided by the holdout-set size.\n\nThe terms are estimated separately because the identity expresses MSE as their difference and both can be estimated from the data. The estimates of each term are averaged across splits, and their difference gives the MSE estimate. [4]\n\nWith \\((K-1)\\)-fold CV in the inner loop, this targets the MSE of \\((K-1)\\)-fold CV on a sample of size \\(n(K-1)/K\\). Bates\u2019s paper recommends multiplying the nested-CV MSE estimate by \\((K-1)/K\\) to estimate the MSE for sample size \\(n\\), but notes that the rescaled estimate is not guaranteed to be exactly unbiased. [3][5]",
-   "pass": false,
-   "recall": 0.8333333333333334,
-   "reasons": [
-    "missing: Each of the estimates of (a) and (b) is unbiased"
-   ]
+   "pass": true,
+   "recall": 1.0,
+   "reasons": []
   },
   "q7": {
    "answer": "Bates and coauthors state that the nested-CV estimator \\(\\widehat{\\mathrm{MSE}}^{(\\mathrm{NCV})}\\) estimates the MSE of \\((K-1)\\)-fold cross-validation on a sample of size \\(n(K-1)/K\\), rather than the MSE for a sample of size \\(n\\). [5]\n\nBecause the nested-CV inner loop uses samples of size \\(n(K-1)/K\\), the authors **recommend**, rather than require, multiplying by \\((K-1)/K\\) to estimate the MSE for a sample of size \\(n\\). They caution that the rescaled estimator is not guaranteed to be exactly unbiased for \\(\\mathrm{MSE}_{K,n}\\). [5] The sources do not provide a derivation of the specific rescaling factor.",
@@ -61,9 +57,10 @@
   "q9": {
    "answer": "The sources do **not** give the full formula for the Nadeau\u2013Bengio corrected resampled t-test or its assumptions for statistical validity.\n\nThey give the usual two-sided hypotheses, \\(H_0:\\mu=0\\) and \\(H_1:\\mu\\ne0\\), and the p-value formula\n\n\\[\np=2\\left(1-\\mathcal T_{n-1}\\bigl(|t(x,0)|\\bigr)\\right),\n\\]\n\nbut do not specify the full formula for \\(t(x,0)\\). [5]\n\nNadeau and Bengio considered random training and test sets drawn from the original dataset. Their correlation heuristic has since become commonly used to analyze cross-validation results, although that setting differs from their original one. [3]",
    "pass": false,
-   "recall": 0.25,
+   "recall": 0.0,
    "reasons": [
     "missing: The statistic is t = (x-bar - mu) / sqrt(sigma-hat^2 (1/n + n_te/n_tr)), equivalently with rho/(1-rho) and rho = n_te/n_tot",
+    "missing: It follows a Student distribution with n-1 degrees of freedom",
     "missing: The correction accounts for the correlation due to overlapping training sets",
     "missing: The assumptions are given in the Bayesian correlated t-test section: the differences are modelled as x = 1*mu + v with v multivariate Normal (zero mean, covariance Sigma), where Sigma_ii = sigma^2 and Sigma_ij = sigma^2 * rho"
    ]
