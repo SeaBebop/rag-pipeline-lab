@@ -8,6 +8,9 @@ h2 { font-size:1.25rem; margin:28px 0 8px; }
 h3 { font-size:1.05rem; margin:18px 0 6px; }
 .lead { margin:4px 0 10px; color:var(--muted); max-width:70ch; }
 .note { background:#2b2410; border:1px solid #6e5a1c; color:#f0e3b0; padding:8px 12px; border-radius:6px; font-size:.92rem; margin:10px 0; max-width:90ch; }
+.note.correction { background:#10243a; border-color:#2f5f94; color:#cfe3f7; }
+.note a { color:#8fc4ff; }
+.v3 { color:var(--muted); } .v4 { font-weight:700; } .changed { outline:2px solid var(--warn); }
 main p, main .result, .also { max-width:72ch; }
 nav { display:flex; flex-wrap:wrap; gap:6px; border-bottom:1px solid var(--line); padding-bottom:0; margin-top:14px; }
 nav button { font:inherit; background:none; border:1px solid transparent; border-bottom:none; padding:8px 14px; cursor:pointer; border-radius:6px 6px 0 0; color:var(--muted); }

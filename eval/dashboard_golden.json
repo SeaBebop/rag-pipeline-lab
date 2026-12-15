@@ -1,5 +1,5 @@
 {
-  "_note": "Pinned values copied from the README table and docs/results.md, which were verified against the saved run files earlier. The builder must reproduce them; they are not computed by the builder.",
+  "_note": "Pinned values copied from the README table and docs/results.md, which were verified against the saved run files earlier. The builder must reproduce them; they are not computed by the builder. grid and repeats are gold v4 (corrected scoring, typed from runs/gen_compare*.md after the 2026-12-14 rescoring); grid_v3 and repeats_v3 are the original gold v3 scoring (runs/gold_v3/*.md).",
   "scoreboard": {
     "baseline-v0":      {"hit1": 6, "hit5": 9,  "page_mrr": 0.73, "evidence_mrr": 0.48},
     "docling-v1":       {"hit1": 4, "hit5": 9,  "page_mrr": 0.63, "evidence_mrr": 0.39},
@@ -11,6 +11,20 @@
     "leadin-v6":        {"hit1": 4, "hit5": 9,  "page_mrr": 0.55, "evidence_mrr": 0.42}
   },
   "grid": {
+    "vector": {
+      "gpt-5.4-mini | current prompt": {"passing": 5,  "recall_pct": 63, "forbidden": 5, "full_refusals": 2},
+      "gpt-5.4-mini | strict prompt":  {"passing": 9,  "recall_pct": 75, "forbidden": 1, "full_refusals": 1},
+      "gpt-6.1-terra | current prompt": {"passing": 9, "recall_pct": 82, "forbidden": 2, "full_refusals": 2},
+      "gpt-6.1-terra | strict prompt":  {"passing": 10, "recall_pct": 79, "forbidden": 0, "full_refusals": 2}
+    },
+    "hybrid": {
+      "gpt-5.4-mini | current prompt": {"passing": 6,  "recall_pct": 69, "forbidden": 6, "full_refusals": 1},
+      "gpt-5.4-mini | strict prompt":  {"passing": 8,  "recall_pct": 70, "forbidden": 3, "full_refusals": 1},
+      "gpt-6.1-terra | current prompt": {"passing": 8, "recall_pct": 79, "forbidden": 3, "full_refusals": 1},
+      "gpt-6.1-terra | strict prompt":  {"passing": 12, "recall_pct": 86, "forbidden": 1, "full_refusals": 1}
+    }
+  },
+  "grid_v3": {
     "vector": {
       "gpt-5.4-mini | current prompt": {"passing": 5,  "recall_pct": 60, "forbidden": 5, "full_refusals": 2},
       "gpt-5.4-mini | strict prompt":  {"passing": 8,  "recall_pct": 71, "forbidden": 1, "full_refusals": 1},
@@ -25,11 +39,18 @@
     }
   },
   "repeats": {
+    "vector": {"passing": [10, 11, 10], "recall_pct": [79, 82, 74], "forbidden": [0, 0, 0]},
+    "hybrid": {"passing": [12, 9, 11],  "recall_pct": [86, 78, 83], "forbidden": [1, 0, 0]},
+    "matrix_pins": {"q4": {"vector": "PPP", "hybrid": "PPP"}, "q5": {"vector": "PPP", "hybrid": "PPP"}, "q6": {"vector": "PPP", "hybrid": "PPP"}, "q7": {"vector": "PP-", "hybrid": "---"}, "q8": {"vector": "---", "hybrid": "P--"}, "q9": {"vector": "---", "hybrid": "---"}, "q11": {"vector": "---"}},
+    "verdicts": {"answers passing": "no change beyond the spread", "claim recall": "no change beyond the spread"}
+  },
+  "repeats_v3": {
     "vector": {"passing": [7, 8, 8],   "recall_pct": [74, 77, 73], "forbidden": [0, 0, 0]},
     "hybrid": {"passing": [10, 7, 10], "recall_pct": [83, 73, 82], "forbidden": [1, 0, 0]},
     "matrix_pins": {"q6": {"vector": "---", "hybrid": "PPP"}, "q7": {"vector": "PP-", "hybrid": "---"}, "q8": {"vector": "---", "hybrid": "P--"}},
     "verdicts": {"answers passing": "suggestive only", "claim recall": "suggestive only"}
   },
+  "gold_correction": {"changed_questions": ["q4", "q5", "q6", "q9"], "answers_identical": 112},
   "decisions": {
     "chars": {"chunks": 324, "over_limit": 81},
     "tokens": {"chunks": 342, "over_limit": 0},

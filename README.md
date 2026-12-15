@@ -4,7 +4,7 @@ An evaluation-driven RAG (retrieval-augmented generation) lab over two research 
 
 The goal is to learn what actually moves retrieval quality, with numbers to show it.
 
-**[Interactive dashboard](https://seabebop.github.io/rag-pipeline-lab/dashboard/)**: the story of the main decisions, the retrieved chunks for every question, and every answer, explorable in the browser. It shows saved results; nothing runs live.
+**[Interactive dashboard](https://seabebop.github.io/rag-pipeline-lab/dashboard/)**: the story of the main decisions, the retrieved chunks for every question, and every answer, explorable in the browser. It shows saved results; nothing runs live. Generator numbers are shown under the original (v3) and the corrected (v4) gold labels; see the [changelog](eval/gold_changelog.md).
 
 ## How it works
 
@@ -32,7 +32,18 @@ Rows are not a straight line: `hybrid-v4` and `tokens-hybrid-v5` use hybrid retr
 - **A silent failure:** about a quarter of chunks exceeded the embedding model's 256-token window and were cut without warning. Sizing chunks in tokens fixed it.
 - **Hybrid search is the best retrieval setup by evidence scoring** (MRR 0.60 against 0.48 for the baseline) at no meaningful latency cost (about 130 to 150 ms). By page scoring it only recovers to about the baseline.
 - **Better retrieval did not make answers more faithful.** Under the strict re-review, faithfulness fell from 11/14 to 9/14 as retrieval improved; the answer model adds causal reasoning or wrong procedures no chunk states.
-- **Generator side (14 questions, one judge):** a stricter prompt or a stronger model cut answers containing a forbidden claim from 5 to 6 down to 3 or fewer. A hybrid-retrieval gain did not reproduce across repeats.
+- **Generator side (14 questions, one judge):** a stricter prompt or a stronger model cut answers containing a forbidden claim from 5 to 6 down to 3 or fewer. A hybrid-retrieval gain was not established across three repeats, under either scoring below.
+
+**Scoring correction (gold labels v3 → v4).** A hand review of the answers the judge marked as missing a claim found that three required claims asked for more than their questions did (q4, q5, q6) and that one reference passage was incomplete (q9). I fixed the labels and rescored. **No answer changed**, only the verdicts (checked for all 112 answers), so v4 is a fairer yardstick, not a better pipeline. Answers passing out of 14, original (v3) → corrected (v4); the repeat spread for terra + strict is 7 to 8 → 10 to 11 (vector) and 7 to 10 → 9 to 12 (hybrid):
+
+| Generator | Prompt | Vector | Hybrid |
+|---|---|---|---|
+| gpt-5.4-mini | current | 5 → 5 | 5 → 6 |
+| gpt-5.4-mini | strict | 8 → 9 | 7 → 8 |
+| gpt-6.1-terra | current | 7 → 9 | 6 → 8 |
+| gpt-6.1-terra | strict | 7 → 10 | 10 → 12 |
+
+Every change and its reason: [eval/gold_changelog.md](eval/gold_changelog.md). The same side-by-side is on the dashboard.
 
 Full analysis: [docs/results.md](docs/results.md). Lessons: [docs/lessons_learned.md](docs/lessons_learned.md). Pipeline and every command: [docs/pipeline.md](docs/pipeline.md). Raw reports: `runs/`.
 

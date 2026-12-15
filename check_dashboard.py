@@ -74,26 +74,41 @@ def main() -> int:
         check(close(got["page_mrr"], want["page_mrr"]), f"{version}: page MRR {got['page_mrr']}, pinned {want['page_mrr']}")
         check(close(got["evidence_mrr"], want["evidence_mrr"]), f"{version}: evidence MRR {got['evidence_mrr']}, pinned {want['evidence_mrr']}")
     for mode, cells in golden["grid"].items():
-        summary = data.get("grid", {}).get(mode, {}).get("summary", {})
-        for cell, want in cells.items():
-            got = summary.get(cell)
-            if not got:
-                problems.append(f"grid {mode}: missing cell {cell}")
-                continue
-            for key, pinned in want.items():
-                value = round(got["recall"] * 100) if key == "recall_pct" else got[key]
-                check(value == pinned, f"grid {mode} {cell}: {key} {value}, pinned {pinned}")
-    for mode in ("vector", "hybrid"):
-        rep = data.get("repeats", {}).get(mode, {})
-        want = golden["repeats"][mode]
-        check(rep.get("passing") == want["passing"], f"repeats {mode}: passing {rep.get('passing')}, pinned {want['passing']}")
-        check(rep.get("forbidden") == want["forbidden"], f"repeats {mode}: forbidden {rep.get('forbidden')}, pinned {want['forbidden']}")
-        check([round(v * 100) for v in rep.get("recall", [])] == want["recall_pct"], f"repeats {mode}: recall {rep.get('recall')}, pinned {want['recall_pct']}")
-    check(data.get("repeats", {}).get("verdicts") == golden["repeats"]["verdicts"], f"repeat verdicts {data.get('repeats', {}).get('verdicts')}")
-    for q, want in golden["repeats"]["matrix_pins"].items():
+        for key_name, tag in (("grid", "v4"), ("grid_v3", "v3")):
+            summary = data.get(key_name, {}).get(mode, {}).get("summary", {})
+            for cell, want in golden[key_name][mode].items():
+                got = summary.get(cell)
+                if not got:
+                    problems.append(f"{key_name} {mode}: missing cell {cell}")
+                    continue
+                for key, pinned in want.items():
+                    value = round(got["recall"] * 100) if key == "recall_pct" else got[key]
+                    check(value == pinned, f"{key_name} {mode} {cell}: {key} {value}, pinned {pinned} ({tag})")
+    for key_name in ("repeats", "repeats_v3"):
         for mode in ("vector", "hybrid"):
-            got = data.get("repeats", {}).get("matrix", {}).get(mode, {}).get(q)
-            check(got == want[mode], f"repeat matrix {q} {mode}: {got}, pinned {want[mode]} (the page text says hybrid gains q6 and loses q7)")
+            rep = data.get(key_name, {}).get(mode, {})
+            want = golden[key_name][mode]
+            check(rep.get("passing") == want["passing"], f"{key_name} {mode}: passing {rep.get('passing')}, pinned {want['passing']}")
+            check(rep.get("forbidden") == want["forbidden"], f"{key_name} {mode}: forbidden {rep.get('forbidden')}, pinned {want['forbidden']}")
+            check([round(v * 100) for v in rep.get("recall", [])] == want["recall_pct"], f"{key_name} {mode}: recall {rep.get('recall')}, pinned {want['recall_pct']}")
+        check(data.get(key_name, {}).get("verdicts") == golden[key_name]["verdicts"], f"{key_name} verdicts {data.get(key_name, {}).get('verdicts')}")
+        for q, want in golden[key_name]["matrix_pins"].items():
+            for mode, pinned in want.items():
+                got = data.get(key_name, {}).get("matrix", {}).get(mode, {}).get(q)
+                check(got == pinned, f"{key_name} matrix {q} {mode}: {got}, pinned {pinned}")
+    # The correction changes verdicts, never answers; the change list must equal the diff of the two frozen gold files.
+    corr = data.get("gold_correction", {})
+    check(corr.get("answers_identical") == golden["gold_correction"]["answers_identical"] == corr.get("answers_total"), f"answers identical under both scorings: {corr.get('answers_identical')}/{corr.get('answers_total')}")
+    check([c["id"] for c in corr.get("changes", [])] == golden["gold_correction"]["changed_questions"], f"gold correction touches {[c['id'] for c in corr.get('changes', [])]}")
+    rows = lambda p: {json.loads(l)["id"]: json.loads(l) for l in Path(p).read_text(encoding="utf-8").splitlines() if l.strip()}
+    old, new = rows("eval/gold_v3.jsonl"), rows("eval/gold.jsonl")
+    diff = sorted(q for q in new if old[q] != new[q])
+    check(diff == golden["gold_correction"]["changed_questions"], f"eval/gold.jsonl differs from gold_v3.jsonl in {diff}")
+    for c in corr.get("changes", []):
+        check(c["removed_required"] == [x for x in old[c["id"]]["must_include"] if x not in new[c["id"]]["must_include"]], f"{c['id']}: removed claims in data.json differ from the gold files")
+    for mode in ("vector", "hybrid"):
+        grid3 = data.get("grid_v3", {}).get(mode, {})
+        check(len(grid3.get("summary", {})) == 4 and all("answer" not in a for per_q in grid3.get("answers", {}).values() for a in per_q.values()), f"grid_v3 {mode}: expected 4 cells of verdicts only")
     dec = data.get("decisions", {})
     check(dec.get("chars", {}).get("chunks") == golden["decisions"]["chars"]["chunks"], f"character chunks {dec.get('chars', {}).get('chunks')}")
     check(dec.get("chars", {}).get("over_limit") == golden["decisions"]["chars"]["over_limit"], f"character over-limit {dec.get('chars', {}).get('over_limit')}")
@@ -131,9 +146,10 @@ def main() -> int:
         for tab in TABS:
             check(f'data-tab="{tab}"' in html and f'id="panel-{tab}"' in html, f"index.html lacks tab/panel '{tab}'")
         check("indicative only" in html.lower(), "index.html lacks the 'indicative only' note")
+        check("gold_changelog.md" in html and "scoring correction" in html.lower(), "index.html lacks the visible scoring-correction note with the changelog link")
     for f in (index, js, css):
         if f.exists():
-            text = f.read_text(encoding="utf-8")
+            text = re.sub(r"<a\s[^>]*>", "", f.read_text(encoding="utf-8"))  # links the reader may click are not resources the page loads
             external = re.findall(r"""(?:src|href)=["']https?://|@import\s+url\(["']?https?://|fetch\(["']https?://""", text)
             check(not external, f"{f.name} loads an external resource")
             check("innerHTML" not in text or f.name != "app.js" or "escapeHtml" in text, "app.js uses innerHTML without an escape helper")

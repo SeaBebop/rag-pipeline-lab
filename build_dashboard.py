@@ -122,13 +122,31 @@ def grid_for(path, gold):
     return {"summary": summary, "answers": answers}
 
 
-def repeats_block(gold):
+def slim(grid):
+    """Verdicts only (no answer text): the original-scoring copy of a grid, whose answers are identical to the current one."""
+    return {"summary": grid["summary"], "answers": {c: {q: {k: v for k, v in a.items() if k != "answer"} for q, a in per_q.items()} for c, per_q in grid["answers"].items()}}
+
+
+def gold_correction(old, new):
+    """What gold v4 changed relative to v3, computed from the two frozen files."""
+    changes = []
+    for qid in new:
+        o, n = old[qid], new[qid]
+        removed = [c for c in o["must_include"] if c not in n["must_include"]]
+        added = [c for c in n["must_include"] if c not in o["must_include"]]
+        passage = o["gold_passage"] != n["gold_passage"]
+        if removed or added or passage or o["must_not_include"] != n["must_not_include"]:
+            changes.append({"id": qid, "removed_required": removed, "added_required": added, "passage_extended": passage})
+    return changes
+
+
+def repeats_block(gold, runs_dir=RUNS):
     out = {}
     matrices = {}
     for mode, suffix in (("vector", ""), ("hybrid", "_hybrid")):
-        stats = repeat_stats(suffix, BEST_CELL, gold)
+        stats = repeat_stats(suffix, BEST_CELL, gold, runs_dir)
         out[mode] = {"passing": stats["answers passing"], "recall": stats["claim recall"], "forbidden": stats["forbidden-claim answers"], "refusals": stats["full refusals on answerable"]}
-        files = sorted(RUNS.glob(f"gen_compare_answers{suffix}_r*.json"))
+        files = sorted(runs_dir.glob(f"gen_compare_answers{suffix}_r*.json"))
         runs = [jload(f)[BEST_CELL] for f in files]
         matrices[mode] = {f"q{i}": "".join("P" if r[f"q{i}"]["pass"] else "-" for r in runs) for i in range(1, 15)}
     out["matrix"] = matrices
@@ -193,6 +211,7 @@ def decisions(scoreboard_rows, grids, reps, questions, gold):
         "q8_passes": {"vector": count("vector", "q8"), "hybrid": count("hybrid", "q8")},
         "q7_passes": {"vector": count("vector", "q7"), "hybrid": count("hybrid", "q7")},
         "q6_passes": {"vector": count("vector", "q6"), "hybrid": count("hybrid", "q6")},
+        "q11_passes": {"vector": count("vector", "q11"), "hybrid": count("hybrid", "q11")},
         "prompt_example": {"question": qtext, "qid": FEATURED_Q, "current": {"answer": cur["answer"], "reasons": cur["reasons"], "forbidden": is_forbidden(cur["reasons"])},
                            "strict": {"answer": strict["answer"], "reasons": strict["reasons"], "forbidden": is_forbidden(strict["reasons"])}},
         "prompt_forbidden": {"vector": {"current": mini("vector", "current"), "strict": mini("vector", "strict")}, "hybrid": {"current": mini("hybrid", "current"), "strict": mini("hybrid", "strict")}},
@@ -206,19 +225,34 @@ def main():
     if info.get("chunking") != "section_tokens" or info.get("n_chunks") != 335:
         raise SystemExit(f"The local index is not the 335-chunk leadin-v6 index: {info}")
     gold = load_gold()
+    gold_v3 = load_gold(Path("eval/gold_v3.jsonl"))
     questions = [json.loads(l) for l in Path("eval/questions.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
     extra = jload("eval/dashboard_extra.json")
     gen_cache = jload(RUNS / "gen_compare_cache.json")
 
     grids = {"vector": grid_for(RUNS / "gen_compare_answers.json", gold), "hybrid": grid_for(RUNS / "gen_compare_answers_hybrid.json", gold)}
+    v3_dir = RUNS / "gold_v3"
+    grids_v3 = {"vector": grid_for(v3_dir / "gen_compare_answers.json", gold_v3), "hybrid": grid_for(v3_dir / "gen_compare_answers_hybrid.json", gold_v3)}
+    # The correction must not touch any answer: every original-scoring answer has to equal the current one.
+    same = total_same = 0
+    for mode in grids:
+        for cell, per_q in grids[mode]["answers"].items():
+            for qid, v in per_q.items():
+                total_same += 1
+                same += grids_v3[mode]["answers"][cell][qid]["answer"] == v["answer"]
+    if same != total_same:
+        raise SystemExit(f"The original and corrected scorings do not cover the same answers ({same}/{total_same}); not writing data.json.")
     models = sorted({c.split(" | ")[0] for c in grids["vector"]["summary"]})
 
+    changed = {c["id"]: c for c in gold_correction(gold_v3, gold)}
     qblocks, matches, total, digests = [], 0, 0, {}
     for q in questions:
         g = gold[q["id"]]
         block = {"id": q["id"], "question": q["question"], "difficulty": q["difficulty"], "answerable": q["answerable"],
                  "gold_phrases": g.get("gold_phrases", []), "must_include": g["must_include"], "must_not_include": g["must_not_include"],
                  "refuse_if_missing": g["refuse_if_missing"], "retrieval": {}}
+        if q["id"] in changed:
+            block["gold_v3_must_include"] = gold_v3[q["id"]]["must_include"]
         for mode in ("vector", "hybrid"):
             os.environ["RETRIEVAL"] = mode
             hits = retrieve(q["question"], 5)
@@ -247,14 +281,18 @@ def main():
 
     sb = scoreboard(extra)
     reps = repeats_block(gold)
+    reps_v3 = repeats_block(gold_v3, v3_dir)
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
     dirty = bool(subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True).stdout.strip())
-    inputs_list = ["eval/questions.jsonl", "eval/gold.jsonl", "eval/dashboard_extra.json", "runs/gen_compare_answers.json", "runs/gen_compare_answers_hybrid.json", "runs/gen_compare_cache.json"]
+    inputs_list = ["eval/questions.jsonl", "eval/gold.jsonl", "eval/gold_v3.jsonl", "eval/dashboard_extra.json", "runs/gen_compare_answers.json", "runs/gen_compare_answers_hybrid.json", "runs/gen_compare_cache.json"]
     inputs_list += [str(f).replace("\\", "/") for f in sorted(RUNS.glob("gen_compare_answers*_r*.json"))] + [f"runs/{r['run']}" for r in sb]
+    inputs_list += [str(f).replace("\\", "/") for f in sorted(v3_dir.glob("gen_compare_answers*.json"))]
     data = {
         "meta": {"built": time.strftime("%Y-%m-%d %H:%M"), "git_commit": commit + ("+uncommitted changes" if dirty else ""), "index": info, "inputs": {p: sha(p) for p in inputs_list},
                  "note": "Indicative only: 14 questions (10 answerable), one judge model, one reviewer. Everything here is a saved result; nothing is recomputed in your browser."},
         "faithful_footnote": extra["_footnote"], "scoreboard": sb, "questions": qblocks, "grid": grids, "repeats": reps,
+        "grid_v3": {m: slim(g) for m, g in grids_v3.items()}, "repeats_v3": reps_v3,
+        "gold_correction": {"original": "v3", "current": "v4", "date": "2026-12-14", "changes": list(changed.values()), "answers_identical": same, "answers_total": total_same},
         "integrity": {"prompt_hash_matches": matches, "prompt_hash_total": total, "answer_matches": answer_matches, "answer_total": answer_total},
     }
     data["decisions"] = decisions(sb, grids, reps, questions, gold)

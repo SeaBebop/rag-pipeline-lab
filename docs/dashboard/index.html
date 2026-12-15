@@ -11,6 +11,7 @@
   <h1>rag-pipeline-lab</h1>
   <p class="lead">An evaluation-driven RAG lab over two research papers. Every pipeline change was measured before it was kept. This page shows the saved results, including what did not work.</p>
   <p class="note"><strong>Indicative only:</strong> 14 questions (10 answerable), one judge model, one reviewer. Everything here is a saved result; nothing is recomputed in your browser.</p>
+  <p class="note correction"><strong>Scoring correction (gold labels v3 → v4, 2026-12-14):</strong> a hand review found that three required claims asked for more than their questions did, and one reference passage was incomplete. I fixed the labels and rescored. <strong>No answer changed</strong>, only the verdicts. Where a number appears twice, <em>v3</em> is the original scoring and <em>v4</em> the corrected one. v4 is a fairer yardstick, not a better pipeline. <a href="https://github.com/SeaBebop/rag-pipeline-lab/blob/main/eval/gold_changelog.md">Read the changelog</a>.</p>
   <nav id="tabs" role="tablist">
     <button role="tab" data-tab="decisions" aria-selected="true">The decisions</button>
     <button role="tab" data-tab="scoreboard" aria-selected="false">Scoreboard</button>
